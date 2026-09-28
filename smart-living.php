@@ -29,7 +29,7 @@ $initiatives = [
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="governance-page domain-theme domain-living">
-  <div class="indicator-domain-hero"><div class="container">
+  <div class="indicator-domain-hero domain-hero-illustrated"><div class="container">
     <nav class="governance-breadcrumb" aria-label="Breadcrumb"><a href="domains.php">Domains</a><span aria-hidden="true">/</span><span aria-current="page">Smart Living</span></nav>
     <section class="governance-banner" aria-labelledby="governance-title">
       <div class="governance-banner-copy">
@@ -42,6 +42,7 @@ require __DIR__ . '/includes/header.php';
         </div>
       </div>
 
+      <div class="domain-hero-illustration"><img src="images/living-skyline.png?v=<?= filemtime(__DIR__ . '/images/living-skyline.png') ?>" alt="" fetchpriority="high"></div>
     </section>
 
   </div></div>

@@ -8,7 +8,7 @@ $names = [
   'infrastructure' => 'Smart Infrastructure',
 ];
 $key = $_GET['domain'] ?? '';
-if (in_array($key, ['economy', 'living'], true)) {
+if (in_array($key, ['economy', 'living', 'people', 'mobility', 'environment', 'infrastructure'], true)) {
   header('Location: smart-' . $key . '.php');
   exit;
 }

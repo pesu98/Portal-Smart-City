@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <div class="domain-grid" id="domain-grid">
         <?php foreach ($domains as [$key, $name, $icon, $description, $areas]): ?>
-          <a class="domain-card domain-<?= $key ?>" href="<?= in_array($key, ['governance', 'economy', 'living'], true) ? 'smart-' . $key . '.php' : 'domain-indicators.php?domain=' . $key ?>">
+          <a class="domain-card domain-<?= $key ?>" href="<?= in_array($key, ['governance', 'economy', 'living', 'people', 'mobility', 'environment', 'infrastructure'], true) ? 'smart-' . $key . '.php' : 'domain-indicators.php?domain=' . $key ?>">
             <div class="domain-card-content">
               <span class="domain-icon"><i class="fa-solid <?= $icon ?>" aria-hidden="true"></i></span>
               <h3><?= $name ?></h3>

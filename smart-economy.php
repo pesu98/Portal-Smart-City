@@ -12,7 +12,7 @@ $indicators = [
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="governance-page domain-theme domain-economy">
-  <div class="indicator-domain-hero"><div class="container">
+  <div class="indicator-domain-hero domain-hero-illustrated"><div class="container">
     <nav class="governance-breadcrumb" aria-label="Breadcrumb"><a href="domains.php">Domains</a><span aria-hidden="true">/</span><span aria-current="page">Smart Economy</span></nav>
     <section class="governance-banner" aria-labelledby="governance-title">
       <div class="governance-banner-copy">
@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
           <a class="solid-button glass-button" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div class="indicator-hero-art economy-skyline"><img src="images/vectoreconomy.png" alt="" fetchpriority="high"></div>
+      <div class="domain-hero-illustration"><img src="images/economy-skyline.png?v=<?= filemtime(__DIR__ . '/images/economy-skyline.png') ?>" alt="" fetchpriority="high"></div>
     </section>
 
   </div></div>

@@ -1,11 +1,11 @@
 /* Shared domain palette: cards and their destination pages use these tokens. */
-.domain-governance { --domain-accent: #4056a1; --domain-tint: #eef1fb; --domain-ink: #293b78; }
-.domain-economy { --domain-accent: #16a768; --domain-tint: #e5f8f1; --domain-ink: #087047; }
-.domain-living { --domain-accent: #ee941e; --domain-tint: #fff3e5; --domain-ink: #985607; }
-.domain-people { --domain-accent: #7056d9; --domain-tint: #eeebff; --domain-ink: #5940b6; }
-.domain-mobility { --domain-accent: #e44b70; --domain-tint: #fff0f3; --domain-ink: #b22c50; }
-.domain-environment { --domain-accent: #719a26; --domain-tint: #f1f7e4; --domain-ink: #4f6e16; }
-.domain-infrastructure { --domain-accent: #079b9e; --domain-tint: #e2f7f7; --domain-ink: #076c70; }
+.domain-governance { --domain-accent: #2d3c71; --domain-tint: #eef1fb; --domain-ink: #1d2954; }
+.domain-economy { --domain-accent: #0f7549; --domain-tint: #e5f8f1; --domain-ink: #064e32; }
+.domain-living { --domain-accent: #a76815; --domain-tint: #fff3e5; --domain-ink: #6a3c05; }
+.domain-people { --domain-accent: #4e3c98; --domain-tint: #eeebff; --domain-ink: #3e2d7f; }
+.domain-mobility { --domain-accent: #a0344e; --domain-tint: #fff0f3; --domain-ink: #7d1f38; }
+.domain-environment { --domain-accent: #4f6c1b; --domain-tint: #f1f7e4; --domain-ink: #374d0f; }
+.domain-infrastructure { --domain-accent: #056c6f; --domain-tint: #e2f7f7; --domain-ink: #054c4e; }
 .domain-card { border-color: color-mix(in srgb, var(--domain-accent) 23%, white); }
 .domain-card h3, .domain-card-action { color: var(--domain-ink); }
 .domain-card:hover { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px color-mix(in srgb, var(--domain-accent) 35%, transparent), 0 10px 25px color-mix(in srgb, var(--domain-accent) 12%, transparent); }

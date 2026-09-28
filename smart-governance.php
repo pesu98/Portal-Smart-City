@@ -16,7 +16,7 @@ $indicators = [
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="governance-page domain-theme domain-governance">
-  <div class="indicator-domain-hero"><div class="container">
+  <div class="indicator-domain-hero domain-hero-illustrated"><div class="container">
     <nav class="governance-breadcrumb" aria-label="Breadcrumb"><a href="domains.php">Domains</a><span aria-hidden="true">/</span><span aria-current="page">Smart Governance</span></nav>
     <section class="governance-banner governance-banner-layered" aria-labelledby="governance-title">
       <div class="governance-banner-copy">
@@ -28,7 +28,7 @@ require __DIR__ . '/includes/header.php';
           <a class="solid-button glass-button" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div class="indicator-hero-art governance-skyline" aria-hidden="true"><svg viewBox="0 200 1771 554" xmlns="http://www.w3.org/2000/svg"><image href="images/governance-skyline.png" width="1771" height="888"/></svg></div>
+      <div class="domain-hero-illustration" aria-hidden="true"><svg viewBox="0 200 1771 554" xmlns="http://www.w3.org/2000/svg"><image href="images/governance-skyline.png" width="1771" height="888"/></svg></div>
     </section>
 
   </div></div>

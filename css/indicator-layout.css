@@ -100,52 +100,41 @@
 }
 
 .domain-theme .indicator-domain-hero .governance-banner { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-.indicator-hero-art { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
-.indicator-hero-art img { width: 100%; max-width: 420px; height: 230px; object-fit: contain; }
-@media (max-width: 767.98px) {
-    .domain-theme .indicator-domain-hero .governance-banner { grid-template-columns: 1fr; }
-    .indicator-hero-art { grid-column: 1; grid-row: 2; }
-    .indicator-hero-art img { height: 170px; }
-}
-
-/* Softly blended skyline within the Governance hero. */
-.domain-governance .indicator-domain-hero { padding-bottom: 0; }
-.domain-governance .indicator-domain-hero .governance-banner { position: static; padding-bottom: 28px; }
-.domain-governance .indicator-domain-hero .governance-banner-copy { padding-right: 20px; }
-.domain-governance .indicator-domain-hero .governance-skyline {
+/* Shared illustration frame for all domain heroes. Add domain-hero-illustrated
+   to the hero and domain-hero-illustration to its artwork wrapper. */
+.domain-theme .indicator-domain-hero.domain-hero-illustrated { padding-bottom: 0; }
+.domain-theme .domain-hero-illustrated .governance-banner { position: static; padding-bottom: 28px; }
+.domain-theme .domain-hero-illustrated .governance-banner-copy { padding-right: 20px; }
+.domain-hero-illustration {
     position: absolute;
     right: 0;
     bottom: 14px;
     width: min(40%, 660px);
-    display: block;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
     pointer-events: none;
     opacity: .93;
     filter: drop-shadow(0 -4px 8px #4abaff24) drop-shadow(0 -2px 4px #36d8c718);
 }
-.governance-skyline svg { display: block; width: 100%; height: auto; overflow: visible; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
+.domain-hero-illustration > :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: right bottom;
+    transform: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
+    mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
 @media (max-width: 991.98px) and (min-width: 768px) {
-    .domain-governance .indicator-domain-hero .governance-skyline { width: 36%; }
+    .domain-hero-illustration { width: 36%; }
 }
 @media (max-width: 767.98px) {
-    .domain-governance .indicator-domain-hero .governance-banner { padding-bottom: 0; }
-    .domain-governance .indicator-domain-hero .governance-banner-copy { padding-right: 0; }
-    .domain-governance .indicator-domain-hero .governance-skyline { position: relative; bottom: 8px; grid-column: 1; grid-row: 2; width: min(100%, 520px); margin-left: auto; }
-}
-
-.domain-economy .indicator-domain-hero { padding-bottom: 0; }
-.domain-economy .indicator-domain-hero .governance-banner { position: static; padding-bottom: 28px; }
-.domain-economy .indicator-domain-hero .economy-skyline {
-    position: absolute;
-    right: 0;
-    bottom: 14px;
-    width: min(43%, 700px);
-    opacity: .93;
-    pointer-events: none;
-    filter: drop-shadow(0 -3px 8px #36d8c71a);
-}
-.economy-skyline img { display: block; width: 100%; max-width: none; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
-@media (max-width: 767.98px) {
-    .domain-economy .indicator-domain-hero .governance-banner { padding-bottom: 0; }
-    .domain-economy .indicator-domain-hero .economy-skyline { position: relative; bottom: 8px; grid-column: 1; grid-row: 2; width: min(100%, 520px); margin-left: auto; }
-    .economy-skyline img { height: auto; }
+    .domain-theme .indicator-domain-hero .governance-banner { grid-template-columns: 1fr; }
+    .domain-theme .domain-hero-illustrated .governance-banner { padding-bottom: 0; }
+    .domain-theme .domain-hero-illustrated .governance-banner-copy { padding-right: 0; }
+    .domain-hero-illustration { position: relative; bottom: 8px; grid-column: 1; grid-row: 2; width: min(100%, 520px); margin-left: auto; }
 }

@@ -138,12 +138,12 @@ require __DIR__ . '/includes/header.php';
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
             <div class="initiative-image-frame">
-              <div class="initiative-image initiative-image-three" role="img" aria-label="Solar panels representing clean energy"></div>
+              <img class="initiative-image" src="images/sme.jpg" alt="Illustration of greenery and sustainable technology held in hands" loading="lazy" width="573" height="349">
             </div>
             <div class="initiative-body">
               <div class="initiative-meta"><span>Smart Environment</span><span class="status badge rounded-pill">Featured</span></div>
-              <h3>Sustainable Energy Solutions</h3>
-              <p>Exploring cleaner energy options for a more resilient urban future.</p>
+              <h3>Smart Green Spaces (IPAC)</h3>
+              <p>Supporting smarter management of green spaces and urban sustainability in Iskandar Puteri.</p>
             </div>
           </article>
         </div>
@@ -172,11 +172,11 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
-            <div class="initiative-image-frame"><img class="initiative-image" src="images/infrastructure.jpg" alt="Connected vehicles on a smart road" loading="lazy" width="992" height="309"></div>
+            <div class="initiative-image-frame"><img class="initiative-image" src="images/sinf.jpg" alt="Server infrastructure representing digital municipal systems" loading="lazy" width="576" height="427"></div>
             <div class="initiative-body">
               <div class="initiative-meta"><span>Smart Infrastructure</span></div>
-              <h3>Intelligent Traffic Light System</h3>
-              <p>Using connected traffic management to help people move around the city.</p>
+              <h3>One Inventory MBIP</h3>
+              <p>Digitising municipal asset information to improve operations and infrastructure management.</p>
             </div>
           </article>
         </div>
