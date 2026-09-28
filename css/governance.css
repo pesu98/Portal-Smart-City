@@ -1,0 +1,153 @@
+.governance-page { padding: 24px 0 70px; background: linear-gradient(135deg, #f6fcff, #fff 55%, #eaf8ff); }
+.governance-breadcrumb { display: flex; gap: 12px; margin-bottom: 24px; font-size: 13px; color: var(--muted); }
+.governance-breadcrumb a { color: var(--blue); }
+.governance-banner { display: grid; grid-template-columns: 30% minmax(0, 1fr); overflow: hidden; border: 1px solid #dceef9; border-radius: 22px; background: linear-gradient(110deg, #e4f5ff, #fff); box-shadow: inset 0 1px 0 #fff, 0 6px 24px #0867bd08; }
+.governance-photo { position: relative; min-height: 250px; }
+.governance-photo img { width: 100%; height: 100%; position: absolute; object-fit: cover; }
+.governance-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, #eaf7ff); }
+/* Layered diagonal panels connect the photograph to the banner copy. */
+@media (min-width: 768px) {
+    .governance-photo::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: #eaf7ff70;
+        clip-path: polygon(65% 0, 76% 0, 96% 50%, 76% 100%, 65% 100%, 85% 50%);
+    }
+    .governance-photo::after {
+        background: #eaf7ff;
+        clip-path: polygon(82% 0, 100% 0, 100% 100%, 82% 100%, 100% 50%);
+        pointer-events: none;
+    }
+    [data-bs-theme="dark"] .governance-photo::before { background: #152d4080; }
+    [data-bs-theme="dark"] .governance-banner .governance-photo::after { background: #152d40; }
+}
+.governance-banner-copy { padding: 24px; }
+.governance-title-row, .indicator-title { display: flex; align-items: center; gap: 16px; }
+.governance-icon { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #16baf0, #0867bd); box-shadow: inset 0 1px 2px #ffffff80; font-size: 22px; }
+.governance-title-row .governance-icon { width: 54px; height: 54px; flex-basis: 54px; font-size: 24px; }
+.governance-title-row .eyebrow { margin-bottom: 4px; font-size: 11px; }
+.governance-banner h1 { font-size: clamp(25px, 2.6vw, 34px); color: var(--navy); margin: 0; }
+.governance-banner-copy > p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 16px 0; }
+.governance-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.governance-stat { display: flex; align-items: center; gap: 10px; background: #e1f4ff; padding: 10px 16px; border-radius: 12px; font-size: 11px; }
+.governance-stat:nth-child(2) { background: #e7f6f1; }
+.governance-stat > i { font-size: 22px; color: #079caa; }
+.governance-stat strong { display: block; font-size: 21px; line-height: 1.2; }
+.governance-summary a { margin-left: auto; gap: 12px; font-size: 12px; }
+.governance-explorer { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 24px; margin-top: 28px; padding: 20px; border-radius: 22px; background: #eaf7fd; }
+.governance-filters { background: #ffffffbf; border-radius: 16px; padding: 22px 18px; }
+.governance-filters legend { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+.governance-filters label { display: flex; align-items: baseline; gap: 9px; font-size: 13px; margin-bottom: 18px; cursor: pointer; }
+.governance-filters input { accent-color: #0867bd; }
+.governance-data-note { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.governance-results { min-width: 0; }
+.governance-results-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 4px 0 22px; }
+.governance-results-heading h2 { font-size: 26px; color: var(--navy); }
+.governance-results-heading p { font-size: 12px; color: var(--muted); margin-bottom: 0; }
+.governance-results-heading .eyebrow { font-size: 10px; }
+.governance-search { flex: 0 1 260px; }
+.governance-search > p { text-align: right; margin-bottom: 8px; }
+.governance-search > div { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #cde4f5; border-radius: 30px; padding: 9px 14px; }
+.governance-search input { min-width: 0; width: 100%; background: transparent; border: 0; color: var(--text); font-size: 12px; }
+.governance-search > div:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.governance-search input:focus { outline: none; }
+.governance-indicators { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.governance-indicator { background: #fff; border: 1px solid #dceef9; border-radius: 16px; box-shadow: inset 0 1px 0 #fff, 0 4px 14px #0867bd05; }
+.indicator-card-summary { display: flex; flex-direction: column; min-height: 265px; padding: 20px 16px; border-radius: inherit; }
+.governance-indicator:hover { border-color: #64cce4; }
+.governance-indicator[hidden] { display: none; }
+.indicator-title { gap: 10px; min-height: 58px; margin-bottom: 18px; }
+.indicator-title .governance-icon { width: 42px; height: 42px; flex-basis: 42px; font-size: 18px; }
+.indicator-title h3 { font-size: 15px; line-height: 1.4; margin: 0; }
+.indicator-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.indicator-category { align-self: start; font-size: 11px; border-radius: 20px; background: #e8f5ff; padding: 4px 10px; color: #0867bd; }
+.indicator-card-summary > p { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 18px 0 0; }
+.indicator-empty { padding: 40px 20px; text-align: center; }
+.governance-related { padding-top: 36px; scroll-margin-top: 120px; }
+.governance-related .section-heading h2 { font-size: 28px; }
+.governance-related-card { display: flex; align-items: center; gap: 18px; max-width: 650px; padding: 22px; border: 1px solid #dceef9; border-radius: 16px; background: #fff; }
+.governance-related-card h3 { font-size: 16px; line-height: 1.5; }
+.governance-related-card p { font-size: 13px; color: var(--muted); margin: 0; }
+.governance-related-card > i { color: var(--blue); margin-left: auto; }
+.governance-related-card:hover { border-color: #64cce4; }
+[data-bs-theme="dark"] .governance-page { background: #0c1926; }
+[data-bs-theme="dark"] .governance-banner, [data-bs-theme="dark"] .governance-explorer { background: #152d40; border-color: #334b61; }
+[data-bs-theme="dark"] .governance-photo::after { background: linear-gradient(90deg, transparent 70%, #152d40); }
+[data-bs-theme="dark"] :is(.governance-filters, .governance-indicator, .governance-related-card, .governance-search > div) { background: #192c40; border-color: #334b61; box-shadow: none; }
+[data-bs-theme="dark"] :is(.governance-stat, .indicator-category) { background: #23465c; color: #b8e4ff; }
+[data-bs-theme="dark"] :is(.governance-banner h1, .governance-results-heading h2) { color: #90cdff; }
+@media (max-width: 1199.98px) { .governance-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); } .governance-results-heading { flex-direction: column; align-items: stretch; } .governance-search { flex-basis: auto; } }
+@media (max-width: 767.98px) { .governance-banner { grid-template-columns: 1fr; } .governance-photo { min-height: 200px; } .governance-photo::after { background: linear-gradient(0deg, #eaf7ff, transparent 40%); } .governance-banner-copy { padding: 22px; } .governance-explorer { grid-template-columns: 1fr; padding: 14px; } .governance-filters label { display: inline-flex; margin-right: 14px; } .governance-summary a { margin-left: 0; } }
+@media (max-width: 479.98px) { .governance-indicators { grid-template-columns: 1fr; } .governance-indicator { min-height: 0; } .governance-related-card { align-items: start; padding: 16px; gap: 12px; } }
+
+/* Subtle connected-grid texture, behind section content only. */
+.governance-banner, .governance-explorer {
+    position: relative;
+    isolation: isolate;
+}
+.governance-banner::before, .governance-explorer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: .05;
+    background-image: radial-gradient(circle at 1px 1px, #079b96 2px, transparent 3px), linear-gradient(#0867bd 1px, transparent 1px), linear-gradient(90deg, #0867bd 1px, transparent 1px);
+    background-size: 80px 80px, 40px 40px, 40px 40px;
+}
+.governance-indicator, .governance-related-card, .governance-summary a {
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.governance-indicator { position: relative; }
+.governance-indicator::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #19bce7, #0867bd, #1bd0ae);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease;
+}
+.indicator-title .governance-icon, .indicator-title h3, .governance-related-card > i {
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+.governance-summary a { box-shadow: 0 4px 18px #089bc32e, 0 0 12px #10cab41c; }
+.governance-filters label { padding: 9px 10px; border: 1px solid transparent; border-radius: 10px; margin-bottom: 8px; transition: background .2s, box-shadow .2s; }
+.governance-filters label:has(input:checked) { background: #0abdd414; border-color: #39bcd657; box-shadow: 0 0 14px #0abdd41c; }
+.governance-search > div { box-shadow: inset 0 2px 5px #0867bd08; transition: box-shadow .25s, border-color .25s; }
+.governance-search > div:focus-within { border-color: #25bdd2; box-shadow: inset 0 1px 5px #0867bd0d, 0 0 18px #0bbac333; }
+.governance-search > div:focus-within > i { animation: search-glow 1.7s ease-in-out infinite; }
+@keyframes search-glow { 50% { color: #079b96; filter: drop-shadow(0 0 4px #16c9d3); transform: scale(1.1); } }
+.indicator-metrics { margin-top: auto; padding-top: 20px; }
+.indicator-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 20px; background: #0b94bd12; color: var(--muted); font-size: 10px; }
+.indicator-status > span { width: 5px; height: 5px; border-radius: 50%; background: #079caa; }
+.indicator-progress-label { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 7px; color: var(--muted); font-size: 10px; }
+.indicator-progress { height: 4px; overflow: hidden; border-radius: 8px; background: #0d98c31a; }
+.indicator-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0867bd, #18bdb0); transform: scaleX(0); transform-origin: left; transition: transform 1.2s ease; }
+.metrics-visible .indicator-progress > span { transform: scaleX(1); }
+.indicator-metrics small { display: block; margin-top: 7px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.governance-indicators { align-items: stretch; }
+.indicator-card-summary { height: 100%; }
+@media (hover: hover) and (pointer: fine) {
+    .governance-page .governance-indicator:hover { transform: translateY(-6px); box-shadow: 0 10px 25px #0867bd18, 0 0 16px #11bcba24; }
+    .governance-indicator:hover::after { opacity: 1; }
+    .governance-indicator:hover .governance-icon { transform: scale(1.04); box-shadow: 0 0 18px #08b8d457; }
+    .governance-indicator:hover h3 { transform: translateX(3px); }
+    .governance-page .governance-related-card:hover, .governance-summary a:hover { transform: translateY(-4px); box-shadow: 0 8px 22px #0867bd20, 0 0 15px #0bbcab26; }
+    .governance-related-card:hover > i { transform: translate(3px, -3px); }
+}
+.governance-related-card:focus-visible, .governance-summary a:focus-visible { outline: 2px solid #079b96; outline-offset: 4px; box-shadow: 0 0 18px #10bbc340; }
+@media (prefers-reduced-motion: reduce) {
+    .governance-page *, .governance-page *::after { animation: none !important; transition: none !important; }
+    .governance-page .governance-indicator:hover, .governance-page .governance-related-card:hover, .governance-summary a:hover, .governance-indicator:hover .governance-icon, .governance-indicator:hover h3, .governance-related-card:hover > i { transform: none; }
+    .indicator-progress > span { transform: scaleX(1); }
+}

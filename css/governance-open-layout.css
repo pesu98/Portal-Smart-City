@@ -1,0 +1,17 @@
+/* Open layout for Governance only; retain the domain colour on cards and controls. */
+.governance-page.domain-theme.domain-governance { background: #fff; }
+.domain-governance .governance-banner,
+.domain-governance .governance-explorer,
+.domain-governance .governance-filters {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.domain-governance .governance-banner::before,
+.domain-governance .governance-explorer::before { content: none; }
+.domain-governance .governance-explorer { padding: 0; margin-top: 40px; }
+.domain-governance .governance-filters { padding-left: 0; }
+.domain-governance .governance-building { --theme-soft: #fff; }
+[data-bs-theme="dark"] .governance-page.domain-theme.domain-governance { background: #0c1926; }
+[data-bs-theme="dark"] .domain-governance .governance-building { --theme-soft: #0c1926; }
