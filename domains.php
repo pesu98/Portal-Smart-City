@@ -18,6 +18,7 @@ require __DIR__ . '/includes/header.php';
   <section class="domains-hero reveal" aria-labelledby="domains-title">
     <div class="container domains-hero-layout">
       <div class="domains-hero-copy">
+        <?php portal_breadcrumb([['Domains', null]]); ?>
         <p class="hero-eyebrow">Our focus areas</p>
         <h1 id="domains-title">Smart City <span>Domains</span></h1>
         <p>Explore the key areas shaping a smarter, more sustainable and liveable Iskandar Puteri.</p>

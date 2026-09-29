@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <main class="governance-page domain-theme domain-mobility">
   <div class="indicator-domain-hero domain-hero-illustrated"><div class="container">
-    <nav class="governance-breadcrumb" aria-label="Breadcrumb"><a href="domains.php">Domains</a><span aria-hidden="true">/</span><span aria-current="page">Smart Mobility</span></nav>
+    <?php portal_breadcrumb([['Domains', 'domains.php'], ['Smart Mobility', null]]); ?>
     <section class="governance-banner" aria-labelledby="governance-title">
       <div class="governance-banner-copy">
         <div class="governance-title-row"><span class="governance-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><div><span class="eyebrow">Featured domain</span><h1 id="governance-title">Smart Mobility</h1></div></div>

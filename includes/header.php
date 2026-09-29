@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/breadcrumb.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -22,6 +23,7 @@
   <?php foreach ($pageStyles ?? [] as $stylesheet): ?>
     <link rel="stylesheet" href="<?= htmlspecialchars($stylesheet, ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../' . $stylesheet) ?>">
   <?php endforeach; ?>
+  <link rel="stylesheet" href="css/breadcrumb.css?v=<?= filemtime(__DIR__ . '/../css/breadcrumb.css') ?>">
 </head>
 
 <body>

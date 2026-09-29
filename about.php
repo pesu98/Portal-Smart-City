@@ -14,7 +14,7 @@ require __DIR__ . '/includes/header.php';
   <section class="about-hero">
     <img src="images/Iskandar-Puteri.jpeg" alt="Iskandar Puteri cityscape" fetchpriority="high">
     <div class="container about-hero-copy">
-      <nav aria-label="Breadcrumb"><a href="index.php">Home</a><span> / </span><span aria-current="page">About Iskandar Puteri</span></nav>
+      <?php portal_breadcrumb([['About', null], ['Iskandar Puteri', null]]); ?>
       <span class="about-kicker">01 / A city with tomorrow in mind</span>
       <h1>Discover Smart<br><em>Iskandar Puteri</em></h1>
       <p>Building a smarter, more sustainable and liveable city through innovation, technology and community collaboration.</p>
