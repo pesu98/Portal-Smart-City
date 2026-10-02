@@ -410,164 +410,60 @@
     }
 }
 
-/* Softly blended skyline within the Governance hero. */
-.domain-governance .indicator-domain-hero {
+/* Shared bottom-right skyline treatment for all seven domain heroes. */
+.domain-theme .indicator-domain-hero.domain-hero-illustrated {
+    position: relative;
     padding-bottom: 0;
+    overflow: hidden;
 }
-
-.domain-governance .indicator-domain-hero .governance-banner {
+.domain-theme .domain-hero-illustrated .governance-banner {
     position: static;
+    grid-template-columns: minmax(0, 1fr);
     padding-bottom: 28px;
 }
-
-.domain-governance .indicator-domain-hero .governance-banner-copy {
+.domain-theme .domain-hero-illustrated .governance-banner-copy {
+    position: relative;
+    z-index: 1;
+    width: 62%;
     padding-right: 20px;
 }
-
-.domain-governance .indicator-domain-hero .governance-skyline {
+.domain-hero-illustration {
     position: absolute;
     right: 0;
     bottom: 14px;
     width: min(40%, 660px);
-    display: block;
-    pointer-events: none;
-    opacity: .93;
-    filter: drop-shadow(0 -4px 8px #4abaff24) drop-shadow(0 -2px 4px #36d8c718);
-}
-
-.governance-skyline svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
-    mask-image: linear-gradient(90deg, transparent, #000 18%);
-}
-
-@media (max-width: 991.98px) and (min-width: 768px) {
-    .domain-governance .indicator-domain-hero .governance-skyline {
-        width: 36%;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .domain-governance .indicator-domain-hero .governance-banner {
-        padding-bottom: 0;
-    }
-
-    .domain-governance .indicator-domain-hero .governance-banner-copy {
-        padding-right: 0;
-    }
-
-    .domain-governance .indicator-domain-hero .governance-skyline {
-        position: relative;
-        bottom: 8px;
-        grid-column: 1;
-        grid-row: 2;
-        width: min(100%, 520px);
-        margin-left: auto;
-    }
-}
-
-.domain-economy .indicator-domain-hero {
-    padding-bottom: 0;
-}
-
-.domain-economy .indicator-domain-hero .governance-banner {
-    position: static;
-    padding-bottom: 28px;
-}
-
-.domain-economy .indicator-domain-hero .economy-skyline {
-    position: absolute;
-    right: 0;
-    bottom: 14px;
-    width: min(43%, 700px);
-    opacity: .93;
-    pointer-events: none;
-    filter: drop-shadow(0 -3px 8px #36d8c71a);
-}
-
-.economy-skyline img {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    object-fit: contain;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
-    mask-image: linear-gradient(90deg, transparent, #000 18%);
-}
-
-@media (max-width: 767.98px) {
-    .domain-economy .indicator-domain-hero .governance-banner {
-        padding-bottom: 0;
-    }
-
-    .domain-economy .indicator-domain-hero .economy-skyline {
-        position: relative;
-        bottom: 8px;
-        grid-column: 1;
-        grid-row: 2;
-        width: min(100%, 520px);
-        margin-left: auto;
-    }
-
-    .economy-skyline img {
-        height: auto;
-    }
-}
-
-/* Match Governance's integrated skyline treatment without stretching the artwork. */
-.domain-economy .indicator-domain-hero .governance-banner-copy {
-    padding-right: 20px;
-}
-
-.domain-economy .indicator-domain-hero .economy-skyline {
-    width: min(40%, 660px);
-    bottom: 2px;
+    aspect-ratio: 3.2 / 1;
     display: flex;
-    justify-content: flex-end;
     align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+    opacity: .93;
     filter: drop-shadow(0 -4px 8px #4abaff24) drop-shadow(0 -2px 4px #36d8c718);
 }
-
-.economy-skyline img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 320px;
+.domain-hero-illustration > :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
     object-fit: contain;
+    object-position: right bottom;
+    transform: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
     mask-image: linear-gradient(90deg, transparent, #000 18%);
 }
-
 @media (max-width: 991.98px) and (min-width: 768px) {
-    .domain-economy .indicator-domain-hero .economy-skyline {
-        width: 36%;
-    }
+    .domain-hero-illustration { width: 36%; }
+    .domain-theme .domain-hero-illustrated .governance-banner-copy { width: 66%; }
 }
-
 @media (max-width: 767.98px) {
-    .domain-economy .indicator-domain-hero .governance-banner-copy {
-        padding-right: 0;
-    }
-
-    .domain-economy .indicator-domain-hero .economy-skyline {
+    .domain-theme .domain-hero-illustrated .governance-banner { padding-bottom: 8px; }
+    .domain-theme .domain-hero-illustrated .governance-banner-copy { width: 100%; padding-right: 0; }
+    .domain-hero-illustration {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        grid-column: 1;
         width: min(100%, 520px);
-        bottom: 0;
+        margin-left: auto;
     }
-
-    .economy-skyline img {
-        max-height: 250px;
-    }
-}
-
-/* Feather the replacement artwork into the hero, preserving its proportions. */
-.economy-skyline img {
-    transform: scale(1.08);
-    transform-origin: right bottom;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 92%, transparent), linear-gradient(0deg, transparent, #000 12%);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 92%, transparent), linear-gradient(0deg, transparent, #000 12%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
 }

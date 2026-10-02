@@ -4,13 +4,20 @@
  const slides = [...root.querySelectorAll('.news-feature-slide')];
  const controls = root.querySelector('.news-feature-controls');
  const dots = [...controls.querySelectorAll('[data-slide]')];
+ const sideList = root.querySelector('.news-side-list');
+ const sideStories = [...sideList.querySelectorAll('[data-story]')];
  let selected = 0;
  function showSlide(index) {
-   selected = Math.max(0, Math.min(slides.length - 1, index));
+   selected = (index + slides.length) % slides.length;
    slides.forEach((slide,i) => { slide.hidden = i !== selected; });
    dots.forEach((dot,i) => dot.setAttribute('aria-pressed', String(i === selected)));
-   controls.querySelector('[data-step="-1"]').disabled = selected === 0;
-   controls.querySelector('[data-step="1"]').disabled = selected === slides.length - 1;
+   sideStories.forEach(item => { item.hidden = true; });
+   for (let offset = 1; offset <= Math.min(3, slides.length - 1); offset++) {
+     const nextIndex = (selected + offset) % slides.length;
+     const item = sideStories.find(story => Number(story.dataset.story) === nextIndex);
+     if (item) { item.hidden = false; sideList.append(item); }
+   }
+   controls.querySelectorAll('[data-step]').forEach(button => { button.disabled = slides.length < 2; });
    root.querySelector('#news-feature-status').textContent = 'Featured news ' + (selected + 1) + ' of ' + slides.length;
  }
  dots.forEach((dot,i) => dot.addEventListener('click', () => showSlide(i)));

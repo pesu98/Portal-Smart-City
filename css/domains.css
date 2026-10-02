@@ -172,9 +172,18 @@
 }
 
 @media (min-width:1200px) {
-    .domain-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-    .domain-card, .domain-card:nth-child(n+5) { grid-column: span 2; }
-    .domain-card:nth-child(5) { grid-column: 2 / span 2; }
+    .domain-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .domain-card,
+    .domain-card:nth-child(n+5) {
+        grid-column: span 2;
+    }
+
+    .domain-card:nth-child(5) {
+        grid-column: 2 / span 2;
+    }
 }
 
 .domain-card[hidden] {

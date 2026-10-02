@@ -1150,23 +1150,33 @@ header {
 
 /* Match the heading's Bootstrap container at every screen size. */
 @media (min-width: 576px) {
-    .initiative-slider { --slider-container-width: 540px; }
+    .initiative-slider {
+        --slider-container-width: 540px;
+    }
 }
 
 @media (min-width: 768px) {
-    .initiative-slider { --slider-container-width: 720px; }
+    .initiative-slider {
+        --slider-container-width: 720px;
+    }
 }
 
 @media (min-width: 992px) {
-    .initiative-slider { --slider-container-width: 960px; }
+    .initiative-slider {
+        --slider-container-width: 960px;
+    }
 }
 
 @media (min-width: 1200px) {
-    .initiative-slider { --slider-container-width: 1140px; }
+    .initiative-slider {
+        --slider-container-width: 1140px;
+    }
 }
 
 @media (min-width: 1400px) {
-    .initiative-slider { --slider-container-width: 1320px; }
+    .initiative-slider {
+        --slider-container-width: 1320px;
+    }
 }
 
 .initiative-track {
@@ -1709,8 +1719,15 @@ header {
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 
-.partner-rows { display: grid; gap: 22px; }
-.partner-rows .partner-track { gap: 0; }
+.partner-rows {
+    display: grid;
+    gap: 22px;
+}
+
+.partner-rows .partner-track {
+    gap: 0;
+}
+
 .partner-group {
     display: flex;
     flex-shrink: 0;
@@ -1720,8 +1737,16 @@ header {
     min-width: 100vw;
     padding-right: 20px;
 }
-.partner-rows .partner-track-reverse { animation-direction: reverse; }
-.partner-marquee:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+.partner-rows .partner-track-reverse {
+    animation-direction: reverse;
+}
+
+.partner-marquee:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+}
+
 .partner-track {
     display: flex;
     width: max-content;
@@ -2656,6 +2681,7 @@ html[data-bs-theme="dark"] {
         font-size: 13px;
     }
 }
+
 /* Shape the header surface without moving the navbar's inner content. */
 header#top {
     isolation: isolate;
@@ -2666,6 +2692,7 @@ header#top {
     -webkit-backdrop-filter: none;
     transition: top .25s ease;
 }
+
 header#top::before {
     content: "";
     position: absolute;
@@ -2679,29 +2706,58 @@ header#top::before {
     pointer-events: none;
     transition: inset .25s ease, border-radius .25s ease;
 }
-header#top.is-scrolled { top: 12px; }
+
+header#top.is-scrolled {
+    top: 12px;
+}
+
 header#top.is-scrolled::before {
     inset-inline: clamp(4px, 1.5vw, 24px);
     border: 1px solid rgba(255, 255, 255, .65);
     border-radius: 999px;
 }
-header#top.is-scrolled:has(.collapse.show, .collapsing)::before { border-radius: 24px; }
-header#top.is-scrolled .scroll-progress { opacity: 0; }
+
+header#top.is-scrolled:has(.collapse.show, .collapsing)::before {
+    border-radius: 24px;
+}
+
+header#top.is-scrolled .scroll-progress {
+    opacity: 0;
+}
+
 [data-bs-theme="dark"] header#top::before {
     background: rgba(12, 25, 38, .88);
     border-color: #334b61;
 }
+
 @media (max-width:575.98px) {
-    header#top.is-scrolled { top: 6px; }
-    header#top.is-scrolled::before { inset-inline: 4px; }
+    header#top.is-scrolled {
+        top: 6px;
+    }
+
+    header#top.is-scrolled::before {
+        inset-inline: 4px;
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    header#top, header#top::before { transition: none; }
+
+    header#top,
+    header#top::before {
+        transition: none;
+    }
 }
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    header#top::before { background: #fff; }
-    [data-bs-theme="dark"] header#top::before { background: #0c1926; }
+    header#top::before {
+        background: #fff;
+    }
+
+    [data-bs-theme="dark"] header#top::before {
+        background: #0c1926;
+    }
 }
+
 /* Text-only hover feedback for main navigation and submenu links. */
 #top .navbar-nav .nav-link:hover,
 #top .navbar-nav .nav-link.show,
@@ -2711,15 +2767,18 @@ header#top.is-scrolled .scroll-progress { opacity: 0; }
     border-color: transparent;
     box-shadow: none;
 }
+
 #top .navbar-nav .nav-link:hover:not(.dropdown-toggle)::after {
     background: transparent;
 }
+
 /* Bootstrap focuses dropdown triggers when opened, including on hover. */
 #top .navbar-nav .nav-link:focus,
 #top .navbar-nav .nav-link:focus-visible {
     outline: none;
     box-shadow: none;
 }
+
 .keyboard-navigation #top .navbar-nav .nav-link:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 3px;

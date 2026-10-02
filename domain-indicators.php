@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <main class="governance-page domain-theme domain-<?= $key ?>">
   <div class="container">
-    <?php portal_breadcrumb([['Domains', 'domains.php'], [$name, null]]); ?>
+    <?php portal_breadcrumb([['Domains', 'domains.php'], [$name, null]], false); ?>
     <section class="section-pad fractal-panel" aria-labelledby="domain-indicators-title">
       <div class="fractal-glass" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="section-heading">

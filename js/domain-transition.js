@@ -41,6 +41,8 @@
     overview.setAttribute('aria-busy', 'true');
     notice.textContent = 'Loading indicators…';
     const animations = [];
+    let expandingCard = null;
+    const expandGovernance = card.classList.contains('domain-governance') && !reduced.matches;
 
     try {
       const response = await fetch(card.href);
@@ -51,9 +53,29 @@
       if (!main) throw new Error('Indicators unavailable');
       await Promise.all([...doc.querySelectorAll('link[rel="stylesheet"]')].map(link => stylesheet(new URL(link.getAttribute('href'), response.url).href)));
       document.body.classList.add('domain-transition-active');
+      if (expandGovernance) {
+        const rect = card.getBoundingClientRect();
+        expandingCard = card.cloneNode(true);
+        expandingCard.removeAttribute('href');
+        expandingCard.setAttribute('aria-hidden', 'true');
+        expandingCard.style.cssText = `position:fixed;left:0;top:0;width:100vw;height:100vh;margin:0;max-width:none;max-height:none;box-sizing:border-box;z-index:10000;pointer-events:none;overflow:hidden;transform-origin:top left;will-change:transform,opacity;`;
+        document.body.append(expandingCard);
+        const surface = expandingCard.animate([
+          { transform: `translate(${rect.left}px, ${rect.top}px) scale(${rect.width / innerWidth}, ${rect.height / innerHeight})`, borderRadius: getComputedStyle(card).borderRadius, background: 'rgba(45, 60, 113, 0.08)' },
+          { transform: 'translate(0, 0) scale(1)', borderRadius: '0px', background: 'rgba(45, 60, 113, 0.08)', borderColor: 'transparent', boxShadow: 'none' }
+        ], { duration: 800, easing: 'cubic-bezier(.22,.75,.25,1)', fill: 'forwards' });
+        animations.push(surface);
+        const copy = expandingCard.querySelector('.domain-card-content');
+        // Keep the real card's text undistorted while only its surface expands.
+        if (copy) copy.style.visibility = 'hidden';
+      }
       if (!reduced.matches) {
         cards.forEach((item, index) => {
           if (item === card) {
+            if (expandGovernance) {
+              animations.push(item.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
+              return;
+            }
             animations.push(item.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-24px)' }], { duration: 240, fill: 'forwards' }));
             return;
           }
@@ -64,7 +86,8 @@
             { transform: selectedCard ? 'scale(1.05)' : `translate(${Math.cos(angle) * innerWidth}px,${Math.sin(angle) * innerHeight}px) rotate(${(Math.random() - .5) * 35}deg)`, opacity: 0 }
           ], { duration: 480, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'forwards' }));
         });
-        await Promise.all(animations.map(animation => animation.finished));
+        if (expandGovernance) await new Promise(resolve => setTimeout(resolve, 380));
+        else await Promise.all(animations.map(animation => animation.finished));
       }
       current = document.createElement('div');
       current.className = 'domain-indicator-view';
@@ -78,7 +101,13 @@
       domainContent.after(current);
       scrollTo({ top: 0, behavior: 'instant' });
       if (!reduced.matches) {
-        panel.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+        const arrival = panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: expandGovernance ? 450 : 220, easing: 'cubic-bezier(.22,.75,.25,1)' });
+        if (expandingCard) {
+          const dissolve = expandingCard.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
+          await Promise.all([arrival.finished, dissolve.finished, ...animations.map(animation => animation.finished)]);
+          expandingCard.remove();
+          expandingCard = null;
+        }
       }
       // Run only the fetched page's own inline initializer, not the shared footer scripts.
       if (initializer && !initializer.src) {
@@ -93,11 +122,11 @@
     } catch (error) {
       current?.remove(); current = null;
       domainContent.hidden = false;
-    hero.hidden = false;
+      hero.hidden = false;
       notice.textContent = 'Unable to load indicators. Please try again.';
       document.body.classList.remove('domain-transition-active');
     } finally {
-
+      expandingCard?.remove();
       animations.forEach(animation => animation.cancel());
       overview.removeAttribute('aria-busy');
       if (current) notice.textContent = '';

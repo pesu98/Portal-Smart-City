@@ -1,11 +1,11 @@
 <?php
 $pageTitle = 'Bandar Pintar Iskandar Puteri';
 $activePage = 'home';
-$pageStyles = ['css/home-scroll-story.css'];
+$pageStyles = ['css/home-scroll-story.css', 'css/home-partners.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 
-<main>
+<main class="home-page">
   <section class="hero reveal" aria-labelledby="hero-title">
     <div class="container hero-layout">
       <div class="hero-content">
@@ -84,24 +84,30 @@ require __DIR__ . '/includes/header.php';
         <img class="city-story-second" src="images/Iskandar-Puteri.jpeg" alt="" loading="lazy">
       </div>
       <svg class="city-story-mask" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
-        <defs><mask id="city-word-mask" maskUnits="userSpaceOnUse" x="-18000" y="-18000" width="36000" height="36000">
-          <rect x="-18000" y="-18000" width="36000" height="36000" fill="white"/>
-          <g class="city-story-letters" fill="black" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="142">
-            <text x="600" y="300" textLength="1050" lengthAdjust="spacingAndGlyphs">ISKANDAR</text>
-            <text x="600" y="445" textLength="770" lengthAdjust="spacingAndGlyphs">PUTERI</text>
-          </g>
-        </mask></defs>
-        <rect width="1200" height="700" fill="var(--story-surface)" mask="url(#city-word-mask)"/>
+        <defs>
+          <mask id="city-word-mask" maskUnits="userSpaceOnUse" x="-18000" y="-18000" width="36000" height="36000">
+            <rect x="-18000" y="-18000" width="36000" height="36000" fill="white" />
+            <g class="city-story-letters" fill="black" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="142">
+              <text x="600" y="300" textLength="1050" lengthAdjust="spacingAndGlyphs">ISKANDAR</text>
+              <text x="600" y="445" textLength="770" lengthAdjust="spacingAndGlyphs">PUTERI</text>
+            </g>
+          </mask>
+        </defs>
+        <rect width="1200" height="700" fill="var(--story-surface)" mask="url(#city-word-mask)" />
       </svg>
       <h2 id="city-story-title">Our city, connected</h2>
       <span class="visually-hidden">Iskandar Puteri</span>
       <div class="city-story-cards">
-        <article class="city-story-card"><i class="fa-solid fa-users" aria-hidden="true"></i><strong>647,202</strong><h3>Population</h3></article>
-        <article class="city-story-card"><i class="fa-solid fa-map" aria-hidden="true"></i><strong>402 <span class="city-story-unit">km²</span></strong><h3>City Area</h3></article>
+        <article class="city-story-card"><i class="fa-solid fa-users" aria-hidden="true"></i><strong>647,202</strong>
+          <h3>Population</h3>
+        </article>
+        <article class="city-story-card"><i class="fa-solid fa-map" aria-hidden="true"></i><strong>402 <span class="city-story-unit">km²</span></strong>
+          <h3>City Area</h3>
+        </article>
       </div>
     </div>
   </section>
-  <script src="js/home-scroll-story.js" defer></script>
+  <script src="js/home-scroll-story.js?v=<?= filemtime(__DIR__ . '/js/home-scroll-story.js') ?>" defer></script>
 
   <section class="initiatives-section section-pad reveal" id="initiatives" aria-labelledby="initiatives-title">
     <div class="container section-heading reveal"><span class="eyebrow">Ideas in action</span>
@@ -268,24 +274,27 @@ require __DIR__ . '/includes/header.php';
   <section class="partners-section section-pad reveal" id="partners" aria-labelledby="partners-title">
     <div class="container section-heading reveal"><span class="eyebrow">Working together</span>
       <h2 id="partners-title">Strategic Partners</h2>
-      <p>Collaboration helps turn a smart city vision into lasting change.<br><br></p>
+      <p>Collaboration helps turn a smart city vision into lasting change.</p>
     </div>
-    <?php $partnerImages = ['1.jpg', '2.png', '3.png', '4.png', '5.jpg', '6.jpg']; ?>
-    <div class="partner-rows">
-      <?php for ($row = 0; $row < 2; $row++): ?>
-        <div class="partner-marquee"<?= $row === 0 ? ' aria-label="Strategic partner logos" tabindex="0"' : ' aria-hidden="true"' ?>>
-          <div class="partner-track<?= $row === 1 ? ' partner-track-reverse' : '' ?>">
-            <?php for ($copy = 0; $copy < 2; $copy++): ?>
-              <div class="partner-group"<?= $copy === 1 ? ' aria-hidden="true"' : '' ?>>
-                <?php foreach ($partnerImages as $number => $partnerImage): ?>
-                  <div class="partner-logo"><img src="images/<?= $partnerImage ?>" alt="<?= $copy === 0 && $row === 0 ? 'Strategic partner ' . ($number + 1) . ' logo' : '' ?>"></div>
-                <?php endforeach; ?>
-              </div>
-            <?php endfor; ?>
+    <?php $partners = [
+      ['1.jpg', 'ICT Johor'], ['2.png', 'Iskandar Regional Development Authority'],
+      ['3.png', 'Johor'], ['4.png', 'Government of Malaysia'],
+      ['logo2.png', 'Majlis Bandaraya Iskandar Puteri'],
+      ['smartcitylogo.png', 'Smart City Iskandar Puteri'],
+      ['5.jpg', 'Majlis Bandaraya Johor Bahru'], ['6.jpg', 'Majlis Perbandaran Kulai'],
+      ['mbpg.png', 'Majlis Bandaraya Pasir Gudang'],
+    ]; ?>
+    <div class="partner-carousel" role="region" aria-label="Strategic partner logos" aria-roledescription="carousel">
+      <div class="partner-carousel-stage">
+        <?php foreach ($partners as [$image, $name]): ?>
+          <div class="partner-carousel-item">
+            <img src="images/<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($name) ?>" loading="lazy" decoding="async">
           </div>
-        </div>
-      <?php endfor; ?>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
 </main>
+<script src="js/home-partners.js?v=<?= filemtime(__DIR__ . '/js/home-partners.js') ?>" defer></script>
+<script src="js/home-section-fade.js?v=<?= filemtime(__DIR__ . '/js/home-section-fade.js') ?>" defer></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

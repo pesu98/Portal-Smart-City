@@ -35,6 +35,9 @@
    dialog.querySelector('#gallery-photo-error').hidden = true;
    image.alt = caption;
    image.src = 'images/'+file;
+   const download = dialog.querySelector('#gallery-download');
+   download.href = image.src;
+   download.download = file.split('/').pop();
    dialog.querySelector('#gallery-photo-caption').textContent = caption;
    dialog.querySelector('#gallery-photo-count').textContent = 'Photo '+(photoIndex+1)+' of '+album.photos.length;
    dialog.querySelector('#gallery-prev').disabled = photoIndex === 0;
@@ -66,10 +69,8 @@
  dialog.querySelector('#gallery-close').addEventListener('click',close);
  dialog.addEventListener('close',()=>{
    document.body.style.overflow=oldOverflow ?? '';
-   dialog.classList.remove('gallery-expanded','gallery-hide-info');
-   dialog.querySelector('#gallery-info-toggle').setAttribute('aria-pressed','true');
-   dialog.querySelector('#gallery-info-toggle').setAttribute('aria-label','Hide photo information');
-   dialog.querySelector('#gallery-fullscreen').setAttribute('aria-label','Enter fullscreen');
+   dialog.classList.remove('gallery-expanded');
+   fullscreenLabel();
    returnFocus?.focus();
  });
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}});
@@ -84,13 +85,18 @@
  stage.addEventListener('touchstart',event=>{if(event.touches.length===1)touchStart=[event.touches[0].clientX,event.touches[0].clientY];else touchStart=null;},{passive:true});
  stage.addEventListener('touchend',event=>{if(!touchStart)return;const dx=event.changedTouches[0].clientX-touchStart[0],dy=event.changedTouches[0].clientY-touchStart[1];if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)photo(photoIndex+(dx<0?1:-1));touchStart=null;},{passive:true});
  stage.addEventListener('touchcancel',()=>{touchStart=null;});
- dialog.querySelector('#gallery-info-toggle').addEventListener('click',event=>{
-   const hidden=dialog.classList.toggle('gallery-hide-info');
-   event.currentTarget.setAttribute('aria-pressed',String(!hidden));
-   event.currentTarget.setAttribute('aria-label',hidden?'Show photo information':'Hide photo information');
- });
  const fullscreen=dialog.querySelector('#gallery-fullscreen');
- function fullscreenLabel(){fullscreen.setAttribute('aria-label',(document.fullscreenElement===dialog||dialog.classList.contains('gallery-expanded'))?'Exit fullscreen':'Enter fullscreen');}
+ function fullscreenLabel(){
+   const expanded = document.fullscreenElement===dialog || dialog.classList.contains('gallery-expanded');
+   fullscreen.setAttribute('aria-label',expanded?'Exit fullscreen':'Enter fullscreen');
+   fullscreen.setAttribute('aria-pressed',String(expanded));
+   fullscreen.querySelector('i').className = 'fa-solid ' + (expanded ? 'fa-compress' : 'fa-expand');
+ }
+ dialog.addEventListener('cancel',event=>{
+   if(dialog.classList.contains('gallery-expanded')) {
+     event.preventDefault();dialog.classList.remove('gallery-expanded');fullscreenLabel();fullscreen.focus();
+   }
+ });
  fullscreen.addEventListener('click',async()=>{
    try{
      if(document.fullscreenElement===dialog)await document.exitFullscreen();

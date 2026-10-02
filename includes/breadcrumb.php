@@ -1,6 +1,10 @@
 <?php
-function portal_breadcrumb(array $items): void {
-    array_unshift($items, ['Home', 'index.php']);
+function portal_breadcrumb(array $items, ?bool $includeHome = null): void
+{
+    // Main menu pages need no breadcrumb; nested pages start at their menu.
+    if (count($items) < 2) return;
+    $includeHome ??= false;
+    if ($includeHome) array_unshift($items, ['Home', 'index.php']);
     echo '<nav class="portal-breadcrumb" aria-label="Breadcrumb"><ol>';
     foreach ($items as $index => $item) {
         echo '<li>';

@@ -1,15 +1,90 @@
-.governance-banner-layered { overflow: visible; margin-top: 45px; }
-.governance-building { position: relative; min-height: 250px; isolation: isolate; }
-.governance-building-backdrop { position: absolute; inset: 0; overflow: hidden; border-radius: 22px 0 0 22px; }
-.governance-building-backdrop img { width: 100%; height: 100%; object-fit: cover; opacity: 1; }
-.governance-building-backdrop::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--theme-soft, #e8f5ff); opacity: .1; pointer-events: none; }
-.governance-building-backdrop::after { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--theme-soft, #e8f5ff); clip-path: polygon(77% 0, 100% 0, 100% 100%, 77% 100%, 96% 50%); filter: none; pointer-events: none; }
-.governance-building-backdrop { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent 100%); mask-image: linear-gradient(90deg, #000 85%, transparent 100%); }
-.governance-building-foreground { position: absolute; z-index: 1; height: calc(100% + 40px); width: 125%; max-width: none; left: -12.5%; bottom: 0; object-fit: contain; object-position: center bottom; filter: drop-shadow(5px 5px 4px #12384c1a); pointer-events: none; }
-.governance-banner-layered .governance-banner-copy { position: relative; z-index: 2; }
+.governance-banner-layered {
+    overflow: visible;
+    margin-top: 45px;
+}
+
+.governance-building {
+    position: relative;
+    min-height: 250px;
+    isolation: isolate;
+}
+
+.governance-building-backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 22px 0 0 22px;
+}
+
+.governance-building-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+}
+
+.governance-building-backdrop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--theme-soft, #e8f5ff);
+    opacity: .1;
+    pointer-events: none;
+}
+
+.governance-building-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--theme-soft, #e8f5ff);
+    clip-path: polygon(77% 0, 100% 0, 100% 100%, 77% 100%, 96% 50%);
+    filter: none;
+    pointer-events: none;
+}
+
+.governance-building-backdrop {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 85%, transparent 100%);
+}
+
+.governance-building-foreground {
+    position: absolute;
+    z-index: 1;
+    height: calc(100% + 40px);
+    width: 125%;
+    max-width: none;
+    left: -12.5%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(5px 5px 4px #12384c1a);
+    pointer-events: none;
+}
+
+.governance-banner-layered .governance-banner-copy {
+    position: relative;
+    z-index: 2;
+}
+
 @media (max-width: 767.98px) {
-    .governance-building { min-height: 240px; }
-    .governance-building-backdrop { border-radius: 22px 22px 0 0; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-    .governance-building-backdrop::after { clip-path: polygon(0 82%, 50% 96%, 100% 82%, 100% 100%, 0 100%); }
-    .governance-building-foreground { width: 100%; left: 0; }
+    .governance-building {
+        min-height: 240px;
+    }
+
+    .governance-building-backdrop {
+        border-radius: 22px 22px 0 0;
+        -webkit-mask-image: linear-gradient(#000 80%, transparent);
+        mask-image: linear-gradient(#000 80%, transparent);
+    }
+
+    .governance-building-backdrop::after {
+        clip-path: polygon(0 82%, 50% 96%, 100% 82%, 100% 100%, 0 100%);
+    }
+
+    .governance-building-foreground {
+        width: 100%;
+        left: 0;
+    }
 }

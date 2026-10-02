@@ -41,7 +41,9 @@
               document.documentElement.classList.add('keyboard-navigation');
           }
       });
-      document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), { passive: true });
+      document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), {
+          passive: true
+      });
       // Bootstrap loads after this script; initialize hover once it is ready.
       document.addEventListener('DOMContentLoaded', () => {
           if (!window.bootstrap?.Dropdown) return;
@@ -291,7 +293,10 @@
                   return;
               }
               const match = [...document.querySelectorAll('.kpi-card, .initiative-card, .news-card, .domain-card')].find(item => item.textContent.toLowerCase().includes(query));
-              if (match?.classList.contains('domain-card')) { match.hidden = false; match.open = true; }
+              if (match?.classList.contains('domain-card')) {
+                  match.hidden = false;
+                  match.open = true;
+              }
               result.textContent = match ? '' : `No results found for “${query}”.`;
               if (match) match.scrollIntoView({
                   behavior: 'smooth',
@@ -321,10 +326,7 @@
       if ('IntersectionObserver' in window) {
           const revealObserver = new IntersectionObserver(entries => {
               entries.forEach(entry => {
-                  if (entry.isIntersecting) {
-                      entry.target.classList.add('is-visible');
-                      revealObserver.unobserve(entry.target);
-                  }
+                  entry.target.classList.toggle('is-visible', entry.isIntersecting);
               });
           }, {
               threshold: 0,
@@ -336,19 +338,23 @@
       }
       const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
       if (motionAllowed && 'IntersectionObserver' in window) {
+          const countFrames = new WeakMap();
           const countObserver = new IntersectionObserver(entries => {
               entries.forEach(entry => {
-                  if (!entry.isIntersecting) return;
                   const number = entry.target;
+                  cancelAnimationFrame(countFrames.get(number));
+                  if (!entry.isIntersecting) {
+                      number.textContent = number.dataset.count;
+                      return;
+                  }
                   const target = Number(number.dataset.count);
                   const started = performance.now();
                   const animate = now => {
                       const progress = Math.min((now - started) / 1200, 1);
                       number.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
-                      if (progress < 1) requestAnimationFrame(animate);
+                      if (progress < 1) countFrames.set(number, requestAnimationFrame(animate));
                   };
-                  requestAnimationFrame(animate);
-                  countObserver.unobserve(number);
+                  countFrames.set(number, requestAnimationFrame(animate));
               });
           }, {
               threshold: 0.6

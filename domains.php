@@ -53,5 +53,5 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 </main>
-<script src="js/domain-transition.js" defer></script>
+<script src="js/domain-transition.js?v=<?= filemtime(__DIR__ . '/js/domain-transition.js') ?>" defer></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

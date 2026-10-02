@@ -1,14 +1,59 @@
 /* Shared domain palette: cards and their destination pages use these tokens. */
-.domain-governance { --domain-accent: #2d3c71; --domain-tint: #eef1fb; --domain-ink: #1d2954; }
-.domain-economy { --domain-accent: #0f7549; --domain-tint: #e5f8f1; --domain-ink: #064e32; }
-.domain-living { --domain-accent: #a76815; --domain-tint: #fff3e5; --domain-ink: #6a3c05; }
-.domain-people { --domain-accent: #4e3c98; --domain-tint: #eeebff; --domain-ink: #3e2d7f; }
-.domain-mobility { --domain-accent: #a0344e; --domain-tint: #fff0f3; --domain-ink: #7d1f38; }
-.domain-environment { --domain-accent: #4f6c1b; --domain-tint: #f1f7e4; --domain-ink: #374d0f; }
-.domain-infrastructure { --domain-accent: #056c6f; --domain-tint: #e2f7f7; --domain-ink: #054c4e; }
-.domain-card { border-color: color-mix(in srgb, var(--domain-accent) 23%, white); }
-.domain-card h3, .domain-card-action { color: var(--domain-ink); }
-.domain-card:hover { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px color-mix(in srgb, var(--domain-accent) 35%, transparent), 0 10px 25px color-mix(in srgb, var(--domain-accent) 12%, transparent); }
+.domain-governance {
+    --domain-accent: #2d3c71;
+    --domain-tint: #eef1fb;
+    --domain-ink: #1d2954;
+}
+
+.domain-economy {
+    --domain-accent: #0f7549;
+    --domain-tint: #e5f8f1;
+    --domain-ink: #064e32;
+}
+
+.domain-living {
+    --domain-accent: #a76815;
+    --domain-tint: #fff3e5;
+    --domain-ink: #6a3c05;
+}
+
+.domain-people {
+    --domain-accent: #4e3c98;
+    --domain-tint: #eeebff;
+    --domain-ink: #3e2d7f;
+}
+
+.domain-mobility {
+    --domain-accent: #a0344e;
+    --domain-tint: #fff0f3;
+    --domain-ink: #7d1f38;
+}
+
+.domain-environment {
+    --domain-accent: #4f6c1b;
+    --domain-tint: #f1f7e4;
+    --domain-ink: #374d0f;
+}
+
+.domain-infrastructure {
+    --domain-accent: #056c6f;
+    --domain-tint: #e2f7f7;
+    --domain-ink: #054c4e;
+}
+
+.domain-card {
+    border-color: color-mix(in srgb, var(--domain-accent) 23%, white);
+}
+
+.domain-card h3,
+.domain-card-action {
+    color: var(--domain-ink);
+}
+
+.domain-card:hover {
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px color-mix(in srgb, var(--domain-accent) 35%, transparent), 0 10px 25px color-mix(in srgb, var(--domain-accent) 12%, transparent);
+}
+
 .domain-theme {
     --blue: var(--domain-ink);
     --navy: var(--domain-ink);
@@ -18,30 +63,127 @@
     --theme-soft: var(--domain-tint);
     --theme-glow: color-mix(in srgb, var(--domain-accent) 22%, transparent);
 }
-.governance-page.domain-theme { background: linear-gradient(135deg, var(--theme-soft), var(--theme-surface) 60%, var(--theme-soft)); }
-.domain-theme .governance-banner, .domain-theme .fractal-panel { background: linear-gradient(110deg, var(--theme-soft), var(--theme-surface)); border-color: var(--line); }
-.domain-theme .governance-explorer { background: var(--theme-soft); }
-.domain-theme .governance-photo::after { background: var(--theme-soft); }
-.domain-theme .governance-photo::before { background: color-mix(in srgb, var(--theme-soft) 50%, transparent); }
-.domain-theme :is(.eyebrow, .governance-stat > i, .section-heading h2, .fractal-panel h1, .indicator-title h3) { color: var(--domain-ink); }
-.domain-theme .governance-icon { background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink)); }
-.domain-theme :is(.governance-stat, .indicator-category) { background: var(--theme-soft); color: var(--domain-ink); }
-.domain-theme .solid-button { background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink)); color: #fff; border-color: var(--domain-accent); box-shadow: 0 4px 18px var(--theme-glow); }
-.domain-theme .solid-button:hover { background: var(--domain-ink); }
-.domain-theme .governance-filters input { accent-color: var(--domain-accent); }
-.domain-theme .governance-filters label:has(input:checked) { background: var(--theme-soft); border-color: var(--domain-accent); box-shadow: 0 0 14px var(--theme-glow); }
-.domain-theme .governance-indicator::after { background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink), var(--domain-accent)); }
-.domain-theme :is(.governance-indicator, .governance-related-card, .governance-search > div) { border-color: var(--line); }
-.domain-theme :is(.governance-indicator:hover, .governance-related-card:hover, .governance-search > div:focus-within, .governance-summary a:hover) { border-color: var(--domain-accent); box-shadow: 0 8px 22px var(--theme-glow); }
-.domain-theme .governance-indicator:hover .governance-icon { box-shadow: 0 0 18px var(--theme-glow); }
-.domain-theme .indicator-progress > span { background: linear-gradient(90deg, var(--domain-ink), var(--domain-accent)); }
-.domain-theme .indicator-status > span { background: var(--domain-accent); }
-.domain-theme :is(.indicator-progress, .indicator-status) { background: var(--theme-soft); }
-.domain-theme :is(.governance-banner, .governance-explorer)::before { background-image: radial-gradient(circle at 1px 1px, var(--domain-accent) 2px, transparent 3px), linear-gradient(var(--domain-accent) 1px, transparent 1px), linear-gradient(90deg, var(--domain-accent) 1px, transparent 1px); }
-.domain-theme .fractal-glass span { background: linear-gradient(125deg, #ffffffc9, var(--theme-glow) 40%, #ffffffa8 41%, var(--theme-glow) 75%, #ffffffb8); }
-[data-bs-theme="dark"] .domain-theme { --theme-surface: #152536; --theme-soft: color-mix(in srgb, var(--domain-accent) 15%, #152536); --domain-ink: color-mix(in srgb, var(--domain-accent) 45%, white); --line: color-mix(in srgb, var(--domain-accent) 30%, #263747); }
-[data-bs-theme="dark"] .domain-card { background: linear-gradient(135deg, color-mix(in srgb, var(--domain-accent) 20%, #192c40), #192c40); }
-[data-bs-theme="dark"] .domain-card h3, [data-bs-theme="dark"] .domain-card-action { color: color-mix(in srgb, var(--domain-accent) 45%, white); }
-[data-bs-theme="dark"] .domain-theme :is(.governance-banner h1, .governance-results-heading h2) { color: var(--domain-ink); }
-[data-bs-theme="dark"] .domain-theme .solid-button { background: var(--domain-accent); color: #071b2b; }
-@media (max-width: 767.98px) { .domain-theme .governance-photo::after { background: linear-gradient(0deg, var(--theme-soft), transparent 40%); } }
+
+.governance-page.domain-theme {
+    background: linear-gradient(135deg, var(--theme-soft), var(--theme-surface) 60%, var(--theme-soft));
+}
+
+.domain-theme .governance-banner,
+.domain-theme .fractal-panel {
+    background: linear-gradient(110deg, var(--theme-soft), var(--theme-surface));
+    border-color: var(--line);
+}
+
+.domain-theme .governance-explorer {
+    background: var(--theme-soft);
+}
+
+.domain-theme .governance-photo::after {
+    background: var(--theme-soft);
+}
+
+.domain-theme .governance-photo::before {
+    background: color-mix(in srgb, var(--theme-soft) 50%, transparent);
+}
+
+.domain-theme :is(.eyebrow, .governance-stat > i, .section-heading h2, .fractal-panel h1, .indicator-title h3) {
+    color: var(--domain-ink);
+}
+
+.domain-theme .governance-icon {
+    background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink));
+}
+
+.domain-theme :is(.governance-stat, .indicator-category) {
+    background: var(--theme-soft);
+    color: var(--domain-ink);
+}
+
+.domain-theme .solid-button {
+    background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink));
+    color: #fff;
+    border-color: var(--domain-accent);
+    box-shadow: 0 4px 18px var(--theme-glow);
+}
+
+.domain-theme .solid-button:hover {
+    background: var(--domain-ink);
+}
+
+.domain-theme .governance-filters input {
+    accent-color: var(--domain-accent);
+}
+
+.domain-theme .governance-filters label:has(input:checked) {
+    background: var(--theme-soft);
+    border-color: var(--domain-accent);
+    box-shadow: 0 0 14px var(--theme-glow);
+}
+
+.domain-theme .governance-indicator::after {
+    background: linear-gradient(135deg, var(--domain-accent), var(--domain-ink), var(--domain-accent));
+}
+
+.domain-theme :is(.governance-indicator, .governance-related-card, .governance-search > div) {
+    border-color: var(--line);
+}
+
+.domain-theme :is(.governance-indicator:hover, .governance-related-card:hover, .governance-search > div:focus-within, .governance-summary a:hover) {
+    border-color: var(--domain-accent);
+    box-shadow: 0 8px 22px var(--theme-glow);
+}
+
+.domain-theme .governance-indicator:hover .governance-icon {
+    box-shadow: 0 0 18px var(--theme-glow);
+}
+
+.domain-theme .indicator-progress>span {
+    background: linear-gradient(90deg, var(--domain-ink), var(--domain-accent));
+}
+
+.domain-theme .indicator-status>span {
+    background: var(--domain-accent);
+}
+
+.domain-theme :is(.indicator-progress, .indicator-status) {
+    background: var(--theme-soft);
+}
+
+.domain-theme :is(.governance-banner, .governance-explorer)::before {
+    background-image: radial-gradient(circle at 1px 1px, var(--domain-accent) 2px, transparent 3px), linear-gradient(var(--domain-accent) 1px, transparent 1px), linear-gradient(90deg, var(--domain-accent) 1px, transparent 1px);
+}
+
+.domain-theme .fractal-glass span {
+    background: linear-gradient(125deg, #ffffffc9, var(--theme-glow) 40%, #ffffffa8 41%, var(--theme-glow) 75%, #ffffffb8);
+}
+
+[data-bs-theme="dark"] .domain-theme {
+    --theme-surface: #152536;
+    --theme-soft: color-mix(in srgb, var(--domain-accent) 15%, #152536);
+    --domain-ink: color-mix(in srgb, var(--domain-accent) 45%, white);
+    --line: color-mix(in srgb, var(--domain-accent) 30%, #263747);
+}
+
+[data-bs-theme="dark"] .domain-card {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--domain-accent) 20%, #192c40), #192c40);
+}
+
+[data-bs-theme="dark"] .domain-card h3,
+[data-bs-theme="dark"] .domain-card-action {
+    color: color-mix(in srgb, var(--domain-accent) 45%, white);
+}
+
+[data-bs-theme="dark"] .domain-theme :is(.governance-banner h1, .governance-results-heading h2) {
+    color: var(--domain-ink);
+}
+
+[data-bs-theme="dark"] .domain-theme .solid-button {
+    background: var(--domain-accent);
+    color: #071b2b;
+}
+
+@media (max-width: 767.98px) {
+    .domain-theme .governance-photo::after {
+        background: linear-gradient(0deg, var(--theme-soft), transparent 40%);
+    }
+}
