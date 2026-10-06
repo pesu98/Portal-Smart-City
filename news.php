@@ -24,7 +24,7 @@ $stories = array_slice($allNews, 0, 5);
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="news-page">
-    <section class="news-banner">
+    <section class="portal-page-hero news-banner">
         <div class="container"><?php portal_breadcrumb([['Media', null], ['News', null]]); ?><h1>News &amp; Media</h1>
             <p>Stay updated with the latest news, events and announcements<br>on Smart Iskandar Puteri.</p>
         </div>

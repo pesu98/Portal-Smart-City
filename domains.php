@@ -15,7 +15,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="domains-page">
-  <section class="domains-hero reveal" aria-labelledby="domains-title">
+  <section class="portal-page-hero domains-hero reveal" aria-labelledby="domains-title">
     <div class="container domains-hero-layout">
       <div class="domains-hero-copy">
         <?php portal_breadcrumb([['Domains', null]]); ?>

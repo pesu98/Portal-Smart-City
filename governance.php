@@ -5,7 +5,7 @@ $pageStyles = ['css/about-governance.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="ag-page">
-  <section class="ag-hero">
+  <section class="portal-page-hero ag-hero">
     <div class="container">
       <?php portal_breadcrumb([['About', 'about.php'], ['Governance', null]]); ?>
       <span class="ag-label">Working together for a smarter city</span>

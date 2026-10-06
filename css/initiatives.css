@@ -12,3 +12,9 @@
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
 }
+
+/* Photo hero with a readable navy overlay. */
+.initiatives-page .il-hero {
+    background: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120), url('../images/iniatives-hero.png') center / cover no-repeat;
+}
+.initiatives-page .il-hero::before { display: none; }

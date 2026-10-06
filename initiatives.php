@@ -24,24 +24,12 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="initiatives-page">
-    <section class="il-hero">
+    <section class="portal-page-hero il-hero">
         <div class="container">
             <div class="il-hero-copy"><span class="il-eyebrow">Smart City Initiatives</span>
                 <h1>Explore Smart City<br>Initiatives</h1>
                 <p>Browse the initiatives driving Smart City Iskandar Puteri across governance, economy, living, people, mobility, environment, and infrastructure.</p>
             </div>
-            <div class="il-hero-art" aria-hidden="true"><svg viewBox="0 0 500 230">
-                    <path d="M20 75 150 30 175 150 285 105 415 50 480 125 315 205 175 150M150 30 285 105 415 50 315 205" fill="none" stroke="currentColor" stroke-width="2" />
-                    <g fill="currentColor">
-                        <circle cx="20" cy="75" r="6" />
-                        <circle cx="150" cy="30" r="7" />
-                        <circle cx="175" cy="150" r="6" />
-                        <circle cx="285" cy="105" r="8" />
-                        <circle cx="415" cy="50" r="6" />
-                        <circle cx="480" cy="125" r="6" />
-                        <circle cx="315" cy="205" r="7" />
-                    </g>
-                </svg><img src="images/infrastructure-skyline.png" alt=""></div>
         </div>
     </section>
     <div class="container il-body">

@@ -3,3 +3,8 @@
 @media(prefers-reduced-motion:reduce){.db-packet{display:none}.db-bar-fill{transition:none}}
 @media(max-width:991px){.db-filters{flex-wrap:wrap}.db-filters label{flex:1 1 25%}.db-kpis{grid-template-columns:repeat(2,1fr)}.db-two{grid-template-columns:1fr}.db-overall{gap:25px}.db-hero-art{opacity:.5}.db-hero-copy{width:80%}}
 @media(max-width:600px){.db-hero{padding-top:38px}.db-hero-copy{width:100%}.db-hero-art{opacity:.15;width:70%}.db-filters label{flex-basis:100%}.db-overall,.db-insights{grid-template-columns:1fr}.db-card{padding:21px}.db-kpis{gap:12px}.db-bar-row{grid-template-columns:105px minmax(0,1fr) 33px;gap:8px;font-size:10px}.db-donut-layout{gap:15px}.db-donut{width:125px;height:125px}.db-updated{white-space:normal}.db-trend{overflow-x:auto}.db-trend svg{min-width:500px}}
+
+/* Dashboard photograph with the shared navy hero overlay. */
+.db-page .db-hero {
+    background: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120), url('../images/dashboard-hero.jpg') center / cover no-repeat;
+}

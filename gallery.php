@@ -18,7 +18,7 @@ rsort($years);
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="gallery-page">
-    <section class="gallery-hero">
+    <section class="portal-page-hero gallery-hero">
         <div class="container"><?php portal_breadcrumb([['Media', null], ['Gallery', null]]); ?><h1>Gallery</h1>
             <p>Explore images of city development, smart initiatives and a more connected Iskandar Puteri.</p>
         </div>

@@ -1,0 +1,61 @@
+/* Main-page heroes share the About page's generous viewport height. */
+section.portal-page-hero {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 85svh;
+    height: auto;
+    display: grid;
+    align-items: center;
+    padding-block: 40px 64px;
+}
+.portal-page-hero > .container {
+    width: 100%;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.portal-page-hero .hero-content { padding-block: 0; }
+.home-page .hero {
+    background: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120), url("../images/miniature.jpg") center 33% / cover no-repeat;
+}
+.home-page .hero-layout { grid-template-columns: minmax(0, 1fr); }
+.home-page .hero-content { width: 100%; max-width: 1000px; }
+.home-page .hero-eyebrow {
+    color: #8be5ed;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+.home-page .hero h1 {
+    font-size: clamp(40px, 5.2vw, 78px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 20px 0 26px;
+}
+.home-page .hero h1 span { color: #65e3e8; }
+.home-page .hero-description {
+    max-width: 670px;
+    color: #e2eff7;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+.home-page .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 36px; margin-top: 25px; }
+.home-page .home-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff70;
+    color: #fff;
+    text-decoration: none;
+}
+.home-page .home-hero-link:hover { color: #65e3e8; }
+.home-page .home-hero-link:focus-visible { outline: 2px solid #65e3e8; outline-offset: 6px; }
+@media (max-width: 767.98px) {
+    section.portal-page-hero {
+        min-height: max(620px, 85svh);
+        padding-block: 40px 45px;
+    }
+}

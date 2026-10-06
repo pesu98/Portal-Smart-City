@@ -1,3 +1,11 @@
+  <button class="portal-back-top" type="button" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28V4M5 15 16 4l11 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="js/back-to-top.js?v=<?= filemtime(__DIR__ . '/../js/back-to-top.js') ?>" defer></script>
+  <button class="portal-back-top" type="button" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28V4M5 15 16 4l11 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="js/back-to-top.js?v=<?= filemtime(__DIR__ . '/../js/back-to-top.js') ?>" defer></script>
   <footer id="contact">
       <div class="container footer-grid">
           <div class="footer-about"><a class="footer-logo" href="index.php"><img class="smart-city-brand-logo" src="images/sip.png" alt="Smart City Iskandar Puteri logo"><span><strong>SMART CITY</strong><strong>ISKANDAR PUTERI</strong></span></a>

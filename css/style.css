@@ -386,13 +386,13 @@ header#top {
 }
 
 .hero {
-    min-height: 520px;
+    min-height: 407px;
     color: #fff;
     background: linear-gradient(90deg, #004d89f0 0%, #005b9fc7 31%, #005b9f24 74%), url("../images/miniature.jpg") center 33%/cover no-repeat;
 }
 
 .hero-layout {
-    min-height: 520px;
+    min-height: 407px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -2783,3 +2783,31 @@ header#top.is-scrolled .scroll-progress {
     outline: 2px solid var(--blue);
     outline-offset: 3px;
 }
+
+/* Shared back-to-top control, kept above the footer by back-to-top.js. */
+.portal-back-top {
+    position: fixed;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: 24px;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 15px;
+    border: 1px solid #ffffff45;
+    border-radius: 50%;
+    background: #0872cd;
+    color: white;
+    box-shadow: 0 5px 18px #005ca82b;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+.portal-back-top[hidden] { display: none; }
+.portal-back-top svg { width: 100%; height: 100%; }
+.portal-back-top:hover { background: #075ca7; box-shadow: 0 7px 22px #005ca844; }
+.portal-back-top:focus-visible { outline: 3px solid #26c7d0; outline-offset: 4px; }
+@media (max-width: 650px) {
+    .portal-back-top { right: max(16px, env(safe-area-inset-right)); width: 52px; height: 52px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .portal-back-top { transition: none; } }
