@@ -41,7 +41,7 @@
             <li class="nav-item"><a class="nav-link<?= ($activePage ?? '') === 'home' ? ' active' : '' ?>" href="index.php" <?= ($activePage ?? '') === 'home' ? ' aria-current="page"' : '' ?>>Home</a></li>
             <li class="nav-item"><a class="nav-link<?= ($activePage ?? '') === 'domains' ? ' active' : '' ?>" href="domains.php" <?= ($activePage ?? '') === 'domains' ? ' aria-current="page"' : '' ?>>Domains</a></li>
             <li class="nav-item"><a class="nav-link<?= ($activePage ?? '') === 'dashboard' ? ' active' : '' ?>" href="dashboard.php" <?= ($activePage ?? '') === 'dashboard' ? ' aria-current="page"' : '' ?>>Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link<?= ($activePage ?? '') === 'initiatives' ? ' active' : '' ?>" href="initiatives.php" <?= ($activePage ?? '') === 'initiatives' ? ' aria-current="page"' : '' ?>>Initiatives</a></li>
+            <li class="nav-item"><a class="nav-link<?= in_array($activePage ?? '', ['initiatives', 'parkmax'], true) ? ' active' : '' ?>" href="initiatives.php" <?= ($activePage ?? '') === 'initiatives' ? ' aria-current="page"' : '' ?>>Initiatives</a></li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle<?= in_array($activePage ?? '', ['news', 'gallery'], true) ? ' active' : '' ?>" id="media-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false">Media</button>
               <ul class="dropdown-menu dropdown-menu-xl-end" aria-labelledby="media-menu">
@@ -55,7 +55,7 @@
                 <li><a class="dropdown-item<?= ($activePage ?? '') === 'about' ? ' active' : '' ?>" href="about.php" <?= ($activePage ?? '') === 'about' ? ' aria-current="page"' : '' ?>>Iskandar Puteri</a></li>
                 <li><a class="dropdown-item<?= ($activePage ?? '') === 'governance' ? ' active' : '' ?>" href="governance.php" <?= ($activePage ?? '') === 'governance' ? ' aria-current="page"' : '' ?>>Governance</a></li>
                 <li><a class="dropdown-item<?= ($activePage ?? '') === 'journey' ? ' active' : '' ?>" href="journey.php" <?= ($activePage ?? '') === 'journey' ? ' aria-current="page"' : '' ?>>Journey</a></li>
-                <li><a class="dropdown-item<?= ($activePage ?? '') === 'achievements' ? ' active' : '' ?>" href="achievements.php" <?= ($activePage ?? '') === 'achievements' ? ' aria-current="page"' : '' ?>>Achievements</a></li>
+                <li><a class="dropdown-item<?= ($activePage ?? '') === 'achievements' ? ' active' : '' ?>" href="achievements.php" <?= ($activePage ?? '') === 'achievements' ? ' aria-current="page"' : '' ?>>Achievements &amp; Awards</a></li>
               </ul>
             </li>
           </ul>

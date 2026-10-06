@@ -138,6 +138,7 @@ require __DIR__ . '/includes/header.php';
               <div class="initiative-meta"><span>Smart Mobility</span><span class="status badge rounded-pill">Ongoing</span></div>
               <h3>ParkMax@MBIP Smart Parking</h3>
               <p>Making parking more convenient through digital parking payments, e-coupon purchases and balance management.</p>
+              <a href="parkmax.php" class="stretched-link" aria-label="Explore ParkMax@MBIP Smart Parking">Explore initiative <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </article>
         </div>
