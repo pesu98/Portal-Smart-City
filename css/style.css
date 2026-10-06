@@ -157,7 +157,7 @@ img {
 }
 
 /* Header and hero */
-header {
+header#top {
     position: sticky;
     top: 0;
     z-index: 20;
@@ -2070,7 +2070,7 @@ footer {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
 
-    header,
+    header#top,
     .hero-search,
     .hero-metric,
     .kpi-card,
@@ -2555,7 +2555,7 @@ html[data-bs-theme="dark"] {
     background: #0c1926;
 }
 
-[data-bs-theme="dark"] header {
+[data-bs-theme="dark"] header#top {
     background: rgba(12, 25, 38, .88);
     border-color: #334b61;
 }
