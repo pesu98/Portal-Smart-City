@@ -68,13 +68,14 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="governance-indicators" id="governance-indicators">
           <?php foreach ($indicators as [$name, $categoryIndex, $icon, $description]): ?>
-            <article class="governance-indicator" data-category="<?= $categoryIndex ?>">
+            <article class="governance-indicator" id="<?= strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $name), '-')) ?>" data-category="<?= $categoryIndex ?>">
               <div class="indicator-card-summary">
                 <div class="indicator-title"><span class="governance-icon"><i class="fa-solid <?= $icon ?>" aria-hidden="true"></i></span>
                   <h3><?= htmlspecialchars($name) ?></h3>
                 </div>
                 <span class="indicator-label">Category</span><span class="indicator-category"><?= htmlspecialchars($categories[$categoryIndex]) ?></span>
                 <p><?= htmlspecialchars($description) ?></p>
+                <?php if ($name === 'Intelligent Traffic Light System'): ?><a class="indicator-detail-link" href="intelligent-traffic-light.php">View indicator details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><?php endif; ?>
                 <div class="indicator-metrics">
                   <span class="indicator-status"><span aria-hidden="true"></span>Proposed indicator</span>
                   <div class="indicator-progress-label"><span>Progress preview</span><span>Sample 100%</span></div>

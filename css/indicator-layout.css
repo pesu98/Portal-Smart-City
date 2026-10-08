@@ -467,3 +467,8 @@
         margin-left: auto;
     }
 }
+/* Detail-page links and anchored indicator navigation. */
+.governance-indicator[id] { scroll-margin-top: 120px; }
+.indicator-detail-link { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 16px; color: var(--domain-accent, #1267aa); font-size: 13px; font-weight: 700; text-decoration: none; }
+.indicator-detail-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.indicator-detail-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
