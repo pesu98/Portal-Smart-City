@@ -25,6 +25,7 @@
   <?php endforeach; ?>
   <link rel="stylesheet" href="css/breadcrumb.css?v=<?= filemtime(__DIR__ . '/../css/breadcrumb.css') ?>">
   <link rel="stylesheet" href="css/page-heroes.css?v=<?= filemtime(__DIR__ . '/../css/page-heroes.css') ?>">
+  <link rel="stylesheet" href="css/filters.css?v=<?= filemtime(__DIR__ . '/../css/filters.css') ?>">
 </head>
 
 <body>

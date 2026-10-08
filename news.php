@@ -24,12 +24,12 @@ $stories = array_slice($allNews, 0, 5);
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="news-page">
-    <section class="portal-page-hero news-banner">
-        <div class="container"><?php portal_breadcrumb([['Media', null], ['News', null]]); ?><h1>News &amp; Media</h1>
-            <p>Stay updated with the latest news, events and announcements<br>on Smart Iskandar Puteri.</p>
+    <section class="portal-page-hero portal-image-hero news-banner">
+        <div class="container"><h1>News &amp;<br><span>Media</span></h1>
+            <p>Stay updated with the latest news, events and announcements<br>on Smart Iskandar Puteri.</p><a class="portal-hero-scroll" href="#page-content">Read the latest news <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
     </section>
-    <section class="news-recent container" aria-labelledby="recent-title">
+    <section class="news-recent container" aria-labelledby="recent-title" id="page-content">
         <div class="news-recent-heading"><span class="news-heading-icon"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>
             <div>
                 <h2 id="recent-title">Recently Added News</h2>
@@ -70,7 +70,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="news-filterbar" hidden>
             <label class="news-keyword"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Search news</span><input id="news-keyword" type="search" placeholder="Search news…" aria-controls="news-grid"></label>
-            <div class="news-year-filters" role="group" aria-label="Filter news by year"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><button type="button" data-year="all" aria-pressed="true">All Years</button><?php foreach ($years as $year): ?><button type="button" data-year="<?= $year ?>" aria-pressed="false"><?= $year ?></button><?php endforeach; ?></div>
+            <label class="news-year-select"><span>Year</span><select id="news-year" aria-controls="news-grid"><option value="all">All Years</option><?php foreach ($years as $year): ?><option value="<?= $year ?>"><?= $year ?></option><?php endforeach; ?></select></label>
         </div>
         <div class="news-browse-grid" id="news-grid">
             <?php foreach ($allNews as [$title, $description, $date, $label, $category, $image, $alt, $url]): ?>

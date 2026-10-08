@@ -295,6 +295,25 @@ header#top {
     background: transparent;
 }
 
+/* Use a separate underline so the dropdown caret remains visible. */
+.navbar-nav .dropdown-toggle.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 15px;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--blue);
+}
+
+@media (max-width: 1199.98px) {
+    .navbar-nav .dropdown-toggle.active::before {
+        bottom: 4px;
+        width: 35px;
+    }
+}
+
 .navbar-nav .dropdown-menu {
     min-width: 190px;
     padding: 8px;

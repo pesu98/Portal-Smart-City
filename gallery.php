@@ -18,12 +18,12 @@ rsort($years);
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="gallery-page">
-    <section class="portal-page-hero gallery-hero">
-        <div class="container"><?php portal_breadcrumb([['Media', null], ['Gallery', null]]); ?><h1>Gallery</h1>
-            <p>Explore images of city development, smart initiatives and a more connected Iskandar Puteri.</p>
+    <section class="portal-page-hero portal-image-hero gallery-hero">
+        <div class="container"><h1>Explore Our<br><span>Gallery</span></h1>
+            <p>Explore images of city development, smart initiatives and a more connected Iskandar Puteri.</p><a class="portal-hero-scroll" href="#page-content">Explore photo albums <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
     </section>
-    <section class="container gallery-content" aria-label="Photo albums">
+    <section class="container gallery-content" aria-label="Photo albums" id="page-content">
         <form class="gallery-filters" hidden><label class="gallery-year"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span class="visually-hidden">Album year</span><select id="gallery-year">
                     <option value="all">All Years</option><?php foreach ($years as $year): ?><option value="<?= $year ?>"><?= $year ?></option><?php endforeach; ?><option value="undated">Undated albums</option>
                 </select></label><label class="gallery-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Search albums</span><input id="gallery-search" type="search" placeholder="Search photos (event, location, keyword)"></label><button type="submit" class="gallery-primary">Search</button></form>

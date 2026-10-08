@@ -24,15 +24,15 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="initiatives-page">
-    <section class="portal-page-hero il-hero">
+    <section class="portal-page-hero portal-image-hero il-hero">
         <div class="container">
             <div class="il-hero-copy"><span class="il-eyebrow">Smart City Initiatives</span>
-                <h1>Explore Smart City<br>Initiatives</h1>
-                <p>Browse the initiatives driving Smart City Iskandar Puteri across governance, economy, living, people, mobility, environment, and infrastructure.</p>
+                <h1>Explore Smart City<br><span>Initiatives</span></h1>
+                <p>Browse the initiatives driving Smart City Iskandar Puteri across governance, economy, living, people, mobility, environment, and infrastructure.</p><a class="portal-hero-scroll" href="#page-content">Explore our initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
-    <div class="container il-body">
+    <div class="container il-body" id="page-content">
         <form class="il-filters" hidden>
             <div class="il-filter-grid"><label>Keyword<input id="initiative-keyword" type="search" placeholder="e.g. parking, drone, map"></label><label>Domain<select id="initiative-domain">
                         <option value="all">All Domains</option><?php foreach ($domains as $key => $name): ?><option value="<?= $key ?>"><?= $name ?></option><?php endforeach; ?>
@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
                         <option value="unknown">Year not specified</option>
                     </select></label></div>
             <div class="il-filter-bottom">
-                <div class="il-status" role="group" aria-label="Filter by status"><span>Status</span><?php foreach (['all' => 'All', 'ongoing' => 'Ongoing', 'completed' => 'Completed', 'planning' => 'Planning', 'featured' => 'Featured'] as $key => $label): ?><button type="button" data-status="<?= $key ?>" aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>"><?= $label ?></button><?php endforeach; ?></div><button class="il-reset" type="button">Reset filters</button>
+                <label class="il-status-select">Status<select id="initiative-status"><?php foreach (['all'=>'All Statuses','ongoing'=>'Ongoing','completed'=>'Completed','planning'=>'Planning','featured'=>'Featured'] as $key=>$label): ?><option value="<?= $key ?>"><?= $label ?></option><?php endforeach; ?></select></label><button class="il-reset" type="button">Reset filters</button>
             </div>
         </form>
         <section class="il-featured" aria-labelledby="featured-initiative"><span class="il-eyebrow">Featured initiative</span>

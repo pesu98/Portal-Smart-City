@@ -14,12 +14,12 @@
   root.querySelector('#initiative-count').textContent=`Showing ${Math.min(limit,matches.length)} of ${matches.length} initiatives`;
   root.querySelector('.il-empty').hidden=matches.length>0;
   more.hidden=matches.length<=limit;
-  root.querySelectorAll('[data-status]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.status===status)));
+  root.querySelector('#initiative-status').value=status;
  }
  function update(){limit=12;render();}
  keyword.addEventListener('input',update);
  [domain,year,sort].forEach(input=>input.addEventListener('change',update));
- root.querySelectorAll('[data-status]').forEach(button=>button.addEventListener('click',()=>{status=button.dataset.status;update();}));
+ root.querySelector('#initiative-status').addEventListener('change',event=>{status=event.target.value;update();});
  root.querySelectorAll('.il-reset').forEach(button=>button.addEventListener('click',()=>{keyword.value='';domain.value='all';year.value='all';sort.value='default';status='all';update();}));
  root.querySelector('.il-filters').addEventListener('submit',event=>{event.preventDefault();update();});
  more.addEventListener('click',()=>{limit+=12;render();});

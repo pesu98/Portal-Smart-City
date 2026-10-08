@@ -26,7 +26,7 @@
  showSlide(0);
  const section = root.querySelector('.news-browse');
  const cards = [...section.querySelectorAll('.news-tile')];
- const years = [...section.querySelectorAll('button[data-year]')];
+ const yearSelect = section.querySelector('#news-year');
  const search = section.querySelector('#news-keyword');
  const size = section.querySelector('#news-page-size');
  const pagination = section.querySelector('.news-pagination');
@@ -40,7 +40,7 @@
    const start = (page - 1) * perPage;
    const visible = new Set(matches.slice(start,start + perPage));
    cards.forEach(card => { card.hidden = !visible.has(card); });
-   years.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.year === year)));
+   yearSelect.value = year;
    section.querySelector('#news-results').textContent = matches.length ? 'Showing ' + (start + 1) + '–' + Math.min(start + perPage,matches.length) + ' of ' + matches.length + ' news' : 'Showing 0 news';
    section.querySelector('.news-no-results').hidden = matches.length > 0;
    pagination.replaceChildren();
@@ -62,7 +62,7 @@
      section.scrollIntoView({behavior:'instant',block:'start'});
    }
  }
- years.forEach(button => button.addEventListener('click', () => { year = button.dataset.year; page = 1; render(); }));
+ yearSelect.addEventListener('change', () => { year = yearSelect.value; page = 1; render(); });
  search.addEventListener('input', () => { page=1; render(); });
  size.addEventListener('change', () => { page=1; render(); });
  section.querySelector('#news-reset').addEventListener('click', () => { year='all'; page=1; search.value=''; render(); search.focus(); });

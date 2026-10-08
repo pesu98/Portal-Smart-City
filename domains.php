@@ -15,18 +15,18 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="domains-page">
-  <section class="portal-page-hero domains-hero reveal" aria-labelledby="domains-title">
+  <section class="portal-page-hero portal-image-hero domains-hero reveal" aria-labelledby="domains-title">
     <div class="container domains-hero-layout">
       <div class="domains-hero-copy">
         <?php portal_breadcrumb([['Domains', null]]); ?>
         <p class="hero-eyebrow">Our focus areas</p>
-        <h1 id="domains-title">Smart City <span>Domains</span></h1>
-        <p>Explore the key areas shaping a smarter, more sustainable and liveable Iskandar Puteri.</p>
+        <h1 id="domains-title">Smart City<br><span>Domains</span></h1>
+        <p>Explore the key areas shaping a smarter, more sustainable and liveable Iskandar Puteri, from innovation and connectivity to sustainability and community well-being.</p><a class="portal-hero-scroll" href="#page-content">Explore smart city domains <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
 
-  <section class="domains-overview reveal" aria-labelledby="domains-overview-title">
+  <section class="domains-overview reveal" aria-labelledby="domains-overview-title" id="page-content">
     <div class="container">
       <div class="domains-intro">
         <div class="section-heading">

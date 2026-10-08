@@ -14,13 +14,13 @@ $domains = [
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="about-page">
-  <section class="portal-page-hero about-hero">
+  <section class="portal-page-hero portal-image-hero about-hero">
     <img src="images/Iskandar-Puteri.jpeg" alt="Iskandar Puteri cityscape" fetchpriority="high">
     <div class="container about-hero-copy">
-      <?php portal_breadcrumb([['About', null], ['Iskandar Puteri', null]]); ?>
+      
       <h1>Discover Smart<br><em>Iskandar Puteri</em></h1>
       <p>Building a smarter, more sustainable and liveable city through innovation, technology and community collaboration.</p>
-      <a href="#smart-city" class="about-scroll">Discover our city <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      <a href="#smart-city" class="about-scroll portal-hero-scroll">Discover our city <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </section>
 

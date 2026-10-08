@@ -5,15 +5,16 @@ $pageStyles = ['css/about-governance.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="ag-page">
-  <section class="portal-page-hero ag-hero">
+  <section class="portal-page-hero portal-image-hero ag-hero">
+    <img class="governance-hero-photo" src="images/hero-gov.jpg?v=<?= filemtime(__DIR__ . '/images/hero-gov.jpg') ?>" alt="" fetchpriority="high">
     <div class="container">
-      <?php portal_breadcrumb([['About', 'about.php'], ['Governance', null]]); ?>
+
       <span class="ag-label">Working together for a smarter city</span>
-      <h1>Smart City Governance</h1>
-      <p>A collaborative approach to managing Iskandar Puteri's smart city development.</p>
+      <h1>Smart City<br><span>Governance</span></h1>
+      <p>A collaborative approach to managing Iskandar Puteri's smart city development, connecting stakeholders and initiatives to build a smarter, more sustainable city.</p><a class="portal-hero-scroll" href="#page-content">Explore our governance <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </section>
-  <section class="container ag-section ag-overview" aria-labelledby="overview-title">
+  <section class="container ag-section ag-overview" aria-labelledby="overview-title" id="page-content">
     <div><span class="ag-label">01 — Governance overview</span>
       <h2 id="overview-title">A shared direction.<br><em>Coordinated action.</em></h2>
       <p>MBIP's Smart City Unit guides and coordinates smart city planning and implementation under the supervision of the Mayor.</p>

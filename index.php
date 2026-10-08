@@ -6,14 +6,14 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <main class="home-page">
-  <section class="portal-page-hero hero reveal" aria-labelledby="hero-title">
+  <section class="portal-page-hero portal-image-hero hero reveal" aria-labelledby="hero-title">
     <div class="container hero-layout">
       <div class="hero-content">
         <p class="hero-eyebrow">Towards a smarter, sustainable and liveable city</p>
-        <h1 id="hero-title">Smart City <span>Iskandar Puteri</span></h1>
+        <h1 id="hero-title">Smart City<br><span>Iskandar Puteri</span></h1>
         <p class="hero-description">Harnessing technology, innovation and sustainability to build a smarter future for our community.</p>
         <div class="hero-actions">
-          <a class="home-hero-link" href="#about">Explore Smart City <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a class="home-hero-link portal-hero-scroll" href="#about">Explore our smart city <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>

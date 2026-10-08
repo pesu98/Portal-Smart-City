@@ -7,11 +7,7 @@
     color: var(--ag-ink)
 }
 
-.ag-hero {
-    padding: 42px 0 58px;
-    background: linear-gradient(120deg, #084773, #067dad);
-    color: #fff
-}
+/* Hero background and layout are owned by page-heroes.css and governance.php. */
 
 .ag-hero nav {
     font-size: 14px;
@@ -439,25 +435,9 @@
 }
 
 /* Page-scoped motion: never depends on the shared footer's reveal classes. */
-.ag-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: linear-gradient(90deg, #073d69f5, #075583da 55%, #0878878a), url("../images/hero-governance.jpg") center/cover
-}
-
 .ag-hero>.container {
     position: relative;
     z-index: 1
-}
-
-.ag-hero:before {
-    content: "";
-    position: absolute;
-    inset: -40%;
-    background: radial-gradient(ellipse at center, #41e8e22b, transparent 55%);
-    pointer-events: none;
-    opacity: 0
 }
 
 .ag-hero nav {
@@ -583,10 +563,6 @@
 
     .ag-motion .ag-hero nav:after {
         animation: ag-line .75s both
-    }
-
-    .ag-motion .ag-hero:before {
-        animation: ag-light .8s ease-out both
     }
 
     .ag-motion [data-ag-reveal] {
