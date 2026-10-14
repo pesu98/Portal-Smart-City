@@ -1,0 +1,63 @@
+/* Smart Governance domain hero, including the view opened from Domains cards. */
+.domain-theme.domain-governance .indicator-domain-hero {
+    min-height: 350px;
+    padding: 22px 0 0;
+    background: linear-gradient(115deg, var(--domain-accent), color-mix(in srgb, var(--domain-accent) 68%, #111827));
+    color: #fff;
+}
+.domain-governance .indicator-domain-hero .governance-banner {
+    display: block;
+    margin: 0;
+    padding: 0 0 70px;
+    min-height: 0;
+}
+.domain-governance .indicator-domain-hero .governance-banner-copy {
+    width: 62%;
+    max-width: 760px;
+    padding: 0 20px 0 0;
+    position: relative;
+    z-index: 1;
+}
+.domain-governance .indicator-domain-hero .eyebrow {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    margin-bottom: 14px;
+}
+.domain-governance .indicator-domain-hero h1 {
+    margin: 0;
+    font-size: clamp(32px, 3.8vw, 50px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    color: #fff;
+}
+.domain-governance .indicator-domain-hero .governance-banner-copy > p {
+    max-width: 670px;
+    margin: 20px 0 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ffffffda;
+}
+.domain-governance .indicator-domain-hero .governance-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.domain-governance .indicator-domain-hero .domain-hero-illustration {
+    width: min(40%, 660px);
+    right: 0;
+    bottom: 14px;
+}
+@media (max-width: 991.98px) and (min-width: 768px) {
+    .domain-governance .indicator-domain-hero .governance-banner-copy { width: 68%; }
+    .domain-governance .indicator-domain-hero .domain-hero-illustration { width: 34%; }
+}
+@media (max-width: 767.98px) {
+    .domain-theme.domain-governance .indicator-domain-hero { min-height: 0; padding-top: 20px; }
+    .domain-governance .indicator-domain-hero .governance-banner { display: grid; padding-bottom: 12px; gap: 24px; }
+    .domain-governance .indicator-domain-hero .governance-banner-copy { width: 100%; padding: 0; }
+    .domain-governance .indicator-domain-hero .domain-hero-illustration { position: relative; width: min(100%, 520px); right: auto; bottom: auto; margin-left: auto; }
+}

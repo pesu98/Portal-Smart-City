@@ -1,0 +1,133 @@
+/* Shared indicator-list layout for all seven domains, including card-loaded views. */
+.governance-page.domain-theme.domain-dashboard {
+ --domain-hero-accent:color-mix(in srgb,var(--domain-accent) 32%,white);
+ --domain-navy:#103761; --domain-muted:#59748c; --theme-surface:#fff;
+ background:linear-gradient(135deg,#f3f8fc,#eaf4fa); color:var(--domain-navy); padding-bottom:90px;
+}
+/* Hero and body use the same shared container width for aligned content. */
+.domain-dashboard .indicator-domain-hero.domain-photo-hero { min-height:450px; padding:38px 0 60px; background:#052941; }
+/* Lighter overlay across all domains, including the Mobility colour override. */
+.domain-dashboard .domain-photo-hero::before { background:linear-gradient(90deg,#052941ed,#05294170 65%,#05294120); opacity:.82; }
+.domain-dashboard .domain-photo-hero>.domain-hero-photo { object-position:center 48%; }
+.domain-dashboard .indicator-domain-hero .governance-banner { padding:0; }
+.domain-dashboard .domain-hero-illustrated .governance-banner-copy { width:74%; max-width:850px; padding:0 20px 0 0; border:0; }
+.domain-dashboard .indicator-domain-hero .eyebrow { font-size:11px; font-weight:800; letter-spacing:.13em; margin-bottom:10px; }
+.domain-dashboard .indicator-domain-hero h1 { color:#fff; font-family:Inter,sans-serif; font-size:clamp(34px,3.8vw,52px); font-weight:800; line-height:1.12; letter-spacing:-.025em; }
+.domain-dashboard .indicator-domain-hero .governance-banner-copy>p { color:#ffffffda; font-family:Inter,sans-serif; font-size:15px; line-height:1.8; margin:14px 0 16px; }
+.domain-dashboard .governance-summary { max-width:650px; gap:12px; }
+.domain-dashboard .indicator-domain-hero .governance-stat { background:#ffffff20; border:1px solid #ffffff25; backdrop-filter:blur(8px); color:#fff; font-size:11px; }
+.domain-dashboard .governance-explorer { margin-top:66px; }
+.domain-dashboard :is(.governance-results-heading,.section-heading) .eyebrow { color:var(--domain-accent); font-size:11px; letter-spacing:.15em; font-weight:800; }
+.domain-dashboard :is(.governance-results-heading,.section-heading) h2 { color:var(--domain-navy); font-weight:800; font-size:34px; letter-spacing:-.035em; }
+.domain-dashboard .governance-results-heading h2 { border-left:4px solid var(--domain-accent); padding-left:12px; margin-left:-16px; }
+.domain-dashboard .governance-results-heading { grid-template-columns:minmax(0,1.65fr) minmax(150px,.6fr) minmax(190px,.75fr); gap:22px; margin-bottom:28px; }
+.domain-dashboard .governance-results-heading p { font-size:13px; line-height:1.75; color:var(--domain-muted); }
+.domain-dashboard #indicator-count { font-size:11px; }
+.domain-dashboard .indicator-category-select label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.domain-dashboard .indicator-category-select select,.domain-dashboard .governance-search>div { height:44px; background:#fff; border:1px solid #e8f0f7; border-radius:28px; box-shadow:none; }
+.domain-dashboard .indicator-category-select select { color:#164572; font-weight:600; }
+.domain-dashboard .governance-search input { font-size:12px; }
+.domain-dashboard .governance-indicators { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.domain-dashboard .governance-indicator { background:#fff; border:1px solid #edf3f8; border-radius:20px; box-shadow:0 8px 24px #245c8610; overflow:hidden; }
+.domain-dashboard .governance-indicator::before,.domain-dashboard .governance-indicator::after { content:none; }
+.domain-dashboard .indicator-card-summary { display:flex; flex-direction:column; height:100%; min-height:340px; padding:24px 22px; }
+.domain-dashboard .governance-icon { background:linear-gradient(135deg,var(--domain-accent),var(--domain-ink)); box-shadow:0 5px 12px var(--theme-glow),inset 0 1px 2px #ffffff70; color:#fff; }
+.domain-dashboard .indicator-title { align-items:flex-start; gap:13px; margin-bottom:16px; min-height:48px; }
+.domain-dashboard .indicator-title h3 { color:var(--domain-navy); font-size:15px; font-weight:800; line-height:1.35; }
+.domain-dashboard .indicator-label { color:var(--domain-muted); font-size:10px; margin-bottom:5px; }
+.domain-dashboard .indicator-category { background:var(--domain-tint); color:var(--domain-ink); font-size:11px; font-weight:500; line-height:1.5; padding:3px 10px; width:fit-content; }
+.domain-dashboard .indicator-card-summary>p { color:var(--domain-muted); font-size:12px; line-height:1.75; margin-top:16px; }
+.domain-dashboard .indicator-metrics { padding-top:16px; margin-top:auto; }
+.domain-dashboard .indicator-status { background:#e3f1ff; color:#1471bf; font-size:10px; padding:4px 8px; border-radius:20px; width:fit-content; }
+.domain-dashboard .indicator-status>span { background:#147bd7; }
+.domain-dashboard .indicator-progress>span { background:linear-gradient(90deg,#1480d1,#0cc6ba); }
+.domain-dashboard .indicator-progress { height:5px; background:#dcecf5; }
+.domain-dashboard .indicator-progress-label { font-size:9px; color:var(--domain-muted); }
+.domain-dashboard .indicator-detail-link,.domain-dashboard .domain-indicator-details>summary { display:flex; align-items:center; gap:8px; color:var(--domain-accent); font-size:12px; font-weight:800; margin:18px 0 0; cursor:pointer; list-style:none; }
+.domain-indicator-details>summary::-webkit-details-marker { display:none; }
+.domain-dashboard .domain-indicator-details p { font-size:12px; line-height:1.7; color:var(--domain-muted); margin-top:12px; }
+.domain-dashboard .domain-indicator-details[open]>summary span { transform:rotate(90deg); }
+.domain-dashboard .governance-related { margin-top:76px; }
+.domain-dashboard .governance-related .section-heading { text-align:left; margin-bottom:28px; }
+.domain-dashboard .section-heading p { color:var(--domain-muted); font-size:14px; }
+.domain-initiatives { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.domain-initiative { display:grid; grid-template-columns:145px minmax(0,1fr); gap:20px; padding:12px; background:#fff; border-radius:20px; box-shadow:0 8px 24px #245c8610; min-height:235px; }
+.domain-initiative-art { position:relative; overflow:hidden; border-radius:12px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px; background:linear-gradient(145deg,#123f74,#07a0b4); color:#fff; min-height:210px; }
+.domain-initiative-art::before { content:''; position:absolute; inset:0; background:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px); background-size:22px 22px; }
+.domain-initiative-art>i { font-size:48px; position:relative; }
+.domain-initiative-art>span { position:relative; font-size:10px; letter-spacing:.08em; text-transform:uppercase; text-align:center; }
+.domain-initiative-art.art-1 { background:linear-gradient(145deg,#075881,#0eada1); }
+.domain-initiative-art.art-2 { background:linear-gradient(145deg,#175b67,#37a480); }
+.domain-initiative-art img { position:absolute; width:100%; height:100%; object-fit:cover; }
+.domain-initiative-copy { position:relative; padding:16px 12px 38px 0; }
+.domain-initiative-title { display:flex; gap:12px; align-items:center; margin-bottom:16px; }
+.domain-dashboard .domain-initiative-title .governance-icon { flex-basis:40px; width:40px; height:40px; font-size:17px; }
+.domain-initiative-title h3 { color:var(--domain-navy); font-size:15px; font-weight:800; line-height:1.5; margin:0; }
+.domain-initiative-copy p { color:var(--domain-muted); font-size:12px; line-height:1.8; margin:0; }
+.domain-initiative-link { position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:31px; height:31px; border:1px solid #aac8e3; border-radius:50%; color:#19699f; text-decoration:none; }
+.domain-initiative-link:hover { color:white; background:#166faa; }
+.domain-initiative-more { margin-top:18px; }
+.domain-initiative-more summary { color:#18537e; font-size:11px; font-weight:700; cursor:pointer; }
+.domain-initiative-more p { margin-top:10px; }
+.domain-dashboard :is(a,summary,select,input):focus-visible { outline:2px solid #0879be; outline-offset:4px; }
+@media(max-width:1100px) { .domain-dashboard .governance-indicators { grid-template-columns:repeat(3,minmax(0,1fr)); } .domain-dashboard .governance-results-heading { grid-template-columns:1fr 1fr; } .domain-dashboard .governance-results-heading>div:first-child { grid-column:1/-1; } .domain-initiative { grid-template-columns:105px minmax(0,1fr); gap:14px; } }
+@media(max-width:767.98px) { .domain-dashboard .indicator-domain-hero.domain-photo-hero { min-height:0; padding-top:38px; } .domain-dashboard .domain-hero-illustrated .governance-banner-copy { width:100%; padding:0; } .domain-dashboard .governance-indicators { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .domain-dashboard .indicator-card-summary { padding:20px 16px; } .domain-initiatives { grid-template-columns:1fr; } .domain-initiative { grid-template-columns:120px minmax(0,1fr); } .domain-dashboard .governance-explorer { margin-top:40px; } .domain-dashboard .governance-results-heading h2 { margin-left:0; font-size:28px; } }
+@media(max-width:479.98px) { .domain-dashboard .governance-indicators,.domain-dashboard .governance-results-heading { grid-template-columns:1fr; } .domain-dashboard .governance-summary { gap:8px; } .domain-initiative { grid-template-columns:85px minmax(0,1fr); gap:12px; } .domain-initiative-title { flex-direction:column; align-items:flex-start; } .domain-initiative-art>i { font-size:34px; } }
+[data-bs-theme="dark"] .governance-page.domain-theme.domain-dashboard { --domain-navy:#e4efff; --domain-muted:#b6c9dc; background:#0c2033; }
+[data-bs-theme="dark"] .domain-dashboard :is(.governance-indicator,.domain-initiative,.indicator-category-select select,.governance-search>div) { background:#173148; border-color:#29465f; }
+[data-bs-theme="dark"] .domain-dashboard .indicator-category-select select { color:#e4efff; }
+[data-bs-theme="dark"] .domain-dashboard .indicator-detail-link,[data-bs-theme="dark"] .domain-dashboard .domain-indicator-details>summary,[data-bs-theme="dark"] .domain-dashboard :is(.governance-results-heading,.section-heading) .eyebrow { color:var(--domain-hero-accent); }
+
+@media(prefers-reduced-motion:reduce) { .domain-dashboard :is(.governance-indicator,.domain-initiative,.indicator-progress>span) { transition:none; } }
+
+/* Reuse the shared hero wave animation without changing the domain layout. */
+@media (prefers-reduced-motion: no-preference) {
+ .domain-dashboard .domain-photo-hero.portal-hero-motion > .domain-hero-photo {
+   opacity:0; transition:opacity 1.2s ease;
+ }
+ .domain-dashboard .domain-photo-hero.portal-hero-visible > .domain-hero-photo { opacity:1; }
+ .domain-dashboard .domain-photo-hero.portal-hero-motion .portal-hero-reveal:not(.portal-wave) {
+   opacity:0; transform:translateY(22px);
+   transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);
+ }
+ .domain-dashboard .domain-photo-hero.portal-hero-visible .portal-hero-reveal:not(.portal-wave) {
+   opacity:1; transform:none; transition-delay:var(--hero-delay,0ms);
+ }
+}
+
+/* Match the traffic indicator hero typography on small screens as well. */
+@media (max-width:767px) {
+ .domain-dashboard .indicator-domain-hero h1 { font-size:36px; }
+}
+
+/* A lighter version of each domain colour keeps hero labels readable. */
+.domain-dashboard .indicator-domain-hero .eyebrow,
+.domain-dashboard .indicator-domain-hero h1 .domain-heading-accent {
+ color:var(--domain-hero-accent) !important;
+}
+
+/* The photograph fills the hero; the tint never replaces the image. */
+.domain-dashboard .domain-photo-hero > .domain-hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.domain-dashboard .domain-photo-hero > .container { position:relative; z-index:1; }
+.domain-dashboard .domain-photo-hero::before { background:linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--domain-accent) 25%,#052941) 93%,transparent) 0%,#052941aa 55%,#05294120 100%); }
+.domain-dashboard .domain-photo-hero .governance-banner { display:block; }
+.domain-dashboard .indicator-domain-hero h1 { margin:0; }
+.domain-dashboard .domain-initiative-art { background:linear-gradient(145deg,var(--domain-ink),var(--domain-accent)); }
+.domain-dashboard .domain-initiative { transition:transform .25s ease,box-shadow .25s ease; }
+.domain-dashboard .domain-initiative:hover { transform:translateY(-4px); box-shadow:0 12px 28px var(--theme-glow); }
+.domain-dashboard .governance-indicator[hidden] { display:none; }
+[data-bs-theme="dark"] .domain-dashboard .indicator-domain-hero h1 { color:#fff; }
+@media(prefers-reduced-motion:reduce) { .domain-dashboard .domain-initiative:hover { transform:none; } }
+
+/* Underlined hero action, consistent with the other portal heroes. */
+.domain-dashboard .indicator-domain-hero .domain-hero-scroll {
+ display:inline-flex; align-items:center; justify-content:space-between; gap:40px;
+ width:fit-content; max-width:100%; margin-top:25px; padding:12px 0;
+ border:0; border-bottom:1px solid #ffffff70; border-radius:0;
+ background:transparent; color:#fff; box-shadow:none;
+ font:500 clamp(13px,calc(1.15vw - 2px),15px)/1.5 Inter,sans-serif;
+ text-decoration:none; transition:color .2s ease,border-color .2s ease;
+}
+.domain-dashboard .indicator-domain-hero .domain-hero-scroll > i { font-size:1em; }
+.domain-dashboard .indicator-domain-hero .domain-hero-scroll:hover { color:var(--domain-hero-accent); border-bottom-color:currentColor; }
+.domain-dashboard .indicator-domain-hero .domain-hero-scroll:focus-visible { outline:2px solid var(--domain-hero-accent); outline-offset:6px; }

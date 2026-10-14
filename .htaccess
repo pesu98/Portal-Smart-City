@@ -1,0 +1,8 @@
+# XAMPP compatibility: redirect the old project URL into Laravel public/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /smart-iskandar-puteri/
+    RewriteRule ^(?:\.|app(?:/|$)|bootstrap(?:/|$)|config(?:/|$)|database(?:/|$)|docs(?:/|$)|resources(?:/|$)|routes(?:/|$)|storage(?:/|$)|tests(?:/|$)|vendor(?:/|$)|artisan$|composer\.(?:json|lock)$|package\.json$|phpunit\.xml$|vite\.config\.js$) - [F,L]
+    RewriteRule ^public(?:/|$) - [L]
+    RewriteRule ^(.*)$ public/$1 [R=302,L]
+</IfModule>

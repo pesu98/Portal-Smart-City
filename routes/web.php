@@ -1,0 +1,47 @@
+<?php
+
+use App\Http\Controllers\PortalController;
+use Illuminate\Support\Facades\Route;
+
+// Explicit page routes; the original .php URLs remain bookmarked aliases.
+Route::get('/about', [PortalController::class, 'show'])->defaults('page', 'about')->name('about');
+Route::get('/about.php', [PortalController::class, 'legacy'])->defaults('page', 'about');
+Route::get('/achievements', [PortalController::class, 'show'])->defaults('page', 'achievements')->name('achievements');
+Route::get('/achievements.php', [PortalController::class, 'legacy'])->defaults('page', 'achievements');
+Route::get('/dashboard', [PortalController::class, 'show'])->defaults('page', 'dashboard')->name('dashboard');
+Route::get('/dashboard.php', [PortalController::class, 'legacy'])->defaults('page', 'dashboard');
+Route::get('/domains', [PortalController::class, 'show'])->defaults('page', 'domains')->name('domains');
+Route::get('/domains.php', [PortalController::class, 'legacy'])->defaults('page', 'domains');
+Route::get('/gallery', [PortalController::class, 'show'])->defaults('page', 'gallery')->name('gallery');
+Route::get('/gallery.php', [PortalController::class, 'legacy'])->defaults('page', 'gallery');
+Route::get('/governance', [PortalController::class, 'show'])->defaults('page', 'governance')->name('governance');
+Route::get('/governance.php', [PortalController::class, 'legacy'])->defaults('page', 'governance');
+Route::get('/', [PortalController::class, 'show'])->defaults('page', 'index')->name('home');
+Route::get('/index.php', [PortalController::class, 'legacy'])->defaults('page', 'index');
+Route::get('/initiatives', [PortalController::class, 'show'])->defaults('page', 'initiatives')->name('initiatives');
+Route::get('/initiatives.php', [PortalController::class, 'legacy'])->defaults('page', 'initiatives');
+Route::get('/intelligent-traffic-light', [PortalController::class, 'show'])->defaults('page', 'intelligent-traffic-light')->name('intelligent-traffic-light');
+Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');
+Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
+Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
+Route::get('/news', [PortalController::class, 'show'])->defaults('page', 'news')->name('news');
+Route::get('/news.php', [PortalController::class, 'legacy'])->defaults('page', 'news');
+Route::get('/parkmax', [PortalController::class, 'show'])->defaults('page', 'parkmax')->name('parkmax');
+Route::get('/parkmax.php', [PortalController::class, 'legacy'])->defaults('page', 'parkmax');
+Route::get('/smart-economy', [PortalController::class, 'show'])->defaults('page', 'smart-economy')->name('smart-economy');
+Route::get('/smart-economy.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-economy');
+Route::get('/smart-environment', [PortalController::class, 'show'])->defaults('page', 'smart-environment')->name('smart-environment');
+Route::get('/smart-environment.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-environment');
+Route::get('/smart-governance', [PortalController::class, 'show'])->defaults('page', 'smart-governance')->name('smart-governance');
+Route::get('/smart-governance.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-governance');
+Route::get('/smart-infrastructure', [PortalController::class, 'show'])->defaults('page', 'smart-infrastructure')->name('smart-infrastructure');
+Route::get('/smart-infrastructure.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-infrastructure');
+Route::get('/smart-living', [PortalController::class, 'show'])->defaults('page', 'smart-living')->name('smart-living');
+Route::get('/smart-living.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-living');
+Route::get('/smart-mobility', [PortalController::class, 'show'])->defaults('page', 'smart-mobility')->name('smart-mobility');
+Route::get('/smart-mobility.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-mobility');
+Route::get('/smart-people', [PortalController::class, 'show'])->defaults('page', 'smart-people')->name('smart-people');
+Route::get('/smart-people.php', [PortalController::class, 'legacy'])->defaults('page', 'smart-people');
+Route::get('/index.html', [PortalController::class, 'legacy'])->defaults('page', 'index');
+Route::get('/domain-indicators', [PortalController::class, 'domain'])->name('domain-indicators');
+Route::get('/domain-indicators.php', [PortalController::class, 'domain']);

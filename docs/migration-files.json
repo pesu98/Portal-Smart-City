@@ -1,0 +1,1276 @@
+{
+  "completed": "2026-10-13",
+  "environment": {
+    "php": "8.2.12",
+    "composer": "2.8.12",
+    "laravel": "12.69.3",
+    "database": "XAMPP MariaDB 10.4.32",
+    "database_name": "smart_iskandar_puteri"
+  },
+  "original_files": [
+    {
+      "source": "about.php",
+      "target": "resources/views/pages/about.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "c0e4df03777026b70b28b8508d70963e7c1956e918b0eb4af218b391c894fc76"
+    },
+    {
+      "source": "achievements.php",
+      "target": "resources/views/pages/achievements.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "67b827fdacf85803fe0dcf65670fa9484196fc1551885e68657840d70a7a68cc"
+    },
+    {
+      "source": "dashboard.php",
+      "target": "resources/views/pages/dashboard.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "dbfbe0f39c56d20e098751d11ecec49fb2bb5c54b7a4dcd93ef893bb9cdf1b3c"
+    },
+    {
+      "source": "domain-indicators.php",
+      "target": "app/Http/Controllers/PortalController.php",
+      "status": "redirect logic migrated",
+      "reason": "Move the old domain dispatcher into validated Laravel redirects, including Smart Governance.",
+      "original_sha256": "eeaddb3dd82d9405527c702198d439dbc34914992a39855d6a3dcabcfe3f54b2"
+    },
+    {
+      "source": "domains.php",
+      "target": "resources/views/pages/domains.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "8fa968b84d82ffe45f781576c1a66bc8e43852a072965fb1c55e64e22aded3b2"
+    },
+    {
+      "source": "gallery.php",
+      "target": "resources/views/pages/gallery.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links. Repair the pre-existing missing hero-governance.jpg reference using the supplied hero-gov.jpg.",
+      "original_sha256": "995efbf9e1ee2dafa6bcc06cf77a0705d6fb8a4575e93207c3675cee40c17bdc"
+    },
+    {
+      "source": "governance.php",
+      "target": "resources/views/pages/governance.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "9d3036cac6fb5abed9e124bb131e69de568616e7f9cf2b036e51b2bc0dfa41da"
+    },
+    {
+      "source": "index.php",
+      "target": "resources/views/pages/index.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "3cb1f487e296ce9e16871347e5cbd92fd8d3249e55a249303ed05e3b37c597d3"
+    },
+    {
+      "source": "initiatives.php",
+      "target": "resources/views/pages/initiatives.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "fdb815100fb925b2b8e0a753d929fc14e5f52b829efc4fd38060419e1189d8a4"
+    },
+    {
+      "source": "intelligent-traffic-light.php",
+      "target": "resources/views/pages/intelligent-traffic-light.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "fa5fe6ac3198757615392a63ed54af2bd295416930bac2383f96d27b01b3097f"
+    },
+    {
+      "source": "journey.php",
+      "target": "resources/views/pages/journey.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "74a06c704d9a5646922663b913f4f38907a5fe0bc16dab8827fa1ea7d86c7be8"
+    },
+    {
+      "source": "news.php",
+      "target": "resources/views/pages/news.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links. Repair the pre-existing missing hero-governance.jpg reference using the supplied hero-gov.jpg.",
+      "original_sha256": "fa6bccd536262e92e4d3f03659ebed52d2b977c95fd00cbb9d362101881de1c2"
+    },
+    {
+      "source": "parkmax.php",
+      "target": "resources/views/pages/parkmax.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links. Extract the phone preview function into a reusable Blade partial.",
+      "original_sha256": "6729b30d23b4048570a3bcabea49cbd9e9b4dd317767c3f80242e4f38f7bb522"
+    },
+    {
+      "source": "smart-economy.php",
+      "target": "resources/views/pages/smart-economy.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "970e9c5362d00404a1cbf6eb3904a60a15587806d04fc261867c4b32020cc87d"
+    },
+    {
+      "source": "smart-environment.php",
+      "target": "resources/views/pages/smart-environment.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "6e380f15ff7a1b4e5caef443b7fd92b2401a61b4ab56fb3e0cf552b148e0427c"
+    },
+    {
+      "source": "smart-governance.php",
+      "target": "resources/views/pages/smart-governance.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "93a3dc15db0ae1f9cf5d5d8f054f4bc5ea892d7efa5411e2f1eb4efc2e1e5c76"
+    },
+    {
+      "source": "smart-infrastructure.php",
+      "target": "resources/views/pages/smart-infrastructure.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "02b8dfd3c2ec9fecb24e6566999a0023178e43681a9a505e9be927406f5e0a07"
+    },
+    {
+      "source": "smart-living.php",
+      "target": "resources/views/pages/smart-living.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "0f67bb8b92612644c91b9de9bf9a7bb8ef262b96f791ebab5a48a30541131403"
+    },
+    {
+      "source": "smart-mobility.php",
+      "target": "resources/views/pages/smart-mobility.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "bbec9267789c402aceaf5f346d64979738b3a5ce9715ee72d17909be09598d7a"
+    },
+    {
+      "source": "smart-people.php",
+      "target": "resources/views/pages/smart-people.blade.php",
+      "status": "converted to Blade",
+      "reason": "Preserve page data, markup, inline scripts and design; use a shared Blade layout, public_path(), asset() and Laravel page links.",
+      "original_sha256": "33818cfae3ff9837f16ece0196eacdb9e8092ed0cbc509dd361c156cb44d2b44"
+    },
+    {
+      "source": "index.html",
+      "target": ".migration/original/index.html",
+      "status": "archived; URL retained",
+      "reason": "Preserve the older standalone HTML source; /index.html routes to the active portal homepage.",
+      "original_sha256": "e28b2be9e0f09e55547ec9e4bab9ee299e5f335132bafd6d81e2c343c34f407b"
+    },
+    {
+      "source": "includes/breadcrumb.php",
+      "target": "resources/views/partials/breadcrumb.blade.php",
+      "status": "converted to Blade",
+      "reason": "Use reusable Blade templates instead of filesystem PHP includes.",
+      "original_sha256": "a7a3764f02c1658d635ef8c437c29ef31270012175188779e6af06276f5ce4b1"
+    },
+    {
+      "source": "includes/domain-initiative-cards.php",
+      "target": "resources/views/partials/domain-initiative-cards.blade.php",
+      "status": "converted to Blade",
+      "reason": "Use reusable Blade templates instead of filesystem PHP includes.",
+      "original_sha256": "30d65a98017a2fd52884b84d5f2851b72d8247ddeb16f13af7eefd903d58d16b"
+    },
+    {
+      "source": "includes/footer.php",
+      "target": "resources/views/partials/footer.blade.php + resources/views/partials/scripts.blade.php",
+      "status": "converted to Blade",
+      "reason": "Use reusable Blade templates instead of filesystem PHP includes.",
+      "original_sha256": "69b149a18fef08f13da88ad6c001b6bc7025b97767d9d8426bfd1d1c0cd29ac1"
+    },
+    {
+      "source": "includes/header.php",
+      "target": "resources/views/layouts/portal.blade.php + resources/views/partials/navbar.blade.php",
+      "status": "converted to Blade",
+      "reason": "Use reusable Blade templates instead of filesystem PHP includes.",
+      "original_sha256": "bae442ca877829da5f3bcfcb8a8dca7620b968c32e76ae81bc9759e7162acd92"
+    },
+    {
+      "source": "css/about-governance.css",
+      "target": "public/css/about-governance.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "5fd6f0194488811931bfeefb9a9b2d4fa263a95088cef0dedbf86961e783b32c"
+    },
+    {
+      "source": "css/about.css",
+      "target": "public/css/about.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "4f0d4a51ad94f63226e145e48b634aab23946b68f24d16296eead6a3c300bdbd"
+    },
+    {
+      "source": "css/achievements.css",
+      "target": "public/css/achievements.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3b44829ea031c7de948df3844c42402a2e83ec680ed320a3f76462a26950db17"
+    },
+    {
+      "source": "css/breadcrumb.css",
+      "target": "public/css/breadcrumb.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3ef9c3f8039b09d9b3b2787b60d2b9aeabfe5d339ea70443b564508453ac25ea"
+    },
+    {
+      "source": "css/dashboard.css",
+      "target": "public/css/dashboard.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "647fea313e8798055302a61e7d846ca98662e43b72384db46f733cc6bb0b1298"
+    },
+    {
+      "source": "css/domain-dashboard.css",
+      "target": "public/css/domain-dashboard.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "2565880e0904632f8fc4a8ccadc0f01fff50436610ae78c91d1c8e71804da155"
+    },
+    {
+      "source": "css/domain-governance-hero.css",
+      "target": "public/css/domain-governance-hero.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "a42bc4c73d949e5cdaddc1d7ccf5aba5b1671d0e7b505f14d8b0c20b39442a23"
+    },
+    {
+      "source": "css/domain-indicators.css",
+      "target": "public/css/domain-indicators.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "71e68ad2fecabd129a02102ec9777cd7507f136aebdb2962e1d313014d3ce90c"
+    },
+    {
+      "source": "css/domain-themes.css",
+      "target": "public/css/domain-themes.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "adb7e977054ad77809fda8fb9a75053a3658a24a96bc1eb17006b2843597637a"
+    },
+    {
+      "source": "css/domains.css",
+      "target": "public/css/domains.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "67536c01969423038b934a37578563958efc23a8730b16d9e8070212b05c2ddc"
+    },
+    {
+      "source": "css/filters.css",
+      "target": "public/css/filters.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "205c7e082b28fdeb214bb0cc9ec8caa04b27314071c815931182e3f9a10b18e9"
+    },
+    {
+      "source": "css/gallery.css",
+      "target": "public/css/gallery.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "b4d7a72920ae57304a0a3a13293f6b2c4ba60fe5b21863afc0fba1c02939928b"
+    },
+    {
+      "source": "css/governance-building.css",
+      "target": "public/css/governance-building.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "4269b6dc7fc2c3a1c2ac6b90020b6eac5dd9aed91b9dabef26700ac1a23743ae"
+    },
+    {
+      "source": "css/governance-hologram.css",
+      "target": "public/css/governance-hologram.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "fc26fa3406e7ab7430134ac5aa256039211b8fca79b6a03513f8b5306aa3f515"
+    },
+    {
+      "source": "css/governance-open-layout.css",
+      "target": "public/css/governance-open-layout.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "2b61106e844d6cc6d55dbe4072169f893b45febe90f8c19c476b929f3070679b"
+    },
+    {
+      "source": "css/governance.css",
+      "target": "public/css/governance.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "dd5c3e3ba87e5901f06c755befb1e4c36fd5ff6232a28af4d89beda25619ea05"
+    },
+    {
+      "source": "css/home-partners.css",
+      "target": "public/css/home-partners.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "7d048610342a58c5d2c6458f65ffc3d3aa20c6cf22a44806292a16f16afff5b5"
+    },
+    {
+      "source": "css/home-scroll-story.css",
+      "target": "public/css/home-scroll-story.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0b083a4aba513f9378d11717274839bc77722ad7f08904a53ec7f6c42caa2efa"
+    },
+    {
+      "source": "css/indicator-detail.css",
+      "target": "public/css/indicator-detail.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "b55c4d75a8b8d1e8a19271782c69a85f26076fbe2999be9ef0d7cfbc83865ef9"
+    },
+    {
+      "source": "css/indicator-layout.css",
+      "target": "public/css/indicator-layout.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "8b04633f47f090856aaa8b593093bcc1d6f5e27ea09e375c755c96f3c6e1b32c"
+    },
+    {
+      "source": "css/initiatives.css",
+      "target": "public/css/initiatives.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ae0f823262d055c5c668ca79516d7ab4a31c21262e446c9d6a914759632d8272"
+    },
+    {
+      "source": "css/journey.css",
+      "target": "public/css/journey.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "16f9896d2c01e08c1310cb3773a22eac82e3543c7bbed0dbcf7f161d73dbbbfa"
+    },
+    {
+      "source": "css/news.css",
+      "target": "public/css/news.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "c6a7928eacd88ae3e3ea104c3e6b35ebb2b069981553783c4c82cd55f89ae594"
+    },
+    {
+      "source": "css/page-heroes.css",
+      "target": "public/css/page-heroes.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ebb340c559e53fceff3b2610d1a832633587b135c1881577acc14680a8f82d46"
+    },
+    {
+      "source": "css/parkmax.css",
+      "target": "public/css/parkmax.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "10c860051fc05aa62c5dafbd8fb2c2c240abe6da843e311e1532284ce5daff60"
+    },
+    {
+      "source": "css/smart-mobility.css",
+      "target": "public/css/smart-mobility.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "062258bf623d1c7c3c1b278d13e5a37610c1194e8679d8ab613f0c50ab1bd6cf"
+    },
+    {
+      "source": "css/style.css",
+      "target": "public/css/style.css",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "618d8ca299d7fe3a4feefd3b9d8a75a1aa13a9d1a2b3dc6b5ccbbea572bfdd03"
+    },
+    {
+      "source": "js/about-scroll.js",
+      "target": "public/js/about-scroll.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "db3ff29af92a5321e517848e354d6e8175ab449f7ef2af8b1c8ccefb02971d0d"
+    },
+    {
+      "source": "js/achievements.js",
+      "target": "public/js/achievements.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "4ea7b3155a99b91b35d4718a0ec9be95c4d886c1f170b2fcbf5ba4c3b9c6061c"
+    },
+    {
+      "source": "js/back-to-top.js",
+      "target": "public/js/back-to-top.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "bae08072b6dc67831ef8f44d5b02e59e7536dafcf1cb1308074dae0eef912ec7"
+    },
+    {
+      "source": "js/dashboard.js",
+      "target": "public/js/dashboard.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "e0e51c2acb7baf376a4be5419a6e1eeda96094263dbde46099c29ef2c0f2b629"
+    },
+    {
+      "source": "js/domain-transition.js",
+      "target": "public/js/domain-transition.js",
+      "status": "moved and adapted",
+      "reason": "Update breadcrumb matching for generated Laravel URLs; preserve selected-domain history and refresh.",
+      "original_sha256": "7cba3d3b349812630c771310e1ff16ab7aa8cadf324ea5f470e27fe33c260673"
+    },
+    {
+      "source": "js/filters.js",
+      "target": "public/js/filters.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0d3c41c9bd4cd8a4d1bed5d8d52127ce3cebf83bfa58d9b5e89317863a288eb5"
+    },
+    {
+      "source": "js/gallery.js",
+      "target": "public/js/gallery.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "5bed89762d86e320b7a8bdb8620528d9d556282dfb7d8c3f14ddfa5958e4b0b3"
+    },
+    {
+      "source": "js/governance-motion.js",
+      "target": "public/js/governance-motion.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "afe159c124c52d815d44952fcc4ad05fd330dbcdc7fdbf7769c0b4ff86c79863"
+    },
+    {
+      "source": "js/home-partners.js",
+      "target": "public/js/home-partners.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "e1da5c97be035a4d5f609872b5cef530ecd3aa4c2b04d546bf2287c10aec9359"
+    },
+    {
+      "source": "js/home-scroll-story.js",
+      "target": "public/js/home-scroll-story.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "a45d1fc6ed934ab1b6a4426d03b6bd8722318ceb9e97ab953fdad86c95151988"
+    },
+    {
+      "source": "js/home-section-fade.js",
+      "target": "public/js/home-section-fade.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "08f947b83f95cae3bd958b51acd8073c797786d18417da9a1fdc6e1a858ef5d1"
+    },
+    {
+      "source": "js/initiatives-menu.js",
+      "target": "public/js/initiatives-menu.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "fa059f85d26ebed068238edb044b6d226b596d4c6ad8d47621d21ce49ebec8a1"
+    },
+    {
+      "source": "js/initiatives.js",
+      "target": "public/js/initiatives.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0ec20bfdc670bca8f385355b2b606cd358576a021cfa3f82ead58c66309e7325"
+    },
+    {
+      "source": "js/journey.js",
+      "target": "public/js/journey.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "633e369c02aea2c1ff94dbf5cd2b14af07dd858717737adeb67ff265f2a853d6"
+    },
+    {
+      "source": "js/navigation-dropdowns.js",
+      "target": "public/js/navigation-dropdowns.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "dda4d8d1241932da10536cd1be6d3b61b64f9f266602d17d75440880a73c9dbc"
+    },
+    {
+      "source": "js/news.js",
+      "target": "public/js/news.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "c596f162e728f1a7bddeb670dcacd919c3a9308d8afd0e8e033311b566ebad8a"
+    },
+    {
+      "source": "js/page-heroes.js",
+      "target": "public/js/page-heroes.js",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "afd7c2341ba425460f7fd8ce0712e1fe5e314f5f555c2ec764c3b862e7ec741e"
+    },
+    {
+      "source": "images/1.jpg",
+      "target": "public/images/1.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "237bf346964c77709420e35ba7c8b153be70409c6ef4b19fd809f9f5654de090"
+    },
+    {
+      "source": "images/2.png",
+      "target": "public/images/2.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0041aaa3b6e27863c7f5182cab9f447e9d3e5994db8d6f381855028c093d8f9b"
+    },
+    {
+      "source": "images/3.png",
+      "target": "public/images/3.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "75ce5f43c23f6ff176e9dcf047689ef5a9ca8c148b27c056215e4e9eb6f04489"
+    },
+    {
+      "source": "images/4.png",
+      "target": "public/images/4.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "dc89b8e8e9fe38cdd375bcd95bb2fc996314b6bc60ec78a5fce22a4acdae9e55"
+    },
+    {
+      "source": "images/5.jpg",
+      "target": "public/images/5.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "90ca92bb21933644964e6c9fc8f91bc673065984c165afaa6e3f4633aa7237ba"
+    },
+    {
+      "source": "images/6.jpg",
+      "target": "public/images/6.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "8010317ea8f2097678fdcfeb0fcab2927e4f71ed8380c924435e294651b1eb67"
+    },
+    {
+      "source": "images/buildingsvector.webp",
+      "target": "public/images/buildingsvector.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "9d35da590164aa3c0c6a38f224c7eecf5afd208e3d38c497719b67aab6269ad8"
+    },
+    {
+      "source": "images/bulanbintang.jpg",
+      "target": "public/images/bulanbintang.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "122033d8a21ea601b188fe16ca28075d3f4fdefea047c340db6069e5f066844d"
+    },
+    {
+      "source": "images/dashboard-hero.jpg",
+      "target": "public/images/dashboard-hero.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "9c03a572d41fb4ec153c825d04b769e46ba271970152f188e52d450ce0b30e23"
+    },
+    {
+      "source": "images/domains-hero.webp",
+      "target": "public/images/domains-hero.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3bf09dea5df6f440a9b4edcb2b36bf254d9c6f77d3450dd5de7f5ce716c30729"
+    },
+    {
+      "source": "images/domains-illustration.png",
+      "target": "public/images/domains-illustration.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "95ed31e4c28f604f170d9481a12f72a70155baba3439d257605c48880821a8ac"
+    },
+    {
+      "source": "images/domains.png",
+      "target": "public/images/domains.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "001c1883ec75ce302fcfd121182551ae96d2c37cb9d12cb9b6c5cb4db5d11a87"
+    },
+    {
+      "source": "images/economy-.png",
+      "target": "public/images/economy-.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "b7fd54947509a9153d1457cf65a2f4d626f75f9f22bccfacd1588c6062e71bad"
+    },
+    {
+      "source": "images/economy-hero-green-transparent.png",
+      "target": "public/images/economy-hero-green-transparent.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "340ed57c5e8e5659ae77b3d9b81880e29e0f64b38c33daee1976a0c7dae130ad"
+    },
+    {
+      "source": "images/economy-hero-transparent.png",
+      "target": "public/images/economy-hero-transparent.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ab5816e50dcae71d0c3ba9598911c2c7ec109e63f6346670ed4e32a425b15b4c"
+    },
+    {
+      "source": "images/economy-skyline.png",
+      "target": "public/images/economy-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "052f7af7adf352d42b51877ef856f63bd18c9272e7545c364b71a1a52f34bafb"
+    },
+    {
+      "source": "images/economy.jpg",
+      "target": "public/images/economy.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ad54ae155bb76d0150d7e257ddfcd2deb28283ee58b0a6c87f2767deb543d3a4"
+    },
+    {
+      "source": "images/environment-skyline.png",
+      "target": "public/images/environment-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "af1db430af0e6bf71548e65cd667b592bfb04e65888ba4b4dda410af432a4a33"
+    },
+    {
+      "source": "images/governance-skyline.png",
+      "target": "public/images/governance-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "2815fa54324c0e93d88c597a468452373570057854f6efee83afa07c0792b2ca"
+    },
+    {
+      "source": "images/government.png",
+      "target": "public/images/government.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "1f3cfc96481aea98b938ded5566404975ef7523f900b6db397ec58dcde1594af"
+    },
+    {
+      "source": "images/header.jpg",
+      "target": "public/images/header.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "1f5d77f1f2ab479f4cd31898c626890524de661b5bfe3d03af9339a94adf4bb8"
+    },
+    {
+      "source": "images/hero-achievement.jpg",
+      "target": "public/images/hero-achievement.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3fb1bcf7633ea43a855e81cf4904bab33e2e2a427a6d6440d4b4aba4c9380419"
+    },
+    {
+      "source": "images/hero-gov.jpg",
+      "target": "public/images/hero-gov.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ee175769e7fd53e2ef8bd5cfbc586cc2900a4ee925562025ce3857c960f514f1"
+    },
+    {
+      "source": "images/hero-journey.jpg",
+      "target": "public/images/hero-journey.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "44b9aafb404c325a49756c68a24aa18007501c21c2fc5008c7ac55b0d3fc6213"
+    },
+    {
+      "source": "images/infrastructure-skyline.png",
+      "target": "public/images/infrastructure-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3bb6b3068cb58e235aa09cf634d2628913ab1190511459d16d0f9ede8773bd1b"
+    },
+    {
+      "source": "images/infrastructure.jpg",
+      "target": "public/images/infrastructure.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "d4abab331c86b776a2ddca75dcef8226af90dc2c6273a0c4c8a9a8c8bcfed7c8"
+    },
+    {
+      "source": "images/iniatives-hero.png",
+      "target": "public/images/iniatives-hero.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "1902d2f0c3ca6cc1c3f876ddd8532b9c8722e83ab09980efaddc059f5f4c8e52"
+    },
+    {
+      "source": "images/Iskandar-Puteri.jpeg",
+      "target": "public/images/Iskandar-Puteri.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "54a9a0e4fb1a325ea9f3aca733c0d38cd030ac059dc486c4bd9e56b854230fdb"
+    },
+    {
+      "source": "images/iskandarputeri.png",
+      "target": "public/images/iskandarputeri.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "d9818069307e949696b9b99a323bc6715b4f7662cdcd21a9f0a5ae8a488a20f4"
+    },
+    {
+      "source": "images/journey.jpg",
+      "target": "public/images/journey.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "8bdec3b847d50674a662e1538fa994c219101c8298428aa656e16f32632525a0"
+    },
+    {
+      "source": "images/journeyhero.webp",
+      "target": "public/images/journeyhero.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0ad9ba704e2b6e891afe4d876beb238214168e808d98f8149f13c867f1371345"
+    },
+    {
+      "source": "images/living-skyline.png",
+      "target": "public/images/living-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "d6924a986995409a564813f0ad7a265aed4fe22ac81413ea51ad9290ea772b2a"
+    },
+    {
+      "source": "images/living.jpg",
+      "target": "public/images/living.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "be0893583cc29e6749e04d90555204b11011a5a86fbab01fdce1997050bdb1cf"
+    },
+    {
+      "source": "images/logo.jpg",
+      "target": "public/images/logo.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "71acedd77382314705865421044c9f528cdeb6adbed706d8ad27861112e4472d"
+    },
+    {
+      "source": "images/logo2.png",
+      "target": "public/images/logo2.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "3fd1635f3e4f5789a2db3ae9a8f91e82f7f66897cbb8d168e2e71080a5968556"
+    },
+    {
+      "source": "images/mbip.jpeg",
+      "target": "public/images/mbip.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "cc085adcd99801e69c041a5115f99711fcf04e379a3504014a7791d1ac33e462"
+    },
+    {
+      "source": "images/mbpg.png",
+      "target": "public/images/mbpg.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "412dfcd69b7fcbbcbeda88320fdcb2d1d43de72ad4fe6cb063102e4f7662442f"
+    },
+    {
+      "source": "images/miniature.jpg",
+      "target": "public/images/miniature.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "8e8cb66272bf84c6ecb62da2e4806d2ccdf5eae3da734397915a12ddf4f615a6"
+    },
+    {
+      "source": "images/mobility-skyline.png",
+      "target": "public/images/mobility-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "5eb81fd79013c16fd3fbbb60ed2b8a583d0bf5659370d23d6c8ca36081464a99"
+    },
+    {
+      "source": "images/people-skyline.png",
+      "target": "public/images/people-skyline.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ce17180a6e7b2e8f8bc9e4ba49d053b27119e5af1ebd7346aa01ca14feebc1c6"
+    },
+    {
+      "source": "images/people.jpg",
+      "target": "public/images/people.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "ee6cd5b0c4ec3e55c353c92a51cf3efae98f2308b2989dc8043919f5bbd3a831"
+    },
+    {
+      "source": "images/se.jpg",
+      "target": "public/images/se.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "66124f4d1f8202f1992937392e58af87e6b4fe7c76e683c641328ef7a3315df9"
+    },
+    {
+      "source": "images/sg.webp",
+      "target": "public/images/sg.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "21f683d8d76031aebb4b875367e9f602a2372ed7ae5dd0e895daf25018343554"
+    },
+    {
+      "source": "images/sinf.jpg",
+      "target": "public/images/sinf.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "4264833a4dc7c86fac9b2da0dbf0892df5a2818a3bee614b2c3e7281bd022ef7"
+    },
+    {
+      "source": "images/sip.png",
+      "target": "public/images/sip.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "daaf7beb11f796c382c5a1398d19b87097785c35aa84639467f97bb7a36d3eef"
+    },
+    {
+      "source": "images/sliv.jpg",
+      "target": "public/images/sliv.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "e944e9baf76a94f993c07532da2a4afbee945c1b55648c6a253b646082210720"
+    },
+    {
+      "source": "images/sm.webp",
+      "target": "public/images/sm.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "9aa3df5ad69f25fe7de1f1147b3899f48230115a7a08636c836d98b9ac05d0ee"
+    },
+    {
+      "source": "images/smart economy.jpg",
+      "target": "public/images/smart economy.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "e8c070c1b4ff8fbbe224713cca86e62a69297e3fd3f45179cebb3bba0089cc70"
+    },
+    {
+      "source": "images/smart environment.jpeg",
+      "target": "public/images/smart environment.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "462ad969f53636217d67540ed2e54d1f7e579dde754b7586d11aa9a6a79a05a0"
+    },
+    {
+      "source": "images/smart governance.webp",
+      "target": "public/images/smart governance.webp",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "c0ccec7ec9a2f031d690e61f875e3d7f64f5cbd494311ff08e5c2fbda24ed874"
+    },
+    {
+      "source": "images/smart infrastructure.jpeg",
+      "target": "public/images/smart infrastructure.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "d26a515ac5175ae5f2ce8a4a05e91ed3f5e7934a9813a702e51ca8713613f3d1"
+    },
+    {
+      "source": "images/smart living.jpeg",
+      "target": "public/images/smart living.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "78d3e66fed282f10efa048decdbfb51e4e94b8ef9f24bc9f7a999825d130622d"
+    },
+    {
+      "source": "images/smart mobility.jpg",
+      "target": "public/images/smart mobility.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "0de60415b169917b9b159733767e71f948d516247f25c2e82b55eb0365f39e9e"
+    },
+    {
+      "source": "images/smart people.jpg",
+      "target": "public/images/smart people.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "4e5dcade1c69b8f339ec7d45b331d41a2e24e35486b966b2b7cd1aa75309b1d3"
+    },
+    {
+      "source": "images/smart.jpg",
+      "target": "public/images/smart.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "c0bc989021c0f9ed8199a981ff126c1dcee985f21eaebae6b2395ed2806519aa"
+    },
+    {
+      "source": "images/smart2.jpg",
+      "target": "public/images/smart2.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "2654bd3cba5540255b69ba6dda0413b7b39258653f5ee314af4d380d35868ff4"
+    },
+    {
+      "source": "images/smart3.jpg",
+      "target": "public/images/smart3.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "1846af8fc9446d9439fe8f70c5e157b74aba6bb9bb7b20eb77b4383ecfb6f3cf"
+    },
+    {
+      "source": "images/smart4.jpg",
+      "target": "public/images/smart4.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "972427bcf47feeba3242ffb4b988ee553ef4e916231b2603087e06cc358bbfab"
+    },
+    {
+      "source": "images/smart5.jpg",
+      "target": "public/images/smart5.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "6b0fadde4acfa8e9fb6b68c4d7616c36bffa88ec19372ad49985e9b6c26a6039"
+    },
+    {
+      "source": "images/smart6.jpg",
+      "target": "public/images/smart6.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "32f9e68867679ea05702f0c18bff4ee11b13ac26bd975d9d5cec01693af9f3eb"
+    },
+    {
+      "source": "images/smartcity.jpg",
+      "target": "public/images/smartcity.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "885e10d2a326d947695a9dec71da3b80fa32c063eab96c7678cd68ef73f79289"
+    },
+    {
+      "source": "images/smartcitylogo.png",
+      "target": "public/images/smartcitylogo.png",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "2fb18033d5e6ebd8b005fe09a9aea272b1bace2ba738d16d0ac62a63b90e4a74"
+    },
+    {
+      "source": "images/sme.jpg",
+      "target": "public/images/sme.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "061ec6f97cfb354a975188ff14efeb8159fc8928bb9ec816d443386c6f57e23a"
+    },
+    {
+      "source": "images/spp.jpg",
+      "target": "public/images/spp.jpg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "a20093052415285666dc5e426c5730596ab13e571b394b3cb1d0ad42ad6a0fbc"
+    },
+    {
+      "source": "images/traffic.jpeg",
+      "target": "public/images/traffic.jpeg",
+      "status": "moved unchanged",
+      "reason": "Serve the existing static asset from Laravel public; preserve its filename and contents.",
+      "original_sha256": "109894d0f0ba18661dd6da8f805a7bcc4490735d5c2af0d43ec76628784cf4ff"
+    }
+  ],
+  "application_files": [
+    {
+      "target": ".env",
+      "status": "added/configured",
+      "reason": "Configure local XAMPP MySQL, file sessions/cache, URL, timezone and generated application key. Key is not published."
+    },
+    {
+      "target": ".env.example",
+      "status": "added/configured",
+      "reason": "Provide reproducible local environment defaults without an application key."
+    },
+    {
+      "target": ".gitignore",
+      "status": "added/configured",
+      "reason": "Exclude local secrets, dependencies, generated runtime files and the migration backup."
+    },
+    {
+      "target": ".htaccess",
+      "status": "added/configured",
+      "reason": "Protect private files and redirect old XAMPP project URLs into public/."
+    },
+    {
+      "target": "composer.json",
+      "status": "added/configured",
+      "reason": "Set portal metadata, autoload portal_url(), and run PHP-only development without forced migrations or npm."
+    },
+    {
+      "target": "composer.lock",
+      "status": "added/configured",
+      "reason": "Pin the installed Laravel/PHP dependency versions."
+    },
+    {
+      "target": "config/app.php",
+      "status": "added/configured",
+      "reason": "Use Asia/Kuala_Lumpur as the environment-configurable timezone."
+    },
+    {
+      "target": "routes/web.php",
+      "status": "added/configured",
+      "reason": "Register 19 content pages, named routes and original URL compatibility redirects."
+    },
+    {
+      "target": "app/Http/Controllers/PortalController.php",
+      "status": "added/configured",
+      "reason": "Render existing pages and validate legacy redirects."
+    },
+    {
+      "target": "app/Support/portal.php",
+      "status": "added/configured",
+      "reason": "Resolve existing local links to named Laravel routes while preserving anchors and query strings."
+    },
+    {
+      "target": "resources/views/layouts/portal.blade.php",
+      "status": "added/configured",
+      "reason": "Assemble the shared original document shell and page content."
+    },
+    {
+      "target": "resources/views/partials/navbar.blade.php",
+      "status": "added/configured",
+      "reason": "Reuse the original navigation and active states."
+    },
+    {
+      "target": "resources/views/partials/footer.blade.php",
+      "status": "added/configured",
+      "reason": "Reuse the original footer and back-to-top markup."
+    },
+    {
+      "target": "resources/views/partials/scripts.blade.php",
+      "status": "added/configured",
+      "reason": "Keep original shared scripts and initialize them after the page content."
+    },
+    {
+      "target": "resources/views/partials/breadcrumb.blade.php",
+      "status": "added/configured",
+      "reason": "Replace the global breadcrumb PHP function with a Blade partial."
+    },
+    {
+      "target": "resources/views/partials/domain-initiative-cards.blade.php",
+      "status": "added/configured",
+      "reason": "Reuse the common initiative cards with Blade includes."
+    },
+    {
+      "target": "resources/views/partials/parkmax-phone.blade.php",
+      "status": "added/configured",
+      "reason": "Replace the global phone function with a repeatable Blade partial."
+    },
+    {
+      "target": "tests/Feature/PortalMigrationTest.php",
+      "status": "added/configured",
+      "reason": "Regression coverage for page routes, redirects, assets, indicator lists and gallery data."
+    },
+    {
+      "target": "tests/Frontend/domain-navigation.test.cjs",
+      "status": "added/configured",
+      "reason": "Test domain URL/history behavior under artisan and XAMPP subdirectory URLs."
+    },
+    {
+      "target": "README.md",
+      "status": "added/configured",
+      "reason": "Exact Windows startup, dependency installation and verification commands."
+    },
+    {
+      "target": "docs/LARAVEL-MIGRATION.md",
+      "status": "added/configured",
+      "reason": "Explain migration decisions, verification results and every changed file."
+    },
+    {
+      "target": "docs/migration-files.json",
+      "status": "added/configured",
+      "reason": "Machine-readable mapping of original files and framework additions."
+    }
+  ],
+  "framework_scaffold": [
+    {
+      "target": ".editorconfig",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": ".gitattributes",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "app/Http/Controllers/Controller.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "app/Models/User.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "app/Providers/AppServiceProvider.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "artisan",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "bootstrap/app.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "bootstrap/cache/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "bootstrap/providers.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/auth.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/cache.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/database.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/filesystems.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/logging.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/mail.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/queue.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/services.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "config/session.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/factories/UserFactory.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/migrations/0001_01_01_000000_create_users_table.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/migrations/0001_01_01_000001_create_cache_table.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "database/seeders/DatabaseSeeder.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "package.json",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "phpunit.xml",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "public/.htaccess",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "public/favicon.ico",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "public/index.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "public/robots.txt",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "resources/css/app.css",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "resources/js/app.js",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "resources/js/bootstrap.js",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "resources/views/welcome.blade.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "routes/console.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/app/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/app/private/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/app/public/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/cache/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/cache/data/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/sessions/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/testing/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/framework/views/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "storage/logs/.gitignore",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "tests/Feature/ExampleTest.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "tests/TestCase.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "tests/Unit/ExampleTest.php",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    },
+    {
+      "target": "vite.config.js",
+      "reason": "Standard Laravel 12 scaffold supplied by Composer; supports application boot, configuration, development or tests. Unused starter examples remain inactive."
+    }
+  ],
+  "generated": [
+    "vendor/ (Composer dependencies, pinned by composer.lock)",
+    "bootstrap/cache/ (package manifests)",
+    "storage/framework/ (compiled views, sessions and cache)",
+    "storage/logs/ (local logs)"
+  ],
+  "verification": {
+    "php_tests": 45,
+    "php_assertions": 630,
+    "node_tests": 16,
+    "content_pages": 19,
+    "html_structure": "Same tag order, class names and IDs as the original snapshots for all content pages.",
+    "assets": "All CSS and image files unchanged; only domain-transition.js adapted.",
+    "database": "Connected using Laravel; no tables or migrations needed.",
+    "visual_browser": "Not verified: no browser connected."
+  }
+}

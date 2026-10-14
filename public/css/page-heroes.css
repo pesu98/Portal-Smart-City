@@ -1,0 +1,263 @@
+/* Shared jump link for main-page heroes. */
+main .portal-page-hero a.portal-hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: fit-content;
+    margin-top: 25px;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid #ffffff70;
+    background: transparent;
+    color: #fff;
+    font: 500 clamp(13px, calc(1.15vw - 2px), 15px)/1.5 Inter, sans-serif;
+    text-decoration: none;
+}
+main .portal-page-hero .hero-actions a.portal-hero-scroll { margin-top: 0; }
+main .portal-page-hero a.portal-hero-scroll:hover { color: #65e3e8; border-bottom-color: #65e3e8; }
+main .portal-page-hero a.portal-hero-scroll:focus-visible { outline: 2px solid #65e3e8; outline-offset: 6px; }
+main .portal-page-hero a.portal-hero-scroll > i { font-size: 1em; }
+#page-content { scroll-margin-top: 100px; }
+/* Main-page heroes share the About page's generous viewport height. */
+section.portal-page-hero {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 85svh;
+    height: auto;
+    display: grid;
+    align-items: center;
+    padding-block: 40px 64px;
+}
+.portal-page-hero > .container {
+    width: 100%;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.portal-page-hero .hero-content { padding-block: 0; }
+.home-page .hero {
+    background: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120), url("../images/miniature.jpg") center 33% / cover no-repeat;
+}
+.home-page .hero-layout { grid-template-columns: minmax(0, 1fr); }
+.home-page .hero-content { width: 100%; max-width: 1000px; }
+.home-page .hero-eyebrow {
+    color: #8be5ed;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+.home-page .hero h1 {
+    font-size: clamp(40px, 5.2vw, 78px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 20px 0 26px;
+}
+.home-page .hero h1 span { color: #65e3e8; }
+.home-page .hero-description {
+    max-width: 670px;
+    color: #e2eff7;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+.home-page .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 36px; margin-top: 25px; }
+.home-page .home-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff70;
+    color: #fff;
+    text-decoration: none;
+}
+.home-page .home-hero-link:hover { color: #65e3e8; }
+.home-page .home-hero-link:focus-visible { outline: 2px solid #65e3e8; outline-offset: 6px; }
+@media (max-width: 767.98px) {
+    section.portal-page-hero {
+        min-height: max(620px, 85svh);
+        padding-block: 40px 45px;
+    }
+}
+
+/* Consistent presentation for main pages only; detail heroes are not selected. */
+main section.portal-page-hero {
+    --portal-hero-overlay: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120);
+    --portal-hero-image: linear-gradient(115deg, #124b85, #078b91);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    font-family: Inter, sans-serif;
+    color: #fff;
+    background: var(--portal-hero-overlay), var(--portal-hero-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+main section.portal-page-hero.hero { --portal-hero-image: url('../images/miniature.jpg'); background-position: center 33%; }
+main section.portal-page-hero.about-hero { --portal-hero-image: url('../images/iskandarputeri.png'); }
+main section.portal-page-hero.domains-hero { --portal-hero-image: url('../images/domains.png'); background-position: center 40%; }
+main section.portal-page-hero:is(.ag-hero,.portal-photo-hero) { background: #052941; }
+main .ag-hero > .governance-hero-photo,
+main .portal-photo-hero > .portal-hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+main :is(.ag-hero,.portal-photo-hero) > .portal-hero-image-layer { display: none; }
+main .portal-photo-hero :is(.jy-hero-art,.aw-hero-art) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    main .ag-hero > .governance-hero-photo,
+    main .portal-photo-hero > .portal-hero-photo { animation: governance-photo-in 1.2s ease both; }
+}
+@keyframes governance-photo-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+main section.portal-page-hero.news-banner { --portal-hero-image: url('../images/mbip.jpeg'); background-position: center 45%; }
+main section.portal-page-hero.gallery-hero { --portal-hero-image: url('../images/Iskandar-Puteri.jpeg'); }
+main section.portal-page-hero.il-hero { --portal-hero-image: url('../images/iniatives-hero.png'); }
+main section.portal-page-hero.db-hero { --portal-hero-image: url('../images/dashboard-hero.jpg'); }
+main section.portal-page-hero::before,
+main section.portal-page-hero::after { content: none; animation: none; }
+/* Match the shared overlay while keeping Governance's photo as an image element. */
+main section.portal-page-hero:is(.ag-hero,.portal-photo-hero)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--portal-hero-overlay);
+    pointer-events: none;
+}
+main .portal-page-hero.about-hero > img { display: none; }
+main .portal-page-hero > .container { position: relative; z-index: 1; }
+main .portal-page-hero :is(.hero-content,.domains-hero-copy,.il-hero-copy,.db-hero-copy,.jy-hero-copy,.aw-hero-copy) { width: 100%; max-width: 1000px; }
+main .portal-page-hero h1 {
+    font-family: Inter, sans-serif;
+    font-size: clamp(40px, 5.2vw, 78px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    margin: 20px 0 26px;
+    max-width: 1000px;
+    color: #fff;
+    text-shadow: none;
+}
+main .portal-page-hero h1 :is(em,span) { color: #65e3e8; font-style: normal; }
+main section.portal-page-hero.portal-page-hero p {
+    font-family: Inter, sans-serif;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: normal;
+    max-width: 670px;
+    margin: 0;
+    color: #e2eff7;
+}
+main section.portal-page-hero.portal-page-hero :is(.hero-eyebrow,.about-kicker,.ag-label,.il-eyebrow,.db-kicker,.jy-kicker,.aw-kicker) {
+    display: block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #8be5ed;
+    margin: 0 0 13px;
+}
+/* Image heroes use the same text origin regardless of copy length. */
+main section.portal-image-hero {
+    align-items: start;
+    padding-block: clamp(100px, 18svh, 180px) 64px;
+    text-align: left;
+}
+main section.portal-image-hero > .container {
+    display: block;
+    min-height: 0;
+    padding-block: 0;
+    margin-inline: auto;
+}
+main .portal-image-hero :is(.hero-content,.domains-hero-copy,.il-hero-copy,.db-hero-copy) {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 1000px;
+}
+main section.portal-image-hero h1,
+main section.portal-image-hero h1 :is(em,span) {
+    color: #fff;
+    font-family: Inter, sans-serif;
+    font-style: normal;
+    font-weight: 800;
+}
+/* Reserve the eyebrow row on heroes that only have a heading. */
+main section.portal-image-hero h1 :is(em,span) { color: #65e3e8; }
+main section.portal-image-hero h1:first-child { margin-top: 52px; }
+@media (max-width: 767.98px) {
+    main section.portal-image-hero { padding-block: 90px 45px; }
+}
+/* Existing decorative art stays behind the shared text layer. */
+main .portal-page-hero :is(.jy-hero-art,.aw-hero-art,.db-hero-art) { z-index: -1; opacity: .55; }
+main .portal-page-hero :is(.aw-hero-art>i,.db-orbit,.db-dot,.db-hero-art svg g) { animation: none; }
+main .portal-page-hero .db-packet { display: none; }
+main .portal-page-hero:is(.reveal) { opacity: 1; transform: none; transition: none; }
+main .portal-page-hero :is(nav,h1,p,.ag-label) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+    main .portal-page-hero.portal-hero-motion .portal-hero-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+        animation: none;
+    }
+    main .portal-page-hero.portal-hero-motion.portal-hero-visible .portal-hero-reveal {
+        opacity: 1;
+        transform: none;
+        transition-delay: var(--hero-delay, 0ms);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    main .portal-page-hero.portal-hero-motion .portal-hero-reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+}
+@media (max-width: 767.98px) {
+    main .portal-page-hero :is(.jy-hero-art,.aw-hero-art,.db-hero-art) { opacity: .2; }
+}
+
+/* Image-only heroes: independent image fade and accessible wave lettering. */
+.portal-hero-image-layer {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: #052941;
+    opacity: 0;
+}
+.portal-wave-text { display: block; font: inherit; color: inherit; }
+.portal-wave-word { display: inline-block; white-space: nowrap; font: inherit; color: inherit; }
+.portal-wave-char { display: inline-block; font: inherit; color: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+    .portal-image-motion .portal-hero-image-layer { animation: portal-image-uncover 1.2s ease both; }
+    main .portal-image-motion.portal-hero-motion .portal-wave.portal-hero-reveal {
+        opacity: 1; transform: none; transition: none;
+    }
+    .portal-image-motion .portal-wave-char { opacity: 0; transform: translateY(.4em); }
+    .portal-image-motion.portal-hero-visible .portal-wave-char {
+        animation: portal-letter-wave .65s cubic-bezier(.2,.7,.2,1) both;
+        animation-delay: calc(150ms + var(--hero-delay, 0ms) + var(--letter-delay, 0ms));
+    }
+}
+@keyframes portal-letter-wave {
+    0% { opacity: 0; transform: translateY(.4em); }
+    70% { opacity: 1; transform: translateY(-.05em); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes portal-image-uncover {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}

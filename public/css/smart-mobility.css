@@ -1,0 +1,10 @@
+/* Mobility colours; shared layout lives in domain-dashboard.css. */
+.governance-page.domain-theme.domain-mobility {
+ --domain-accent:#b10b41;
+ --domain-ink:#861134;
+ --domain-tint:#ffedf2;
+ --mobility-hero-accent:#eb7da2;
+ --domain-hero-accent:var(--mobility-hero-accent);
+}
+.domain-mobility.domain-dashboard .domain-photo-hero::before { background:linear-gradient(90deg,#052941ed,#05294170 65%,#05294120); }
+.domain-mobility.domain-dashboard .governance-indicator#intelligent-traffic-light-system { border-color:#d56488; box-shadow:0 0 0 1px #d5648840,0 8px 24px #245c8610; }
