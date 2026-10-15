@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="{{ asset('css/breadcrumb.css?v=' . (filemtime(public_path('css/breadcrumb.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/page-heroes.css?v=' . (filemtime(public_path('css/page-heroes.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/filters.css?v=' . (filemtime(public_path('css/filters.css')))) }}">
+  <link rel="stylesheet" href="{{ asset('css/profile-login.css?v=' . filemtime(public_path('css/profile-login.css'))) }}">
 </head>
 
 <body>
@@ -33,6 +34,7 @@
 
 @yield('content')
 @include('partials.footer')
+@include('partials.profile-login')
 @include('partials.scripts')
 </body>
 </html>

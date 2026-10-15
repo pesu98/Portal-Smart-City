@@ -499,3 +499,5 @@
 [data-bs-theme="dark"] .gallery-filters {
     background: #17374b
 }
+
+.gallery-album-description{margin:7px 0 0;color:#e0edf6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.gallery-album[aria-disabled="true"]{cursor:default}

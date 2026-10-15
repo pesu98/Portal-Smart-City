@@ -1,6 +1,12 @@
 <?php
 
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\PublicNewsController;
+use App\Http\Controllers\PublicGalleryController;
+use App\Http\Controllers\Admin\GalleryAlbumController;
+use App\Http\Controllers\Admin\GalleryImageController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\SessionController;
 use Illuminate\Support\Facades\Route;
 
 // Explicit page routes; the original .php URLs remain bookmarked aliases.
@@ -12,7 +18,7 @@ Route::get('/dashboard', [PortalController::class, 'show'])->defaults('page', 'd
 Route::get('/dashboard.php', [PortalController::class, 'legacy'])->defaults('page', 'dashboard');
 Route::get('/domains', [PortalController::class, 'show'])->defaults('page', 'domains')->name('domains');
 Route::get('/domains.php', [PortalController::class, 'legacy'])->defaults('page', 'domains');
-Route::get('/gallery', [PortalController::class, 'show'])->defaults('page', 'gallery')->name('gallery');
+Route::get('/gallery', [PublicGalleryController::class, 'index'])->name('gallery');
 Route::get('/gallery.php', [PortalController::class, 'legacy'])->defaults('page', 'gallery');
 Route::get('/governance', [PortalController::class, 'show'])->defaults('page', 'governance')->name('governance');
 Route::get('/governance.php', [PortalController::class, 'legacy'])->defaults('page', 'governance');
@@ -24,7 +30,7 @@ Route::get('/intelligent-traffic-light', [PortalController::class, 'show'])->def
 Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');
 Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
 Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
-Route::get('/news', [PortalController::class, 'show'])->defaults('page', 'news')->name('news');
+Route::get('/news', [PublicNewsController::class, 'index'])->name('news');
 Route::get('/news.php', [PortalController::class, 'legacy'])->defaults('page', 'news');
 Route::get('/parkmax', [PortalController::class, 'show'])->defaults('page', 'parkmax')->name('parkmax');
 Route::get('/parkmax.php', [PortalController::class, 'legacy'])->defaults('page', 'parkmax');
@@ -45,3 +51,16 @@ Route::get('/smart-people.php', [PortalController::class, 'legacy'])->defaults('
 Route::get('/index.html', [PortalController::class, 'legacy'])->defaults('page', 'index');
 Route::get('/domain-indicators', [PortalController::class, 'domain'])->name('domain-indicators');
 Route::get('/domain-indicators.php', [PortalController::class, 'domain']);
+
+Route::get('/admin/login', [SessionController::class, 'create'])->name('login');
+Route::post('/admin/login', [SessionController::class, 'store'])->middleware('throttle:10,1')->name('admin.login.store');
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.news.index'))->name('home');
+    Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+    Route::resource('news', NewsController::class)->except('show');
+    Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');
+    Route::get('gallery/{album}/images', [GalleryImageController::class, 'index'])->name('gallery.images.index');
+    Route::post('gallery/{album}/images', [GalleryImageController::class, 'store'])->name('gallery.images.store');
+    Route::put('gallery/{album}/images', [GalleryImageController::class, 'update'])->name('gallery.images.update');
+    Route::delete('gallery/{album}/images', [GalleryImageController::class, 'destroy'])->name('gallery.images.destroy');
+});

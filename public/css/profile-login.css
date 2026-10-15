@@ -1,0 +1,100 @@
+/* Isolated login selector; the existing navbar controls retain their styling. */
+.profile-login-modal {
+    position: fixed;
+    inset: 0;
+    width: min(520px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 34px 32px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 24px;
+    background: #fff;
+    color: #103066;
+    color-scheme: light;
+    box-shadow: 0 28px 70px rgba(10, 31, 65, .32);
+    font-family: Inter, sans-serif;
+    text-align: center;
+}
+.profile-login-modal:not([open]) { display: none; }
+.profile-login-modal [hidden] { display: none !important; }
+.profile-login-modal[open] { animation: profile-login-arrive .22s cubic-bezier(.2,.75,.3,1) both; }
+.profile-login-modal::backdrop {
+    background: rgba(15, 47, 91, .54);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: profile-login-dim .2s ease both;
+}
+.profile-login-modal h2 { margin: 0 30px 8px; color: #103066; font: 800 26px/1.3 Inter, sans-serif; letter-spacing: -.04em; }
+.profile-login-modal > p { margin: 0 0 23px; color: #566e91; font-size: 14px; line-height: 1.6; }
+.profile-login-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #e0e9f4;
+    border-radius: 50%;
+    background: #fff;
+    color: #304966;
+    cursor: pointer;
+}
+.profile-login-close svg { width: 100%; height: 100%; }
+.profile-login-close:hover { background: #f0f7fc; }
+.profile-login-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.profile-login-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    min-width: 0;
+    min-height: 214px;
+    margin: 0;
+    padding: 25px 12px 20px;
+    border: 1px solid #edf1f7;
+    border-radius: 18px;
+    background: #fff;
+    color: #103066;
+    font-family: Inter, sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+.profile-login-icon { display: grid; place-items: center; width: 68px; height: 68px; flex-shrink: 0; border-radius: 20px; background: linear-gradient(135deg,#1d67d9,#0cabb2); color: #fff; }
+.profile-login-icon svg { width: 34px; height: 34px; }
+.profile-login-card-copy { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.profile-login-card-copy strong { font-size: 17px; line-height: 1.4; font-weight: 800; letter-spacing: -.025em; }
+.profile-login-card-copy > span { font-size: 12px; line-height: 1.5; color: #566e91; }
+.profile-login-portal { border-color: #29c5c8; background: #e7f8f8; box-shadow: 0 9px 22px #12adad17; transition: transform .18s, background .18s, box-shadow .18s; }
+.profile-login-portal:hover { color: #103066; background: #dcf5f5; transform: translateY(-2px); box-shadow: 0 12px 26px #12adad24; }
+.profile-login-modal :is(a,button,input):focus-visible { outline: 3px solid #16b8bf; outline-offset: 4px; }
+.profile-login-system:disabled { opacity: 1; cursor: not-allowed; color: #7187a8; }
+.profile-login-system .profile-login-icon { background: #dfe7f1; }
+.profile-login-system .profile-login-card-copy > span { color: #8799b4; }
+.profile-login-badge { margin-top: 7px; padding: 3px 10px; border-radius: 20px; background: #f3f6fa; color: #7a8da7; font-size: 10px; line-height: 1.6; font-weight: 700; }
+@keyframes profile-login-arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes profile-login-dim { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 500px) {
+    .profile-login-modal { padding: 30px 20px 22px; border-radius: 20px; }
+    .profile-login-modal h2 { font-size: 23px; }
+    .profile-login-modal > p { font-size: 13px; margin-bottom: 20px; }
+    .profile-login-close { top: 10px; right: 10px; width: 32px; height: 32px; padding: 8px; }
+    .profile-login-choices { grid-template-columns: 1fr; gap: 12px; }
+    .profile-login-card { flex-direction: row; min-height: 100px; padding: 18px; gap: 14px; text-align: left; border-radius: 14px; }
+    .profile-login-icon { width: 48px; height: 48px; border-radius: 14px; }
+    .profile-login-icon svg { width: 28px; height: 28px; }
+    .profile-login-card-copy { align-items: flex-start; gap: 3px; }
+    .profile-login-card-copy strong { font-size: 15px; }
+    .profile-login-badge { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .profile-login-modal[open], .profile-login-modal::backdrop { animation: none; }
+    .profile-login-portal { transition: none; }
+    .profile-login-portal:hover { transform: none; }
+}

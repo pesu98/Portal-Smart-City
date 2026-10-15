@@ -38,7 +38,7 @@
               <a href="?lang=en" lang="en" aria-label="English">EN</a>
             </div>
             <button class="nav-icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-            <a class="nav-icon-button account-link" href="{{ portal_url('login.php') }}" aria-label="Log in to your account" title="Login / Account"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+            <button class="nav-icon-button account-link" id="profile-login-trigger" type="button" aria-label="Select login" aria-haspopup="dialog" aria-controls="profile-login-modal" aria-expanded="false" title="Login / Account"><i class="fa-regular fa-user" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>

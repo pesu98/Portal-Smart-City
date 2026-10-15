@@ -8,6 +8,7 @@
  const sideStories = [...sideList.querySelectorAll('[data-story]')];
  let selected = 0;
  function showSlide(index) {
+   if (!slides.length) return;
    selected = (index + slides.length) % slides.length;
    slides.forEach((slide,i) => { slide.hidden = i !== selected; });
    dots.forEach((dot,i) => dot.setAttribute('aria-pressed', String(i === selected)));
@@ -22,7 +23,7 @@
  }
  dots.forEach((dot,i) => dot.addEventListener('click', () => showSlide(i)));
  controls.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => showSlide(selected + Number(button.dataset.step))));
- controls.hidden = false;
+ controls.hidden = slides.length < 2;
  showSlide(0);
  const section = root.querySelector('.news-browse');
  const cards = [...section.querySelectorAll('.news-tile')];

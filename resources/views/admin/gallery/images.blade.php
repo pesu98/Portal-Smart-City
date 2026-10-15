@@ -1,0 +1,37 @@
+@extends('layouts.admin')
+@section('title', 'Manage Gallery Images')
+@include('admin.gallery.assets')
+@section('header-subtitle')<p class="gallery-album-label"><x-admin.icon name="image" />Album: {{ $album->title }}</p>@endsection
+@section('header-actions')<a class="admin-button is-outline" href="{{ route('admin.gallery.index') }}">? Back to Albums</a>@endsection
+@section('content')
+@include('admin.gallery.errors')
+<div class="gallery-unsaved" data-gallery-dirty role="status" hidden>Captions or image order changed. Click <strong>Save Order</strong> to keep your changes.</div>
+<form action="{{ route('admin.gallery.images.store', $album) }}" method="POST" enctype="multipart/form-data" data-gallery-upload-form>
+@csrf
+<div class="admin-drop-zone gallery-multi-drop" data-gallery-drop data-gallery-input="gallery-files"><span class="gallery-upload-icon"><x-admin.icon name="upload" /></span><h2>Drag &amp; drop images here</h2><p>JPG, PNG or WebP, up to 10 MB each. Up to 10 images and 30 MB per batch.</p><button class="admin-button" type="button" data-gallery-browse="gallery-files"><x-admin.icon name="plus" />Choose Images</button><input id="gallery-files" name="images[]" class="admin-visually-hidden" type="file" multiple required accept="image/jpeg,image/png,image/webp" aria-label="Select images to upload"></div>
+<p class="admin-field-error" data-gallery-upload-error role="alert" hidden></p>
+<div class="gallery-pending-grid" data-gallery-pending aria-live="polite"></div>
+<div class="gallery-upload-actions" data-gallery-upload-actions hidden><span data-gallery-upload-count></span><button class="admin-button" type="submit"><x-admin.icon name="upload" />Upload Images</button><button class="admin-button is-soft" type="button" data-gallery-upload-clear>Clear selection</button></div>
+</form>
+<div class="gallery-stats"><div class="admin-card"><span class="admin-info-icon"><x-admin.icon name="image" /></span><div><small>TOTAL IMAGES</small><strong>{{ $images->count() }}</strong></div></div><div class="admin-card"><span class="admin-info-icon"><x-admin.icon name="grid" /></span><div><small>ALBUM DATE</small><strong>{{ $album->album_date->format('j M Y') }}</strong></div></div><div class="admin-card"><span class="admin-info-icon"><x-admin.icon name="news" /></span><div><small>ALBUM TITLE</small><strong>{{ $album->title }}</strong></div></div></div>
+<form action="{{ route('admin.gallery.images.update', $album) }}" method="POST" data-gallery-order-form>@csrf @method('PUT')
+<div class="admin-card gallery-image-toolbar"><label class="gallery-check"><input type="checkbox" data-gallery-select-all @disabled($images->isEmpty())>Select all</label><span data-gallery-selection-count>0 selected</span><div><button class="admin-button" type="submit" @disabled($images->isEmpty())><x-admin.icon name="check" />Save Order</button><button class="admin-button is-soft" type="button" data-gallery-browse="gallery-files"><x-admin.icon name="plus" />Upload More Images</button><button class="admin-button gallery-button-danger" type="button" data-gallery-delete-selected disabled><x-admin.icon name="trash" />Delete Selected</button></div></div>
+<p class="admin-help">Drag an image using its handle, use the arrow buttons, or type a sort order number. Lower numbers appear first. Save Order also saves captions.</p>
+<div class="gallery-managed-grid" data-gallery-managed>
+@foreach($images as $index=>$image)
+<article class="admin-card gallery-managed-image" data-image-id="{{ $image->id }}">
+    <div class="gallery-managed-photo"><img src="{{ $image->image_url }}" alt="{{ $image->caption ?: 'Album photo' }}" loading="lazy"><input type="checkbox" value="{{ $image->id }}" data-gallery-select aria-label="Select image {{ $loop->iteration }}"><button class="gallery-drag-handle" type="button" draggable="true" aria-label="Drag image {{ $loop->iteration }} to reorder" title="Drag to reorder">?</button></div>
+    <div class="gallery-managed-fields"><input type="hidden" name="images[{{ $index }}][id]" value="{{ $image->id }}">
+        <div><label for="caption-{{ $image->id }}">Caption</label><input id="caption-{{ $image->id }}" name="images[{{ $index }}][caption]" value="{{ old('images.'.$index.'.caption', $image->caption) }}" maxlength="1000" placeholder="Add a caption" @error('images.'.$index.'.caption') aria-invalid="true" @enderror></div>
+        <div><label for="order-{{ $image->id }}">Order</label><input id="order-{{ $image->id }}" name="images[{{ $index }}][sort_order]" type="number" required min="0" max="2147483647" value="{{ old('images.'.$index.'.sort_order', $image->sort_order) }}" data-gallery-order @error('images.'.$index.'.sort_order') aria-invalid="true" @enderror></div>
+        <div class="gallery-image-card-actions"><button class="admin-button is-soft" type="button" data-gallery-move="-1" aria-label="Move image {{ $loop->iteration }} earlier">?</button><button class="admin-button is-soft" type="button" data-gallery-move="1" aria-label="Move image {{ $loop->iteration }} later">?</button><button class="admin-button gallery-button-danger" type="button" data-gallery-delete-image="{{ $image->id }}"><x-admin.icon name="trash" />Delete</button></div>
+    </div>
+</article>
+@endforeach
+</div>
+@if($images->isEmpty())<div class="admin-card admin-empty"><x-admin.icon name="image" /><h2>No images yet</h2><p>Choose images above to start this album.</p></div>@endif
+</form>
+@endsection
+@push('dialogs')
+<dialog class="admin-dialog" id="gallery-delete-images" aria-labelledby="gallery-delete-images-heading"><div class="admin-dialog-heading"><h2 id="gallery-delete-images-heading">Delete images?</h2><button class="admin-icon-button" type="button" data-close-dialog aria-label="Close"><x-admin.icon name="close" /></button></div><p data-gallery-delete-message></p><form action="{{ route('admin.gallery.images.destroy', $album) }}" method="POST">@csrf @method('DELETE')<div data-gallery-delete-ids></div><div class="admin-form-actions"><button class="admin-button gallery-button-danger" type="submit">Delete Images</button><button class="admin-button is-soft" type="button" data-close-dialog>Cancel</button></div></form></dialog>
+@endpush

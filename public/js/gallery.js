@@ -14,7 +14,7 @@
    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
    const matched = cards.filter(card => {
      const album = albums[Number(card.dataset.album)];
-     const text = [album.title,album.location,...album.photos.map(p=>p[1])].join(' ').toLowerCase();
+     const text = [album.title,album.description,album.location,...album.photos.map(p=>p[1])].join(' ').toLowerCase();
      return (year.value === 'all' || (album.date ? album.date.slice(0,4) : 'undated') === year.value) && words.every(word=>text.includes(word));
    });
    cards.forEach(card => { card.hidden = !matched.slice(0,limit).includes(card); });
@@ -30,11 +30,12 @@
  document.querySelector('#gallery-reset').addEventListener('click',()=>{year.value='all';search.value='';limit=8;filter();search.focus();});
  function photo(index) {
    const album = albums[albumIndex];
+   if (!album.photos.length) return;
    photoIndex = Math.max(0,Math.min(index,album.photos.length-1));
    const [file,caption] = album.photos[photoIndex];
    dialog.querySelector('#gallery-photo-error').hidden = true;
    image.alt = caption;
-   image.src = 'images/'+file;
+   image.src = file;
    const download = dialog.querySelector('#gallery-download');
    download.href = image.src;
    download.download = file.split('/').pop();
@@ -48,6 +49,7 @@
  cards.forEach(card=>card.addEventListener('click',event=>{
    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0 || !dialog.showModal) return;
    event.preventDefault();
+   if (!albums[Number(card.dataset.album)].photos.length) return;
    returnFocus=card;albumIndex=Number(card.dataset.album);
    const album=albums[albumIndex];
    dialog.querySelector('#gallery-album-title').textContent=album.title;
@@ -56,7 +58,7 @@
    thumbs.replaceChildren();
    album.photos.forEach(([file,caption],i)=>{
      const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Show photo '+(i+1)+': '+caption);
-     const img=document.createElement('img');img.src='images/'+file;img.alt='';button.append(img);
+     const img=document.createElement('img');img.src=file;img.alt='';button.append(img);
      button.addEventListener('click',()=>photo(i));thumbs.append(button);
    });
    photo(0);oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
@@ -108,4 +110,6 @@
  });
  document.addEventListener('fullscreenchange',fullscreenLabel);
  filter();
+ const previewCard = cards.find(card => '#' + card.id === window.location.hash);
+ if (previewCard && albums[Number(previewCard.dataset.album)].photos.length) previewCard.click();
 })();

@@ -714,3 +714,7 @@
 [data-bs-theme="dark"] .news-side-item:hover {
     background: #20495b
 }
+.news-source-badge{display:table;max-width:100%;margin:7px 0;padding:3px 9px;border:1px solid #16a6b32e;border-radius:20px;background:#e7f5f8;color:#136578;font-size:11px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.news-tile-meta{min-width:0}
+.news-tile .news-source-badge{color:#fff;background:#083950c9;border-color:#ffffff50}
+[data-bs-theme="dark"] .news-source-badge{background:#163e50;color:#a3e6ed;border-color:#4e8b98}

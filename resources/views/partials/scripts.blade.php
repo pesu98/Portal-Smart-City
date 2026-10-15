@@ -332,3 +332,4 @@
 <script src="{{ asset('js/page-heroes.js?v=' . (filemtime(public_path('js/page-heroes.js')))) }}" defer></script>
 <script src="{{ asset('js/filters.js?v=' . (filemtime(public_path('js/filters.js')))) }}" defer></script>
 <script src="{{ asset('js/filter-dropdowns.js?v=' . (filemtime(public_path('js/filter-dropdowns.js')))) }}" defer></script>
+<script src="{{ asset('js/profile-login.js?v=' . filemtime(public_path('js/profile-login.js'))) }}" defer></script>

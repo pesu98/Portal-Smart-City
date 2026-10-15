@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GalleryImage extends Model
 {
+    public function getImageUrlAttribute(): string
+    {
+        return \App\Support\GalleryFiles::url($this->image_path);
+    }
+
     protected $fillable = [
         'gallery_album_id',
         'image_path',

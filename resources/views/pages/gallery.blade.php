@@ -3,17 +3,6 @@
 $pageTitle = 'Gallery | Smart Iskandar Puteri';
 $activePage = 'gallery';
 $pageStyles = ['css/gallery.css'];
-// Replace these curated image collections with event albums as dated photos become available.
-$albums = [
-    ['title' => 'Smart Iskandar Puteri Overview', 'date' => null, 'location' => 'Iskandar Puteri', 'photos' => [['Iskandar-Puteri.jpeg', 'Iskandar Puteri cityscape.'], ['mbip.jpeg', 'Majlis Bandaraya Iskandar Puteri.'], ['smartcity.jpg', 'A vision of a connected smart city.']]],
-    ['title' => 'Governance & City Services', 'date' => null, 'location' => null, 'photos' => [['mbip.jpeg', 'MBIP municipal building.'], ['sg.webp', 'Architecture featured in the Smart Governance domain.'], ['hero-gov.jpg', 'City imagery from the Governance page.']]],
-    ['title' => 'Green & Liveable City', 'date' => null, 'location' => null, 'photos' => [['sme.jpg', 'Illustration of sustainable energy and greener living.'], ['living.jpg', 'Rainwater collection infrastructure.'], ['domains-illustration.png', 'A connected city with greenery.']]],
-    ['title' => 'Smart Mobility', 'date' => null, 'location' => null, 'photos' => [['sm.webp', 'Smart mobility concept.'], ['infrastructure.jpg', 'Connected road infrastructure.'], ['mobility-skyline.png', 'Smart Mobility skyline illustration.']]],
-    ['title' => 'People & Digital Learning', 'date' => null, 'location' => null, 'photos' => [['people.jpg', 'Drone technology and digital learning.'], ['spp.jpg', 'Smart People domain imagery.'], ['people-skyline.png', 'Smart People skyline illustration.']]],
-    ['title' => 'Innovation & Digital Infrastructure', 'date' => null, 'location' => null, 'photos' => [['sinf.jpg', 'Digital server infrastructure.'], ['infrastructure.jpg', 'Technology supporting urban connections.'], ['infrastructure-skyline.png', 'Smart Infrastructure skyline illustration.']]],
-    ['title' => 'Economy & Development', 'date' => null, 'location' => null, 'photos' => [['se.jpg', 'Smart Economy domain imagery.'], ['economy.jpg', 'Economic development imagery.'], ['economy-skyline.png', 'Smart Economy skyline illustration.']]],
-    ['title' => 'Smart Living', 'date' => null, 'location' => null, 'photos' => [['sliv.jpg', 'Smart Living domain imagery.'], ['living.jpg', 'Resource-efficient building systems.'], ['living-skyline.png', 'Smart Living skyline illustration.']]]
-];
 $years = array_values(array_unique(array_filter(array_map(fn($album) => $album['date'] ? substr($album['date'], 0, 4) : null, $albums))));
 rsort($years);
 @endphp
@@ -29,19 +18,21 @@ rsort($years);
         <form class="gallery-filters" hidden><label class="gallery-year"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span class="visually-hidden">Album year</span><select id="gallery-year">
                     <option value="all">All Years</option>@foreach($years as $year)<option value="{!! $year !!}">{!! $year !!}</option>@endforeach<option value="undated">Undated albums</option>
                 </select></label><label class="gallery-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Search albums</span><input id="gallery-search" type="search" placeholder="Search photos (event, location, keyword)"></label><button type="submit" class="gallery-primary">Search</button></form>
-        <p class="gallery-library-note">Curated image collections · event dates have not been provided.</p>
+        <p class="gallery-library-note">Photo albums from Smart City Iskandar Puteri.</p>
         <div class="gallery-grid">
             @foreach($albums as $index => $album)
-                <a class="gallery-album" href="{{ asset('images/' . ($album['photos'][0][0])) }}" data-album="{!! $index !!}" aria-label="Open {!! htmlspecialchars($album['title']) !!} album, {!! count($album['photos']) !!} images"><img src="{{ asset('images/' . ($album['photos'][0][0])) }}" alt="" loading="lazy">
-                    <div><span>{!! $album['date'] ? substr($album['date'], 0, 4) : 'Image collection' !!}</span>
+                <a class="gallery-album" id="album-{{ $album['id'] }}" @if(count($album['photos'])) href="{{ $album['photos'][0][0] }}" @else aria-disabled="true" @endif data-album="{!! $index !!}" aria-label="Open {!! htmlspecialchars($album['title']) !!} album, {!! count($album['photos']) !!} images"><img src="{{ $album['cover'] }}" alt="" loading="lazy">
+                    <div><span>{{ \Carbon\Carbon::parse($album['date'])->format('j M Y') }}</span>
                         <h2>{!! htmlspecialchars($album['title']) !!}</h2>
+                        @if($album['description'])<p class="gallery-album-description">{{ $album['description'] }}</p>@endif
+                        @if(empty($album['photos']))<p class="gallery-album-description">Photos coming soon.</p>@endif
                     </div><span class="gallery-album-count"><i class="fa-regular fa-images" aria-hidden="true"></i> {!! count($album['photos']) !!}</span>
                 </a>
             @endforeach
         </div>
-        <div class="gallery-empty" hidden>
-            <h2>No matching albums</h2>
-            <p>Try another keyword or year.</p><button type="button" id="gallery-reset" class="gallery-primary">Show all albums</button>
+        <div class="gallery-empty" @if(count($albums)) hidden @endif>
+            <h2>{{ empty($albums) ? 'No albums published yet' : 'No matching albums' }}</h2>
+            <p>{{ empty($albums) ? 'New photo albums will appear here when they are added.' : 'Try another keyword or year.' }}</p><button type="button" id="gallery-reset" class="gallery-primary">Show all albums</button>
         </div>
         <div class="gallery-bottom">
             <p id="gallery-results" role="status" aria-live="polite">{!! count($albums) !!} albums</p><button type="button" id="gallery-more" class="gallery-primary" hidden>Load more <i class="fa-solid fa-plus" aria-hidden="true"></i></button>

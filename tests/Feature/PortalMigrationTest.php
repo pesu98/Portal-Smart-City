@@ -4,11 +4,14 @@ namespace Tests\Feature;
 
 use DOMDocument;
 use DOMXPath;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PortalMigrationTest extends TestCase
 {
+    use RefreshDatabase;
+
     public static function pages(): array
     {
         return [
@@ -42,6 +45,11 @@ class PortalMigrationTest extends TestCase
         $this->assertStringContainsString('id="primary-navigation"', $html);
         $this->assertStringContainsString('<h1', $html);
         $this->assertStringContainsString('js/page-heroes.js', $html);
+        $this->assertSame(1, substr_count($html, 'id="profile-login-modal"'));
+        $this->assertStringContainsString('aria-controls="profile-login-modal"', $html);
+        $this->assertStringContainsString('href="'.route('login').'" data-profile-admin', $html);
+        $this->assertStringNotContainsString('data-profile-form', $html);
+        $this->assertStringContainsString('type="button" disabled aria-disabled="true"', $html);
         $this->assertStringNotContainsString('@include(', $html);
         $this->assertStringNotContainsString('@extends(', $html);
         $dom = new DOMDocument();
