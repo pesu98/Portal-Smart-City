@@ -15,7 +15,7 @@ class GalleryAdminTest extends TestCase
 
     protected function setUp(): void { parent::setUp(); Storage::fake('public'); }
     private function admin(): void { $this->actingAs(User::factory()->create()); }
-    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','short_description'=>'A community event.','album_date'=>'2026-10-14','sort_order'=>0], $extra); }
+    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','short_description'=>'A community event.','album_date'=>'2026-10-14'], $extra); }
     private function album(array $extra = []): GalleryAlbum { return GalleryAlbum::create($this->fields($extra)); }
     private function photo(GalleryAlbum $album, string $name = 'photo.jpg', int $order = 1): GalleryImage {
         $path = 'gallery/images/'.$name; Storage::disk('public')->put($path, 'image');
@@ -34,9 +34,45 @@ class GalleryAdminTest extends TestCase
     public function test_three_admin_views_render_and_sidebar_is_enabled(): void {
         $this->admin(); $album=$this->album(); $this->photo($album);
         $this->get(route('admin.gallery.index'))->assertOk()->assertSee('City Album')->assertSee('Manage Images')->assertSee('admin-gallery.css');
-        $this->get(route('admin.gallery.create'))->assertOk()->assertSee('Save &amp; Manage Images', false)->assertSee('Album Guidelines');
+        $this->get(route('admin.gallery.create'))->assertOk()->assertSee('name="next" value="images"', false)->assertSee('Album Guidelines');
         $this->get(route('admin.gallery.edit',$album))->assertOk()->assertSee('value="City Album"',false);
         $this->get(route('admin.gallery.images.index',$album))->assertOk()->assertSee('Community photo')->assertSee('Save Order')->assertSee('data-gallery-delete-selected',false);
+    }
+
+    public function test_add_album_steps_keep_the_same_album_and_menu_context(): void {
+        $this->admin();
+        $this->get(route('admin.gallery.create'))->assertOk()->assertSee('name="next" value="images"', false)
+            ->assertDontSee('name="sort_order"', false)->assertSee('name="cover_image"', false);
+        $this->post(route('admin.gallery.store', ['flow'=>'add']),$this->fields([
+            'next'=>'images','cover_image'=>UploadedFile::fake()->image('cover.jpg'),
+        ]))->assertRedirect(route('admin.gallery.images.index',['album'=>1,'flow'=>'add']));
+        $album=GalleryAlbum::firstOrFail(); $cover=$album->cover_image;
+        $params=['album'=>$album,'flow'=>'add'];
+        $response=$this->get(route('admin.gallery.images.index',$params))->assertOk()
+            ->assertSee('Add Gallery Album')->assertSee('Back to Album Details')
+            ->assertSee(route('admin.gallery.edit',$params),false);
+        $this->assertMatchesRegularExpression('/<a[^>]+class="is-active"[^>]+aria-current="page"[^>]*>.*?Add Album<\/a>/s',$response->getContent());
+        $this->post(route('admin.gallery.images.store',$params),['images'=>[UploadedFile::fake()->image('photo.jpg')]])
+            ->assertRedirect(route('admin.gallery.images.index',$params));
+        $this->get(route('admin.gallery.edit',$params))->assertOk()->assertSee('value="City Album"',false)->assertSee(basename($cover));
+        $this->put(route('admin.gallery.update',$params),$this->fields(['title'=>'Updated Album','next'=>'images']))
+            ->assertRedirect(route('admin.gallery.images.index',$params));
+        $this->assertDatabaseCount('gallery_albums',1); $this->assertDatabaseCount('gallery_images',1);
+        $this->assertSame('Updated Album',$album->fresh()->title);
+        $this->assertSame($cover,$album->fresh()->cover_image);
+        $image=$album->images()->firstOrFail();
+        $this->put(route('admin.gallery.images.update',$params),['images'=>[['id'=>$image->id,'caption'=>'Saved caption','sort_order'=>1]]])
+            ->assertRedirect(route('admin.gallery.images.index',$params));
+        $this->delete(route('admin.gallery.images.destroy',$params),['selected'=>[$image->id]])
+            ->assertRedirect(route('admin.gallery.images.index',$params));
+    }
+
+    public function test_step_validation_returns_to_the_same_add_album_step(): void {
+        $this->admin(); $album=$this->album(); $params=['album'=>$album,'flow'=>'add'];
+        $this->from(route('admin.gallery.edit',$params))->put(route('admin.gallery.update',$params),$this->fields(['title'=>'','next'=>'images']))
+            ->assertRedirect(route('admin.gallery.edit',$params))->assertSessionHasErrors('title');
+        $this->from(route('admin.gallery.images.index',$params))->post(route('admin.gallery.images.store',$params),[])
+            ->assertRedirect(route('admin.gallery.images.index',$params))->assertSessionHasErrors('images');
     }
 
     public function test_album_creation_with_cover_and_manage_redirect(): void {
@@ -74,9 +110,9 @@ class GalleryAdminTest extends TestCase
     public function test_album_validation_keeps_input_and_saves_nothing(): void {
         $this->admin();
         $this->from(route('admin.gallery.create'))->post(route('admin.gallery.store'),$this->fields([
-            'title'=>str_repeat('x',81),'short_description'=>str_repeat('x',161),'album_date'=>'invalid','sort_order'=>-1,
+            'title'=>str_repeat('x',81),'short_description'=>str_repeat('x',161),'album_date'=>'invalid',
             'cover_image'=>UploadedFile::fake()->image('large.jpg')->size(10241),
-        ]))->assertSessionHasErrors(['title','short_description','album_date','sort_order','cover_image'])->assertSessionHasInput('title',str_repeat('x',81));
+        ]))->assertSessionHasErrors(['title','short_description','album_date','cover_image'])->assertSessionHasInput('title',str_repeat('x',81));
         $this->assertDatabaseCount('gallery_albums',0);
         $this->assertSame([],Storage::disk('public')->allFiles('gallery'));
     }
@@ -161,17 +197,17 @@ class GalleryAdminTest extends TestCase
 
     public function test_search_year_sort_and_pagination(): void {
         $this->admin();
-        for($i=0;$i<8;$i++) $this->album(['title'=>"Event {$i}",'album_date'=>'2025-01-'.str_pad((string)($i+1),2,'0',STR_PAD_LEFT),'sort_order'=>8-$i]);
-        $this->album(['title'=>'Special Event','album_date'=>'2026-01-01','sort_order'=>0]);
+        for($i=0;$i<8;$i++) $this->album(['title'=>"Event {$i}",'album_date'=>'2025-01-'.str_pad((string)($i+1),2,'0',STR_PAD_LEFT)]);
+        $this->album(['title'=>'Special Event','album_date'=>'2026-01-01']);
         $this->get(route('admin.gallery.index').'?search=Special&year=2026')->assertSee('Special Event')->assertDontSee('Event 0')->assertSee('of 1 albums');
         $this->get(route('admin.gallery.index').'?sort=sort_order&direction=asc')->assertSeeInOrder(['Special Event','Event 7','Event 6']);
-        $this->get(route('admin.gallery.index').'?sort=date&direction=asc')->assertSeeInOrder(['Event 0','Event 1','Event 2']);
+        $this->get(route('admin.gallery.index').'?sort=date&direction=asc')->assertSeeInOrder(['Special Event','Event 7','Event 6']);
         $this->get(route('admin.gallery.index').'?page=2')->assertSee('Page 2 of 2');
-        $this->get(route('admin.gallery.index').'?sort=bad')->assertSessionHasErrors('sort');
+        $this->get(route('admin.gallery.index'))->assertSeeInOrder(['Special Event','Event 7','Event 6'])->assertDontSee('id="album-sort"',false);
     }
 
     public function test_public_gallery_uses_database_order_captions_dates_and_safe_urls(): void {
-        $later=$this->album(['title'=>'Later Album','sort_order'=>3]); $first=$this->album(['title'=>'First Album','sort_order'=>1,'short_description'=>'Community showcase']);
+        $later=$this->album(['title'=>'Later Album','album_date'=>'2025-01-01']); $first=$this->album(['title'=>'First Album','album_date'=>'2026-10-14','short_description'=>'Community showcase']);
         $a=$this->photo($first,'last.jpg',9); $b=$this->photo($first,'first.jpg',1);
         $b->update(['caption'=>'<script>alert(1)</script>']);
         $response=$this->get(route('gallery'))->assertOk()->assertSeeInOrder(['First Album','Later Album'])->assertSee('Community showcase')->assertSee('14 Oct 2026');

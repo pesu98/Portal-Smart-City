@@ -52,7 +52,8 @@ class MediaModelsTest extends TestCase
         $this->assertNull($album->short_description);
         $this->assertNull($album->cover_image);
         $this->assertNull($image->caption);
-        $this->assertSame(0, $album->sort_order);
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('gallery_albums', 'sort_order'));
+        $this->assertTrue(\Illuminate\Support\Facades\Schema::hasColumn('gallery_images', 'sort_order'));
         $this->assertSame(0, $image->sort_order);
         $this->assertTrue($image->album->is($album));
         $this->assertTrue($album->images->first()->is($image));

@@ -1,0 +1,28 @@
+.home-page .home-car-scene {
+ position:absolute;
+ inset:auto 0 0;
+ height:clamp(95px,10vw,145px);
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+ opacity:0;
+ transition:opacity .3s ease;
+}
+.home-page .home-car-scene[data-state="running"] { opacity:1; }
+.home-page .home-car-scene canvas { display:block; width:100%; height:100%; }
+.home-page .home-car-credit {
+ position:absolute;
+ right:12px;
+ bottom:5px;
+ z-index:2;
+ color:#dcebf1;
+ font:10px/1.4 Inter,sans-serif;
+ text-decoration:underline;
+ opacity:0;
+ visibility:hidden;
+}
+.home-page .home-car-scene[data-state="running"] + .home-car-credit { opacity:.85; visibility:visible; }
+@media(prefers-reduced-motion:reduce) {
+ .home-page .home-car-scene,.home-page .home-car-credit { display:none; transition:none; }
+}
+.home-page .home-car-credit a { color:inherit; text-decoration:underline; }

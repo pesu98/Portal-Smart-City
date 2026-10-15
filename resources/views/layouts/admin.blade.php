@@ -25,9 +25,8 @@
         <div class="admin-nav-link is-parent"><x-admin.icon name="image" />Gallery<x-admin.icon name="chevron" /></div>
         <div class="admin-subnav">
             <a href="{{ route('admin.gallery.index') }}" @class(['is-active'=>request()->routeIs('admin.gallery.index')])>Gallery Albums</a>
-            <a href="{{ route('admin.gallery.create') }}" @class(['is-active'=>request()->routeIs('admin.gallery.create')])><x-admin.icon name="plus" />Add Album</a>
-            @if(request()->routeIs('admin.gallery.edit'))<span class="is-active" aria-current="page">Edit Album</span>@endif
-            @if(request()->routeIs('admin.gallery.images.*'))<span class="is-active" aria-current="page">Manage Images</span>@else<a href="{{ route('admin.gallery.index') }}" title="Choose an album to manage its images">Manage Images</a>@endif
+            <a href="{{ ($addingAlbum ?? false) && isset($album) && $album->exists ? route('admin.gallery.edit', ['album'=>$album, 'flow'=>'add']) : route('admin.gallery.create') }}" @class(['is-active'=>request()->routeIs('admin.gallery.create') || ($addingAlbum ?? false)]) @if(request()->routeIs('admin.gallery.create') || ($addingAlbum ?? false)) aria-current="page" @endif><x-admin.icon name="plus" />Add Album</a>
+            @if(!($addingAlbum ?? false) && request()->routeIs('admin.gallery.edit', 'admin.gallery.images.*'))<span class="is-active" aria-current="page">Edit Album</span>@endif
         </div>
     </nav>
     <div class="admin-sidebar-bottom"><a class="admin-nav-link" href="{{ route('home') }}"><x-admin.icon name="external" />View Public Portal</a>

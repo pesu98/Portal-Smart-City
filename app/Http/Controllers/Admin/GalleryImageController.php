@@ -12,10 +12,10 @@ use Throwable;
 
 class GalleryImageController extends Controller
 {
-    public function index(GalleryAlbum $album)
+    public function index(Request $request, GalleryAlbum $album)
     {
         $images = $album->images()->orderBy('sort_order')->orderBy('id')->get();
-        return view('admin.gallery.images', compact('album', 'images'));
+        return view('admin.gallery.images', ['album' => $album, 'images' => $images, 'addingAlbum' => $request->query('flow') === 'add']);
     }
 
     public function store(Request $request, GalleryAlbum $album)
@@ -33,7 +33,7 @@ class GalleryImageController extends Controller
                 foreach ($paths as $path) $record->images()->create(['image_path' => $path, 'sort_order' => ++$order]);
             });
         } catch (Throwable $e) { foreach ($paths as $path) GalleryFiles::removeUnused($path); throw $e; }
-        return redirect()->route('admin.gallery.images.index', $album)->with('success', count($paths).' images uploaded.');
+        return redirect()->route('admin.gallery.images.index', ['album' => $album, ...($request->query('flow') === 'add' ? ['flow' => 'add'] : [])])->with('success', count($paths).' images uploaded.');
     }
 
     public function update(Request $request, GalleryAlbum $album)
@@ -50,7 +50,7 @@ class GalleryImageController extends Controller
                 $album->images()->findOrFail($image['id'])->update(['caption' => $image['caption'] ?? null, 'sort_order' => $image['sort_order']]);
             }
         });
-        return redirect()->route('admin.gallery.images.index', $album)->with('success', 'Captions and image order saved.');
+        return redirect()->route('admin.gallery.images.index', ['album' => $album, ...($request->query('flow') === 'add' ? ['flow' => 'add'] : [])])->with('success', 'Captions and image order saved.');
     }
 
     public function destroy(Request $request, GalleryAlbum $album)
@@ -64,6 +64,6 @@ class GalleryImageController extends Controller
             return $images->pluck('image_path');
         });
         foreach ($paths as $path) GalleryFiles::removeUnused($path);
-        return redirect()->route('admin.gallery.images.index', $album)->with('success', count($paths).' images deleted.');
+        return redirect()->route('admin.gallery.images.index', ['album' => $album, ...($request->query('flow') === 'add' ? ['flow' => 'add'] : [])])->with('success', count($paths).' images deleted.');
     }
 }

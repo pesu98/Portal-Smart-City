@@ -1,15 +1,15 @@
 # Gallery Admin module
 
-The Gallery admin uses the existing authenticated admin layout, gallery_albums and gallery_images tables. No tables, columns or migrations were added. Saved albums are immediately visible on the public Gallery page; there are no invented Draft/Hidden states.
+The Gallery admin uses the existing authenticated admin layout, gallery_albums and gallery_images tables. The existing tables are reused. A later migration removes album-level sort_order; image-level sort_order is retained. Saved albums are immediately visible on the public Gallery page; there are no invented Draft/Hidden states.
 
 ## Usage
 - Open Gallery ? Gallery Albums from the admin sidebar.
-- Create an album, optionally choose a cover, then Save Album or Save & Manage Images.
+- Add Album now has two steps: Album Details & Cover, then Manage Images. Keep the same existing fields and click Next: Manage Images to save the album and continue.
 - Upload photos on Manage Images. Review the pending previews and click Upload Images.
 - Edit captions and order numbers, drag handles, or use the up/down buttons. Save Order saves both captions and ordering.
 - Select photos for bulk deletion or use each photo's Delete action. Deletion requires confirmation.
 - Preview opens the existing public Gallery viewer for that album. Empty albums display ?Photos coming soon? instead of opening an empty viewer.
-- Public albums sort by sort_order ascending, album_date descending, then id descending. Photos sort by sort_order ascending, then id ascending.
+- Admin and public albums sort by album_date descending (newest first). Photos sort by sort_order ascending, then id ascending.
 - Without an uploaded cover, the first sorted photo is used. Empty albums use a neutral graphic.
 
 ## Routes (all admin routes use web + auth middleware)
@@ -33,7 +33,7 @@ The existing /gallery.php alias remains intact. Named routes and request-aware a
 - Album title required, max 80 characters.
 - Description optional, max 160 characters.
 - Album date required, YYYY-MM-DD.
-- Sort order required, integer 0?2147483647.
+- Image sort order required, integer 0?2147483647. Albums have no sort-order field.
 - Covers optional, JPEG/PNG/WebP up to 10 MB.
 - Photos JPEG/PNG/WebP up to 10 MB each; at most 10 photos / 30 MB in one request. This keeps uploads below the existing XAMPP 40 MB request limit.
 - Captions optional, max 1000 characters.
@@ -72,7 +72,7 @@ The existing /gallery.php alias remains intact. Named routes and request-aware a
 - public/css/gallery.css ? compact description styling and empty-album cursor.
 
 ## Commands
-No installation, build or database migration is needed for this checkout. The existing public/storage junction already points at storage/app/public.
+The album sort-order removal migration has been applied locally. On another checkout run `php artisan migrate`. No build or package installation is needed. The existing public/storage junction already points at storage/app/public.
 
 Start the portal if needed:
 ```powershell
@@ -96,3 +96,31 @@ node --test tests/Frontend/*.test.cjs
 Checked album CRUD, cover retention/replacement/removal, valid and invalid batch uploads, upload limits, caption/order saving, image ownership validation, single/bulk deletion, cascades and shared-file preservation, search/year/sort/pagination, public album ordering, empty states, HTML escaping and XAMPP subfolder URLs. Public viewer tests cover storage URL handling, photo navigation/downloads, captions, description search and deep-linked previews.
 
 No connected browser was available for visual verification. Check the desktop/mobile layout, drag-and-drop reordering, native file picker, upload previews, deletion dialogs and fullscreen behaviour in your browser.
+
+
+## Add Album two-step flow (15 October 2026)
+
+Manage Images is now part of Add Album instead of a separate sidebar item. The Add Album menu stays active throughout both steps. Back to Album Details returns to the saved title, description, date, cover and sort order; Next updates that same album without creating a duplicate. Uploaded photos remain attached. Upload, Save Order and Delete keep the add-album context. Existing albums can still be opened through their Edit Album or Manage Images card actions.
+
+No form fields, validation rules, tables or routes were changed. Existing routes carry `flow=add` to preserve navigation context without sharing state across browser tabs. A new `resources/views/admin/gallery/steps.blade.php` partial shows progress. Updated the two Gallery controllers, album form/image views, shared admin sidebar, Gallery CSS and Gallery feature tests. The existing unsaved caption/order warning still protects navigation with pending edits.
+
+Verification: all 21 Gallery tests (170 assertions) passed, including Next/Back, retained cover/photos, no duplicate album, active menu and validation return locations. No migration or new command is needed.
+
+
+## Album ordering update (15 October 2026)
+
+Removed gallery_albums.sort_order through a new migration. Both admin and public album queries now use only album_date DESC. Removed album sort/direction filters, the order display on album cards, and the Sort Order form section. The Add Album two-step flow is preserved. Public Blade/CSS/JS and image sorting are unchanged.
+
+Files changed:
+- database/migrations/2026_10_15_000000_remove_sort_order_from_gallery_albums_table.php (new; rollback recreates the column with default zero, not previous values)
+- app/Models/GalleryAlbum.php
+- app/Http/Requests/Admin/GalleryAlbumRequest.php
+- app/Http/Controllers/Admin/GalleryAlbumController.php
+- app/Http/Controllers/PublicGalleryController.php
+- resources/views/admin/gallery/form.blade.php
+- resources/views/admin/gallery/index.blade.php
+- tests/Feature/GalleryAdminTest.php
+- tests/Feature/MediaModelsTest.php
+- docs/GALLERY-ADMIN.md
+
+Verified 23 Gallery/model tests (186 assertions), including newest-first ordering, stale sort query parameters, album creation without sort order, and unchanged image ordering. Ran `php artisan migrate --force` and `php artisan view:clear` locally.

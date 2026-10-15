@@ -8,3 +8,29 @@
 }
 .domain-mobility.domain-dashboard .domain-photo-hero::before { background:linear-gradient(90deg,#052941ed,#05294170 65%,#05294120); }
 .domain-mobility.domain-dashboard .governance-indicator#intelligent-traffic-light-system { border-color:#d56488; box-shadow:0 0 0 1px #d5648840,0 8px 24px #245c8610; }
+
+/* Transparent 3D car travels across the hero beneath the existing CTA. */
+.domain-mobility.domain-dashboard .mobility-photo-hero { overflow:hidden; }
+.domain-mobility.domain-dashboard .mobility-car-space { height:78px; margin-top:10px; }
+.domain-mobility.domain-dashboard .mobility-car-track {
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:60px;
+ height:78px;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:2;
+}
+.domain-mobility.domain-dashboard .mobility-car-track canvas { display:block; width:100%; height:100%; }
+.domain-mobility.domain-dashboard .mobility-car-credit {
+ position:absolute; right:12px; bottom:40px; z-index:2;
+ color:#dcebf1; font:10px/1.4 Inter,sans-serif;
+ visibility:hidden;
+}
+.domain-mobility.domain-dashboard .mobility-car-credit a { color:inherit; }
+.domain-mobility.domain-dashboard .mobility-car-track[data-state="running"] + .mobility-car-credit { visibility:visible; }
+@media(prefers-reduced-motion:reduce) {
+ .domain-mobility.domain-dashboard .mobility-car-track,
+ .domain-mobility.domain-dashboard .mobility-car-credit { display:none; }
+}

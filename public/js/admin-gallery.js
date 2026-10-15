@@ -107,14 +107,35 @@
   selectAll.addEventListener('change', () => { selections.forEach(input => input.checked = selectAll.checked); selectionChanged(); });
   selections.forEach(input => input.addEventListener('change', selectionChanged));
   function renumber() { [...grid.children].forEach((card,index) => card.querySelector('[data-gallery-order]').value = index + 1); markDirty(); }
-  grid.querySelectorAll('[data-gallery-move]').forEach(button => button.addEventListener('click', () => {
-    const card = button.closest('[data-image-id]'), previous = card.previousElementSibling, next = card.nextElementSibling;
-    if (button.dataset.galleryMove === '-1' && previous) grid.insertBefore(card, previous);
-    else if (button.dataset.galleryMove === '1' && next) grid.insertBefore(next, card);
-    else return;
-    renumber(); button.focus();
+  grid.querySelectorAll('[data-gallery-edit-caption]').forEach(button => button.addEventListener('click', () => {
+    const caption = button.closest('[data-image-id]').querySelector('input[id^="caption-"]');
+    caption.focus(); caption.select();
   }));
+  const previewDialog = document.querySelector('#gallery-image-preview');
+  grid.querySelectorAll('[data-gallery-preview-image]').forEach(button => button.addEventListener('click', () => {
+    const card = button.closest('[data-image-id]');
+    const caption = card.querySelector('input[id^="caption-"]').value.trim();
+    const photo = previewDialog.querySelector('[data-gallery-preview-photo]');
+    photo.src = card.querySelector('.gallery-managed-photo > img').src;
+    photo.alt = caption || 'Album image preview';
+    previewDialog.querySelector('[data-gallery-preview-caption]').textContent = caption;
+    previewDialog.showModal();
+  }));
+  previewDialog.addEventListener('click', event => {
+    if (event.target !== previewDialog) return;
+    const box = previewDialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) previewDialog.close();
+  });
   grid.querySelectorAll('.gallery-drag-handle').forEach(handle => {
+    handle.addEventListener('keydown', event => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const card = handle.closest('[data-image-id]');
+      if (event.key === 'ArrowUp' && card.previousElementSibling) grid.insertBefore(card, card.previousElementSibling);
+      else if (event.key === 'ArrowDown' && card.nextElementSibling) grid.insertBefore(card.nextElementSibling, card);
+      else return;
+      renumber(); handle.focus();
+    });
     handle.addEventListener('dragstart', event => { dragged = handle.closest('[data-image-id]'); dragged.classList.add('is-dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', dragged.dataset.imageId); });
     handle.addEventListener('dragend', () => { dragged?.classList.remove('is-dragging'); dragged = null; });
   });

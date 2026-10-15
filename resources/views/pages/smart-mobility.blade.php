@@ -43,12 +43,15 @@ $initiatives = [
             <div class="governance-stat"><i class="fa-solid fa-flag" aria-hidden="true"></i><span><strong>4</strong> Related Initiatives</span></div>
           </div>
           <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <div class="mobility-car-space" aria-hidden="true"></div>
         </div>
 
 
       </section>
 
     </div>
+    <div class="mobility-car-track" data-mobility-car data-model="{{ asset('models/home-car/car.glb') }}" data-decoder="{{ asset('vendor/draco/') }}/" aria-hidden="true"></div>
+    <small class="mobility-car-credit" title="Ferrari 458 Italia; adapted with Smart Mobility maroon paint"><a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Car: vicent091036</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
   </div>
   <div class="container">
     <section class="governance-explorer" aria-labelledby="indicators-title">
@@ -121,6 +124,9 @@ $initiatives = [
   </div>
 </main>
 <script>
+  import(@json(asset('js/home-car/home-car.js?v=' . filemtime(public_path('js/home-car/home-car.js')))))
+    .then(module => module.initializeMobilityCar())
+    .catch(() => {});
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

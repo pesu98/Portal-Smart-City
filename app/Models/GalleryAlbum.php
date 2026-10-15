@@ -18,14 +18,12 @@ class GalleryAlbum extends Model
         'short_description',
         'album_date',
         'cover_image',
-        'sort_order',
     ];
 
     protected function casts(): array
     {
         return [
             'album_date' => 'date',
-            'sort_order' => 'integer',
         ];
     }
 
