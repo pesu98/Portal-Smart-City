@@ -21,27 +21,18 @@
         </a>
         <div class="login-brand-copy">
             <p class="login-eyebrow">ADMIN PORTAL</p>
-            <h1 id="portal-heading">Portal Admin</h1>
+            <h1 id="portal-heading">Portal <br>Admin</h1>
             <p class="login-description">Manage the news and gallery content that appears on the Smart City Iskandar Puteri public portal.</p>
-            <ul class="login-benefits">
-                <li><span><x-admin.icon name="news" /></span>Add and update news articles</li>
-                <li><span><x-admin.icon name="image" /></span>Organise gallery albums and images</li>
-                <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></span>Publish changes to the public portal</li>
-            </ul>
         </div>
-        <svg class="login-city" viewBox="0 0 738 260" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
-            <path d="M146 52 322 17 477 29 628 64" stroke="#52ddd2" stroke-opacity=".6" stroke-width="1.5"/>
-            <g fill="#62e8d7"><circle cx="146" cy="52" r="5"/><circle cx="322" cy="17" r="6"/><circle cx="477" cy="29" r="5.5"/><circle cx="628" cy="64" r="5.5"/></g>
-            <g fill="#073964" fill-opacity=".65"><path d="M47 132h61v128H47zM120 75h53v185h-53zM185 155h71v105h-71zM380 98h60v162h-60zM452 52h50v208h-50zM514 132h72v128h-72zM599 87h58v173h-58z"/></g>
-            <path d="M134 103h7v7h-7zm0 40h7v7h-7zm332-63h7v7h-7zm0 39h7v7h-7zm148-4h7v7h-7z" fill="#59dcd0" fill-opacity=".85"/>
-        </svg>
     </section>
     <section class="login-form-panel" aria-labelledby="login-heading">
         <div class="login-card">
             <div class="login-card-heading">
-                <span class="login-shield"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 10 4v9c0 6-10 12-10 12S6 22 6 16V7l10-4Z"/><circle cx="16" cy="12" r="3.5"/><path d="M10.5 22v-1a5.5 5.5 0 0 1 11 0v1"/></svg></span>
-                <div><h2 id="login-heading">Portal Admin Login</h2><p>Sign in to manage News &amp; Gallery</p></div>
+                <p class="login-welcome" id="login-heading">Welcome back</p>
             </div>
+            @if(request()->boolean('expired'))
+                <p class="login-notice" role="status">Your admin session has expired. Please sign in again.</p>
+            @endif
             @if($errors->any())
                 <div class="login-errors" role="alert"><strong>Unable to sign in</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
             @endif
@@ -64,7 +55,7 @@
                     </div>
                     @error('password')<p class="login-field-error" id="login-password-error">{{ $message }}</p>@enderror
                 </div>
-                <div class="login-options"><label><input name="remember" type="checkbox" value="1" @checked(old('remember'))>Remember me</label></div>
+                <p class="login-session-note">For your security, admin sessions end after {{ config('admin.idle_timeout') }} minutes of inactivity.</p>
                 <button class="login-submit" type="submit"><x-admin.icon name="logout" />Sign In</button>
             </form>
             <p class="login-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg><span>Authorised MBIP staff only. Activity may be logged.</span></p>

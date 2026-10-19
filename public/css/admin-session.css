@@ -1,0 +1,43 @@
+/* Session warning only; the native dialog makes the rest of the page inert. */
+body.admin-session-warning-open { overflow: hidden; }
+.admin-session-warning {
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 36px 34px 30px;
+    overflow-y: auto;
+    border: 1px solid #e5edf7;
+    border-radius: 24px;
+    background: #fff;
+    color: var(--admin-navy);
+    text-align: center;
+    box-shadow: 0 28px 80px #102b5452;
+    font: 14px/1.65 Inter, sans-serif;
+}
+.admin-session-warning[open] { animation: session-warning-enter .2s ease-out; }
+.admin-session-warning::backdrop { background: #183b6a80; backdrop-filter: blur(3px); }
+.session-warning-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; background: #e6efff; color: var(--admin-blue); }
+.session-warning-icon svg { width: 28px; height: 28px; }
+.admin-session-warning h2 { font-size: 24px; line-height: 1.35; margin: 0 0 12px; }
+.admin-session-warning > p { color: var(--admin-muted); margin: 0; font-size: 14px; line-height: 1.8; }
+.session-warning-countdown { margin: 24px 0; padding: 15px 18px 18px; background: #f4f7fc; border: 1px solid #e3ecfa; border-radius: 16px; }
+.session-warning-countdown > span { display: block; color: var(--admin-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.session-warning-countdown strong { display: block; color: var(--admin-blue); font-size: 40px; line-height: 1.5; font-weight: 800; font-variant-numeric: tabular-nums; }
+.session-warning-track { height: 6px; margin-top: 10px; border-radius: 10px; overflow: hidden; background: #dce7f8; }
+.session-warning-track span { display: block; height: 100%; background: var(--admin-blue); transform-origin: left; border-radius: inherit; }
+.session-warning-actions { display: grid; grid-template-columns: .85fr 1.2fr; gap: 12px; }
+.session-warning-actions button { min-height: 50px; padding: 12px; border: 1px solid transparent; border-radius: 13px; font-weight: 700; font-size: 14px; }
+.session-warning-logout { background: #edf1f6; color: #475d7c; }
+.session-warning-stay { background: var(--admin-blue); color: #fff; box-shadow: 0 6px 15px #1162cd24; }
+.session-warning-actions button:hover { filter: brightness(.96); }
+.session-warning-actions button:focus-visible { outline: 3px solid #9ebff6; outline-offset: 3px; }
+.session-warning-actions button:disabled { opacity: .65; cursor: wait; }
+.admin-session-warning .session-warning-error { color: #a42c3e; font-size: 13px; margin: -8px 0 18px; }
+@keyframes session-warning-enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) {
+    .admin-session-warning { padding: 28px 22px 24px; border-radius: 20px; }
+    .admin-session-warning h2 { font-size: 21px; }
+    .session-warning-actions { grid-template-columns: 1fr; }
+    .session-warning-stay { grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-session-warning[open] { animation: none; } }

@@ -14,8 +14,8 @@ class GalleryAdminTest extends TestCase
     use RefreshDatabase;
 
     protected function setUp(): void { parent::setUp(); Storage::fake('public'); }
-    private function admin(): void { $this->actingAs(User::factory()->create()); }
-    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','short_description'=>'A community event.','album_date'=>'2026-10-14'], $extra); }
+    private function admin(): void { $this->actingAs(User::factory()->create())->withSession(['admin.last_activity' => now()->timestamp]); }
+    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','album_date'=>'2026-10-14'], $extra); }
     private function album(array $extra = []): GalleryAlbum { return GalleryAlbum::create($this->fields($extra)); }
     private function photo(GalleryAlbum $album, string $name = 'photo.jpg', int $order = 1): GalleryImage {
         $path = 'gallery/images/'.$name; Storage::disk('public')->put($path, 'image');
@@ -34,7 +34,7 @@ class GalleryAdminTest extends TestCase
     public function test_three_admin_views_render_and_sidebar_is_enabled(): void {
         $this->admin(); $album=$this->album(); $this->photo($album);
         $this->get(route('admin.gallery.index'))->assertOk()->assertSee('City Album')->assertSee('Manage Images')->assertSee('admin-gallery.css');
-        $this->get(route('admin.gallery.create'))->assertOk()->assertSee('name="next" value="images"', false)->assertSee('Album Guidelines');
+        $this->get(route('admin.gallery.create'))->assertOk()->assertSee('name="next" value="images"', false)->assertSee('Album Guidelines')->assertDontSee('name="short_description"', false);
         $this->get(route('admin.gallery.edit',$album))->assertOk()->assertSee('value="City Album"',false);
         $this->get(route('admin.gallery.images.index',$album))->assertOk()->assertSee('Community photo')->assertSee('Save Order')->assertSee('data-gallery-delete-selected',false);
     }
@@ -110,9 +110,9 @@ class GalleryAdminTest extends TestCase
     public function test_album_validation_keeps_input_and_saves_nothing(): void {
         $this->admin();
         $this->from(route('admin.gallery.create'))->post(route('admin.gallery.store'),$this->fields([
-            'title'=>str_repeat('x',81),'short_description'=>str_repeat('x',161),'album_date'=>'invalid',
+            'title'=>str_repeat('x',81),'album_date'=>'invalid',
             'cover_image'=>UploadedFile::fake()->image('large.jpg')->size(10241),
-        ]))->assertSessionHasErrors(['title','short_description','album_date','cover_image'])->assertSessionHasInput('title',str_repeat('x',81));
+        ]))->assertSessionHasErrors(['title','album_date','cover_image'])->assertSessionHasInput('title',str_repeat('x',81));
         $this->assertDatabaseCount('gallery_albums',0);
         $this->assertSame([],Storage::disk('public')->allFiles('gallery'));
     }
@@ -207,13 +207,14 @@ class GalleryAdminTest extends TestCase
     }
 
     public function test_public_gallery_uses_database_order_captions_dates_and_safe_urls(): void {
-        $later=$this->album(['title'=>'Later Album','album_date'=>'2025-01-01']); $first=$this->album(['title'=>'First Album','album_date'=>'2026-10-14','short_description'=>'Community showcase']);
+        $later=$this->album(['title'=>'Later Album','album_date'=>'2025-01-01']); $first=$this->album(['title'=>'First Album','album_date'=>'2026-10-14']);
         $a=$this->photo($first,'last.jpg',9); $b=$this->photo($first,'first.jpg',1);
         $b->update(['caption'=>'<script>alert(1)</script>']);
-        $response=$this->get(route('gallery'))->assertOk()->assertSeeInOrder(['First Album','Later Album'])->assertSee('Community showcase')->assertSee('14 Oct 2026');
+        $response=$this->get(route('gallery'))->assertOk()->assertSeeInOrder(['First Album','Later Album'])->assertSee('14 Oct 2026');
         preg_match('~<script type="application/json" id="gallery-data">\s*(.*?)\s*</script>~s',$response->getContent(),$matches);
         $albums=json_decode($matches[1],true,512,JSON_THROW_ON_ERROR);
         $this->assertSame($first->id,$albums[0]['id']);
+        $this->assertArrayNotHasKey('description', $albums[0]);
         $this->assertSame([$b->image_url,$a->image_url],array_column($albums[0]['photos'],0));
         $this->assertStringNotContainsString('<script>alert(1)</script>',$response->getContent());
         $this->assertStringContainsString('aria-disabled="true"',$response->getContent());

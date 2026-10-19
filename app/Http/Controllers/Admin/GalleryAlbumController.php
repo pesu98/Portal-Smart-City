@@ -16,6 +16,7 @@ class GalleryAlbumController extends Controller
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
             'year' => ['nullable', 'integer', 'between:1000,9999'],
+            'upload' => ['sometimes', 'boolean'],
         ]);
         $query = GalleryAlbum::withCount('images')->with(['images' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')]);
         if ($filters['search'] ?? null) $query->where('title', 'like', '%'.addcslashes($filters['search'], '%_\\').'%');
@@ -32,7 +33,7 @@ class GalleryAlbumController extends Controller
     {
         $path = $request->hasFile('cover_image') ? GalleryFiles::store($request->file('cover_image'), 'covers') : null;
         try {
-            $album = DB::transaction(fn () => GalleryAlbum::create([...$request->safe()->only(['title', 'short_description', 'album_date']), 'cover_image' => $path]));
+            $album = DB::transaction(fn () => GalleryAlbum::create([...$request->safe()->only(['title', 'album_date']), 'cover_image' => $path]));
         } catch (Throwable $e) { GalleryFiles::removeUnused($path); throw $e; }
         return $this->saved($request, $album, 'Album created successfully.');
     }
@@ -44,7 +45,7 @@ class GalleryAlbumController extends Controller
             $old = DB::transaction(function () use ($album, $request, $path) {
                 $record = GalleryAlbum::lockForUpdate()->findOrFail($album->id);
                 $old = $record->cover_image;
-                $record->fill($request->safe()->only(['title', 'short_description', 'album_date']));
+                $record->fill($request->safe()->only(['title', 'album_date']));
                 if ($path || $request->boolean('remove_cover')) $record->cover_image = $path;
                 $record->save();
                 return $old;

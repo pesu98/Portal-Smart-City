@@ -27,7 +27,6 @@ class SessionController extends Controller
         $validated = $request->validate([
             'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
-            'remember' => ['sometimes', 'boolean'],
         ]);
         $identity = Str::lower(trim($validated['email']));
         $field = str_contains($identity, '@') ? 'email' : 'username';
@@ -36,13 +35,14 @@ class SessionController extends Controller
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages(['email' => 'Too many attempts. Please try again in '.RateLimiter::availableIn($key).' seconds.']);
         }
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (!Auth::attempt($credentials, false)) {
             RateLimiter::hit($key, 60);
             throw ValidationException::withMessages(['email' => 'The email/username or password is incorrect.']);
         }
         RateLimiter::clear($key);
         $request->session()->regenerate();
         $request->session()->forget('url.intended');
+        $request->session()->put('admin.last_activity', now()->timestamp);
         return $request->expectsJson()
             ? response()->json(['redirect' => route('admin.home')])
             : redirect()->route('admin.home');
@@ -54,5 +54,13 @@ class SessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->route('login');
+    }
+
+    public function status(Request $request): JsonResponse
+    {
+        return response()->json([
+            'remaining_seconds' => max(0, $request->session()->get('admin.last_activity')
+                + max(1, config('admin.idle_timeout')) * 60 - now()->timestamp),
+        ]);
     }
 }

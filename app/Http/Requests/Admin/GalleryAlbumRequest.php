@@ -10,7 +10,6 @@ class GalleryAlbumRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:80'],
-            'short_description' => ['nullable', 'string', 'max:160'],
             'album_date' => ['required', 'date_format:Y-m-d'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'remove_cover' => ['sometimes', 'boolean'],

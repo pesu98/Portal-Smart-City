@@ -11,16 +11,17 @@ class ModalAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_modal_login_returns_admin_destination_and_remembers_the_user(): void
+    public function test_json_login_returns_admin_destination_without_persistent_login(): void
     {
+        $this->freezeTime();
         $user = User::factory()->create(['password' => 'ExamplePassword123']);
         $this->withSession(['url.intended' => 'https://example.com/unrelated'])->postJson(route('admin.login.store'), [
             'email' => $user->email, 'password' => 'ExamplePassword123', 'remember' => '1',
         ])->assertOk()->assertExactJson(['redirect' => route('admin.home')])
-            ->assertCookie(Auth::guard()->getRecallerName())->assertSessionMissing('url.intended');
+            ->assertCookieMissing(Auth::guard()->getRecallerName())->assertSessionMissing('url.intended');
         $this->assertAuthenticatedAs($user);
-        $this->assertNotEmpty($user->fresh()->remember_token);
-        $this->get('/admin')->assertRedirect('/admin/news');
+        $this->assertSame(now()->timestamp, session('admin.last_activity'));
+        $this->get('/admin')->assertOk()->assertSee('Recent News');
         $this->get('/admin/news')->assertOk();
     }
 

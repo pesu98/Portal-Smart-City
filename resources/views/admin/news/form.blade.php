@@ -15,20 +15,20 @@
                 @error('title')<p class="admin-field-error" id="title-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
             </div>
             <div class="admin-field">
-                <div class="admin-label-row"><label for="source">News Source</label><span class="admin-muted">Optional</span></div>
+                <div class="admin-label-row"><label for="source">Source</label><span class="admin-muted">Optional</span></div>
                 <input id="source" name="source" type="text" maxlength="100" list="news-source-options" value="{{ old('source', $news->source) }}" placeholder="e.g. Berita Harian, The Star" @class(['is-invalid'=>$errors->has('source')]) aria-describedby="source-help @error('source') source-error @enderror" @error('source') aria-invalid="true" @enderror>
                 <datalist id="news-source-options"><option value="Berita Harian"><option value="The Star"><option value="Bernama"><option value="New Straits Times"><option value="Harian Metro"><option value="MBIP"></datalist>
                 @error('source')<p class="admin-field-error" id="source-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
                 <p class="admin-help" id="source-help">Enter the publisher or organisation. This appears as a small source badge on the public news card.</p>
             </div>
             <div class="admin-field">
-                <label for="news_date">News Date <span class="admin-required">*</span></label>
+                <label for="news_date">Date Published<span class="admin-required">*</span></label>
                 <input id="news_date" name="news_date" type="date" required value="{{ old('news_date', $news->news_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}" @class(['is-invalid'=>$errors->has('news_date'), 'is-valid'=>!$errors->has('news_date')]) aria-describedby="date-help @error('news_date') news_date-error @enderror" @error('news_date') aria-invalid="true" @enderror>
                 @error('news_date')<p class="admin-field-error" id="news_date-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
                 <p class="admin-help" id="date-help">This date is shown on the public news card.</p>
             </div>
             <div class="admin-field">
-                <label for="image">News Image @if(!$news->exists)<span class="admin-required">*</span>@else<span class="admin-muted"> — upload to replace</span>@endif</label>
+                <label for="image">Cover Image @if(!$news->exists)<span class="admin-required">*</span>@else<span class="admin-muted"> — upload to replace</span>@endif</label>
                 <div class="admin-upload-grid">
                     <div @class(['admin-drop-zone', 'is-invalid'=>$errors->has('image')]) data-drop-zone>
                         <x-admin.icon name="upload" /><strong>Drag &amp; drop your image here</strong><span>or <button type="button" class="admin-text-button" data-browse>browse files</button></span><small>JPG, PNG or WebP · max 10 MB</small>

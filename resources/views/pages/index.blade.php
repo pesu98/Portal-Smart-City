@@ -209,59 +209,21 @@ $pageStyles = ['css/home-scroll-story.css', 'css/home-partners.css'];
         <div><span class="eyebrow">What's happening</span>
           <h2 id="news-title">Latest News</h2>
           <p>News and developments from Iskandar Puteri Smart City.</p>
-        </div><a class="btn solid-button glass-button" href="#news-list">View All News <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div><a class="btn solid-button glass-button" href="{{ route('news') }}">View All News <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="news-showcase" id="news-list">
+      @if($latestNews->isNotEmpty())
+      <div @class(['news-showcase', 'is-single' => $latestNews->count() === 1]) id="news-list">
         <div class="news-featured reveal">
-          <article class="card news-card news-featured-card h-100">
-            <div class="news-image-frame"><span class="news-featured-badge"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> Featured</span>
-              <div class="news-image news-image-1" role="img" aria-label="Green public transport in a city"></div>
-              <p class="news-date"><i class="fa-regular fa-calendar"></i> 12 Apr 2025</p>
-            </div>
-            <div class="news-content">
-              <h3 class="news-title">Iskandar Puteri Launches New Green Mobility Initiative</h3>
-              <div class="news-bottom"><span>The Star</span><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
-            </div>
-          </article>
+          @include('partials.home-news-card', ['story' => $latestNews->first(), 'featured' => true])
         </div>
+        @if($latestNews->count() > 1)
         <div class="news-carousel" role="region" aria-label="More news carousel">
           <div class="news-track" id="news-track" tabindex="0" aria-label="News cards, scroll horizontally to explore">
+            @foreach($latestNews->skip(1) as $story)
             <div class="news-slide">
-              <article class="card news-card h-100">
-                <div class="news-image-frame">
-                  <div class="news-image news-image-2" role="img" aria-label="Solar panels near a city"></div>
-                  <p class="news-date"><i class="fa-regular fa-calendar"></i> 8 Apr 2025</p>
-                </div>
-                <div class="news-content">
-                  <h3 class="news-title">MBIP Partners with Industry for Sustainable Energy Solutions</h3>
-                  <div class="news-bottom"><span>Bernama</span><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
-                </div>
-              </article>
+              @include('partials.home-news-card', ['story' => $story, 'featured' => false])
             </div>
-            <div class="news-slide">
-              <article class="card news-card h-100">
-                <div class="news-image-frame">
-                  <div class="news-image news-image-3" role="img" aria-label="Urban park and lake"></div>
-                  <p class="news-date"><i class="fa-regular fa-calendar"></i> 2 Apr 2025</p>
-                </div>
-                <div class="news-content">
-                  <h3 class="news-title">New Smart Park to Enhance Community Well-being</h3>
-                  <div class="news-bottom"><span>Utusan Malaysia</span><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
-                </div>
-              </article>
-            </div>
-            <div class="news-slide">
-              <article class="card news-card h-100">
-                <div class="news-image-frame">
-                  <div class="news-image news-image-4" role="img" aria-label="Modern city skyline at sunset"></div>
-                  <p class="news-date"><i class="fa-regular fa-calendar"></i> 28 Mar 2025</p>
-                </div>
-                <div class="news-content">
-                  <h3 class="news-title">Iskandar Puteri Ranked Among Top Smart Cities in Malaysia</h3>
-                  <div class="news-bottom"><span>The Edge Markets</span><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
-                </div>
-              </article>
-            </div>
+            @endforeach
           </div>
           <div class="news-carousel-controls" hidden>
             <button class="initiative-arrow news-prev" type="button" aria-label="Previous news" aria-controls="news-track"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
@@ -269,7 +231,11 @@ $pageStyles = ['css/home-scroll-story.css', 'css/home-partners.css'];
             <button class="initiative-arrow news-next" type="button" aria-label="Next news" aria-controls="news-track"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
           </div>
         </div>
+        @endif
       </div>
+      @else
+        <p id="news-list" role="status">No news has been published yet. Please check back soon.</p>
+      @endif
     </div>
   </section>
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\News;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -10,7 +11,11 @@ class PortalController extends Controller
 {
     public function show(string $page): View
     {
-        return view('pages.'.$page);
+        $data = $page === 'index'
+            ? ['latestNews' => News::orderByDesc('news_date')->orderByDesc('id')->limit(4)->get()]
+            : [];
+
+        return view('pages.'.$page, $data);
     }
 
     public function legacy(Request $request, string $page): RedirectResponse

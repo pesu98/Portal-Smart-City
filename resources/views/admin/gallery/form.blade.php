@@ -15,12 +15,7 @@
         @error('title')<p class="admin-field-error" id="title-error">{{ $message }}</p>@enderror
         <p class="admin-help">Use a clear, descriptive name that visitors will recognise.</p>
     </div>
-    <div class="admin-field"><div class="admin-label-row"><label for="short_description">Short Description</label><span class="admin-muted" data-counter-for="short_description">0 / 160</span></div>
-        <textarea id="short_description" name="short_description" maxlength="160" rows="4" placeholder="Briefly describe what this album shows" @error('short_description') class="is-invalid" aria-invalid="true" aria-describedby="description-error" @enderror>{{ old('short_description', $album->short_description) }}</textarea>
-        @error('short_description')<p class="admin-field-error" id="description-error">{{ $message }}</p>@enderror
-        <p class="admin-help">One or two sentences. This appears under the album title on the album card.</p>
-    </div>
-    <div class="admin-field gallery-short-field"><label for="album_date">Album Date <span class="admin-required">*</span></label><input id="album_date" name="album_date" type="date" required value="{{ old('album_date', $album->album_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}" @error('album_date') class="is-invalid" aria-invalid="true" aria-describedby="date-error" @enderror>@error('album_date')<p class="admin-field-error" id="date-error">{{ $message }}</p>@enderror<p class="admin-help">The date of the event or activity shown in the album.</p></div>
+    <div class="admin-field gallery-short-field"><label for="album_date">Date Published <span class="admin-required">*</span></label><input id="album_date" name="album_date" type="date" required value="{{ old('album_date', $album->album_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}" @error('album_date') class="is-invalid" aria-invalid="true" aria-describedby="date-error" @enderror>@error('album_date')<p class="admin-field-error" id="date-error">{{ $message }}</p>@enderror<p class="admin-help">The date of the event or activity shown in the album.</p></div>
 </section>
 <section class="gallery-form-section">
     <div class="gallery-section-heading"><span>2</span><div><h2>Cover Image</h2><p>The main picture used to represent this album.</p></div></div>
@@ -35,6 +30,6 @@
 </section>
 <div class="admin-form-actions gallery-form-footer">@if(!($addingAlbum ?? false))<button class="admin-button is-outline" name="next" value="albums" type="submit"><x-admin.icon name="check" />Save Album</button>@endif<button class="admin-button" name="next" value="images" type="submit">Next<span aria-hidden="true">&rarr;</span></button><a class="admin-cancel" href="{{ route('admin.gallery.index') }}">Cancel</a></div>
 </form>
-<aside class="admin-info-stack"><section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="alert" /></span>Album Guidelines</h2><div class="gallery-guideline"><h3>Cover image size</h3><p>Use <strong>1200 ? 800 px</strong> (3:2 landscape). JPG, PNG or WebP, up to 10 MB. Keep key subjects near the centre.</p></div><div class="gallery-guideline"><h3>Short description tip</h3><p>Write one or two plain sentences that say what, where and when. Avoid long paragraphs.</p></div><div class="gallery-guideline"><h3>How sorting works</h3><p>Albums are listed by album date, newest first. You can still arrange photos inside each album under Manage Images.</p></div></section></aside>
+<aside class="admin-info-stack"><section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="alert" /></span>Album Guidelines</h2><div class="gallery-guideline"><h3>Cover image size</h3><p>Use <strong>1200 ? 800 px</strong> (3:2 landscape). JPG, PNG or WebP, up to 10 MB. Keep key subjects near the centre.</p></div><div class="gallery-guideline"><h3>How sorting works</h3><p>Albums are listed by album date, newest first. You can still arrange photos inside each album under Manage Images.</p></div></section></aside>
 </div>
 @endsection

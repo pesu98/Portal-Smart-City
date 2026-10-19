@@ -19,6 +19,7 @@
      if (!hero.classList.contains('domain-photo-hero')) hero.prepend(image);
      hero.classList.add('portal-image-motion');
      hero.querySelectorAll('h1, p, .ag-label, .il-eyebrow, .db-kicker, .about-kicker, .jy-kicker, .aw-kicker, .eyebrow').forEach(element => {
+       if (element.closest('[data-mobility-wording], [data-mobility-intro]')) return;
        const visual = document.createElement('b');
        visual.className = 'portal-wave-text';
        visual.setAttribute('aria-hidden', 'true');
@@ -61,6 +62,7 @@
    ];
    stages.forEach(([selector, delay]) => {
      hero.querySelectorAll(selector).forEach(element => {
+       if (element.closest('[data-mobility-wording], [data-mobility-intro]')) return;
        if (element.classList.contains('portal-hero-reveal')) return;
        element.classList.add('portal-hero-reveal');
        element.style.setProperty('--hero-delay', `${delay}ms`);

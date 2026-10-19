@@ -24,7 +24,7 @@ class NewsAdminTest extends TestCase
     private function signIn(): User
     {
         $user = User::factory()->create();
-        $this->actingAs($user);
+        $this->actingAs($user)->withSession(['admin.last_activity' => now()->timestamp]);
         return $user;
     }
 
@@ -57,7 +57,7 @@ class NewsAdminTest extends TestCase
     {
         $this->signIn();
         $news = $this->article();
-        $this->get('/admin')->assertRedirect('/admin/news');
+        $this->get('/admin')->assertOk()->assertSee('Recent News');
         $this->get('/admin/news')->assertOk()->assertSee('Smart city update')->assertSee('delete-news');
         $this->get('/admin/news/create')->assertOk()->assertSee('Create News Article')->assertSee('Publishing Tips')->assertDontSee('Save as Draft');
         $this->get("/admin/news/{$news->id}/edit")->assertOk()->assertSee('Smart city update')->assertSee('2026-10-14')->assertSee('Current image');

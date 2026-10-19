@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryImageController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\SessionController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Middleware\EnsureAdminSessionIsActive;
 use Illuminate\Support\Facades\Route;
 
 // Explicit page routes; the original .php URLs remain bookmarked aliases.
@@ -52,10 +54,12 @@ Route::get('/index.html', [PortalController::class, 'legacy'])->defaults('page',
 Route::get('/domain-indicators', [PortalController::class, 'domain'])->name('domain-indicators');
 Route::get('/domain-indicators.php', [PortalController::class, 'domain']);
 
-Route::get('/admin/login', [SessionController::class, 'create'])->name('login');
+Route::get('/admin/login', [SessionController::class, 'create'])->middleware(EnsureAdminSessionIsActive::class)->name('login');
 Route::post('/admin/login', [SessionController::class, 'store'])->middleware('throttle:10,1')->name('admin.login.store');
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
-    Route::get('/', fn () => redirect()->route('admin.news.index'))->name('home');
+Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::class, 'auth'])->group(function () {
+    Route::get('/session', [SessionController::class, 'status'])->name('session.status');
+    Route::post('/session/activity', [SessionController::class, 'status'])->middleware('throttle:30,1')->name('session.activity');
+    Route::get('/', [DashboardController::class, 'index'])->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::resource('news', NewsController::class)->except('show');
     Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');

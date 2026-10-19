@@ -15,7 +15,6 @@ class GalleryAlbum extends Model
 
     protected $fillable = [
         'title',
-        'short_description',
         'album_date',
         'cover_image',
     ];

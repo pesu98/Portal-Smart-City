@@ -24,7 +24,6 @@ rsort($years);
                 <a class="gallery-album" id="album-{{ $album['id'] }}" @if(count($album['photos'])) href="{{ $album['photos'][0][0] }}" @else aria-disabled="true" @endif data-album="{!! $index !!}" aria-label="Open {!! htmlspecialchars($album['title']) !!} album, {!! count($album['photos']) !!} images"><img src="{{ $album['cover'] }}" alt="" loading="lazy">
                     <div><span>{{ \Carbon\Carbon::parse($album['date'])->format('j M Y') }}</span>
                         <h2>{!! htmlspecialchars($album['title']) !!}</h2>
-                        @if($album['description'])<p class="gallery-album-description">{{ $album['description'] }}</p>@endif
                         @if(empty($album['photos']))<p class="gallery-album-description">Photos coming soon.</p>@endif
                     </div><span class="gallery-album-count"><i class="fa-regular fa-images" aria-hidden="true"></i> {!! count($album['photos']) !!}</span>
                 </a>

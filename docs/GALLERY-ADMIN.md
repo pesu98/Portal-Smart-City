@@ -41,7 +41,7 @@ The existing /gallery.php alias remains intact. Named routes and request-aware a
 - Files: storage/app/public/gallery/covers and storage/app/public/gallery/images. Only relative paths are stored.
 - Replacing/deleting images cleans up managed files only when no album/image still references them. Original public assets are preserved.
 - Album deletion uses the existing cascade foreign key to delete image records and explicitly cleans up the files.
-- Public captions/descriptions are escaped, and lightbox JSON uses HTML-safe encoding.
+- Public photo captions are escaped, and lightbox JSON uses HTML-safe encoding.
 
 ## Files created
 - app/Http/Controllers/Admin/GalleryAlbumController.php
@@ -67,8 +67,8 @@ The existing /gallery.php alias remains intact. Named routes and request-aware a
 - app/Models/GalleryImage.php ? image URL accessor; original relationship preserved.
 - routes/web.php ? protected Gallery admin routes and database-backed public route.
 - resources/views/layouts/admin.blade.php ? enables Gallery sidebar entries, contextual breadcrumbs, optional page assets/actions.
-- resources/views/pages/gallery.blade.php ? database album cards, dates, descriptions, cover/count and safe lightbox data; retains existing hero/viewer.
-- public/js/gallery.js ? storage URLs, description search, album preview hash and empty-album guard.
+- resources/views/pages/gallery.blade.php ? database album cards, dates, cover/count and safe lightbox data; retains existing hero/viewer.
+- public/js/gallery.js ? storage URLs, caption search, album preview hash and empty-album guard.
 - public/css/gallery.css ? compact description styling and empty-album cursor.
 
 ## Commands
@@ -93,14 +93,14 @@ node --test tests/Frontend/*.test.cjs
 ## Verification
 102 PHP tests (1230 assertions) and 30 frontend tests passed, including 19 Gallery backend tests and three public Gallery JavaScript tests. Tests use an isolated database and fake file storage; no sample albums were inserted into the live portal.
 
-Checked album CRUD, cover retention/replacement/removal, valid and invalid batch uploads, upload limits, caption/order saving, image ownership validation, single/bulk deletion, cascades and shared-file preservation, search/year/sort/pagination, public album ordering, empty states, HTML escaping and XAMPP subfolder URLs. Public viewer tests cover storage URL handling, photo navigation/downloads, captions, description search and deep-linked previews.
+Checked album CRUD, cover retention/replacement/removal, valid and invalid batch uploads, upload limits, caption/order saving, image ownership validation, single/bulk deletion, cascades and shared-file preservation, search/year/sort/pagination, public album ordering, empty states, HTML escaping and XAMPP subfolder URLs. Public viewer tests cover storage URL handling, photo navigation/downloads, captions, caption search and deep-linked previews.
 
 No connected browser was available for visual verification. Check the desktop/mobile layout, drag-and-drop reordering, native file picker, upload previews, deletion dialogs and fullscreen behaviour in your browser.
 
 
 ## Add Album two-step flow (15 October 2026)
 
-Manage Images is now part of Add Album instead of a separate sidebar item. The Add Album menu stays active throughout both steps. Back to Album Details returns to the saved title, description, date, cover and sort order; Next updates that same album without creating a duplicate. Uploaded photos remain attached. Upload, Save Order and Delete keep the add-album context. Existing albums can still be opened through their Edit Album or Manage Images card actions.
+Manage Images is now part of Add Album instead of a separate sidebar item. The Add Album menu stays active throughout both steps. Back to Album Details returns to the saved title, date and cover; Next updates that same album without creating a duplicate. Uploaded photos remain attached. Upload, Save Order and Delete keep the add-album context. Existing albums can still be opened through their Edit Album or Manage Images card actions.
 
 No form fields, validation rules, tables or routes were changed. Existing routes carry `flow=add` to preserve navigation context without sharing state across browser tabs. A new `resources/views/admin/gallery/steps.blade.php` partial shows progress. Updated the two Gallery controllers, album form/image views, shared admin sidebar, Gallery CSS and Gallery feature tests. The existing unsaved caption/order warning still protects navigation with pending edits.
 
@@ -124,3 +124,7 @@ Files changed:
 - docs/GALLERY-ADMIN.md
 
 Verified 23 Gallery/model tests (186 assertions), including newest-first ordering, stale sort query parameters, album creation without sort order, and unchanged image ordering. Ran `php artisan migrate --force` and `php artisan view:clear` locally.
+
+## Album description removal (19 October 2026)
+
+Album descriptions have been removed from Add/Edit Album, admin cards, public cards and search data. The new migration `2026_10_19_000000_remove_short_description_from_gallery_albums_table.php` drops `gallery_albums.short_description`. Run `php artisan migrate` after starting XAMPP MySQL; do not manually remove the column in phpMyAdmin. Rolling this migration back recreates an empty nullable column, not its former data. Image captions and image sort order are unchanged.

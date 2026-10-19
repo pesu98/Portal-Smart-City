@@ -15,11 +15,11 @@ function harness(hash = '') {
     };
   }
   const albums = [
-    {id:5,title:'Community Album',description:'Solar energy showcase',date:'2026-10-14',location:null,photos:[
+    {id:5,title:'Community Album',date:'2026-10-14',location:null,photos:[
       ['http://localhost/project/public/storage/gallery/images/one.jpg','First caption'],
       ['http://localhost/project/public/storage/gallery/images/two.jpg','Second caption'],
     ]},
-    {id:6,title:'Empty Album',description:'Coming soon',date:'2025-01-01',location:null,photos:[]},
+    {id:6,title:'Empty Album',date:'2025-01-01',location:null,photos:[]},
   ];
   const ids = ['gallery-data','gallery-photo','gallery-year','gallery-search','gallery-more','gallery-results','gallery-reset','gallery-photo-error','gallery-download','gallery-photo-caption','gallery-photo-count','gallery-prev','gallery-next','gallery-album-title','gallery-event-date','gallery-location','gallery-close','gallery-fullscreen','gallery-viewer-status'];
   const nodes = Object.fromEntries(ids.map(id=>['#'+id,element()]));
@@ -51,9 +51,9 @@ test('database image URLs open unchanged, navigate and download with captions',(
   assert.equal(h.document.body.style.overflow,'auto');
   assert.equal(h.document.activeElement,h.cards[0]);
 });
-test('empty albums do not open a broken viewer and descriptions are searchable',()=>{
+test('empty albums do not open a broken viewer and photo captions remain searchable without album descriptions',()=>{
   const h=harness();h.cards[1].click();assert.notEqual(h.dialog.open,true);
-  h.nodes['#gallery-search'].value='solar';h.nodes['#gallery-search'].fire('input');
+  h.nodes['#gallery-search'].value='second caption';h.nodes['#gallery-search'].fire('input');
   assert.equal(h.cards[0].hidden,false);assert.equal(h.cards[1].hidden,true);
   h.nodes['#gallery-reset'].click();assert.equal(h.cards[1].hidden,false);
 });

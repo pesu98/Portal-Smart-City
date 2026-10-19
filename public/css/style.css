@@ -2836,3 +2836,10 @@ header#top.is-scrolled .scroll-progress {
     .portal-back-top { right: max(16px, env(safe-area-inset-right)); width: 52px; height: 52px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .portal-back-top { transition: none; } }
+
+/* Database news keeps the existing homepage cards and image crops. */
+.home-page .news-image { width: 100%; object-fit: cover; }
+.home-page .home-news-link { color: inherit; text-decoration: none; }
+.home-page .home-news-link::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+.home-page .home-news-link:focus-visible::after { box-shadow: inset 0 0 0 3px #0872cf; }
+.home-page .news-showcase.is-single { grid-template-columns: minmax(0, 1fr); }

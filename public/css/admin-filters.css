@@ -1,0 +1,74 @@
+/* Use the portal's shared controls without loading its page/navbar stylesheet. */
+.admin-body { --blue: #0867bd; }
+.admin-content .admin-portal-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 20px 0 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.admin-content .admin-portal-filters > .admin-field {
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+}
+.admin-content .admin-portal-filters > .admin-field:first-child { flex: 2 1 260px; }
+.admin-content .admin-portal-filters label {
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+.admin-content .admin-portal-filters .admin-search > .admin-icon { display: none; }
+.admin-content .admin-portal-filters .admin-search input { padding-left: 38px !important; }
+.admin-content .admin-portal-filters .admin-field-error { margin: 8px 0 0; }
+.admin-content .admin-portal-filters > :is(.admin-button, .admin-cancel) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 40px;
+    height: 40px;
+    padding: 8px 20px;
+    border: 1px solid var(--filter-accent);
+    border-radius: 24px;
+    background: var(--filter-accent);
+    color: #fff;
+    font: 600 12px/1.5 Inter, sans-serif;
+    box-shadow: none;
+    white-space: nowrap;
+}
+.admin-content .admin-portal-filters > .admin-cancel {
+    background: transparent;
+    border-color: var(--filter-line);
+    color: var(--filter-text);
+}
+/* Same menu, option, hover and selection styling as the portal navigation. */
+.admin-body .portal-filter-menu {
+    min-width: 190px;
+    padding: 8px;
+    border: 1px solid #dcebf3;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(8, 67, 105, .14);
+}
+.admin-body .portal-filter-option {
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #173b62;
+    font-size: 14px;
+}
+.admin-body .portal-filter-option.is-focused { background: #edf7ff; color: var(--blue); }
+.admin-body .portal-filter-option[aria-selected="true"] { background: var(--blue); color: #fff; }
+.admin-body .portal-filter-option:hover { color: var(--blue); background: transparent; }
+@media (max-width: 1000px) {
+    .admin-content .admin-portal-filters { flex-wrap: wrap; }
+}
+@media (max-width: 500px) {
+    .admin-content .admin-portal-filters > .admin-field,
+    .admin-content .admin-portal-filters > .admin-field:first-child { flex-basis: 100%; }
+}

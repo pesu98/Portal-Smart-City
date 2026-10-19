@@ -11,14 +11,14 @@ class PortalAdminLoginTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_landing_redirect_preserves_xampp_subdirectory(): void
+    public function test_admin_dashboard_links_preserve_xampp_subdirectory(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->create())->withSession(['admin.last_activity' => now()->timestamp]);
         $this->call('GET', 'http://localhost/smart-iskandar-puteri/public/admin', [], [], [], [
             'SCRIPT_NAME' => '/smart-iskandar-puteri/public/index.php',
             'SCRIPT_FILENAME' => public_path('index.php'),
             'PHP_SELF' => '/smart-iskandar-puteri/public/index.php',
-        ])->assertRedirect('http://localhost/smart-iskandar-puteri/public/admin/news');
+        ])->assertOk()->assertSee('href="http://localhost/smart-iskandar-puteri/public/admin/news"', false)->assertSee('Recent News');
     }
 
     public function test_dedicated_login_page_and_public_modal_link(): void
@@ -33,12 +33,12 @@ class PortalAdminLoginTest extends TestCase
             ->assertSee('Coming soon')->assertDontSee('data-profile-form');
     }
 
-    public function test_email_form_login_redirects_to_admin_and_remembers_user(): void
+    public function test_email_form_login_redirects_to_admin_without_persistent_login(): void
     {
         $user = User::factory()->create(['password' => 'ExamplePassword123']);
         $this->from(route('login'))->post(route('admin.login.store'), [
             'email' => $user->email, 'password' => 'ExamplePassword123', 'remember' => '1',
-        ])->assertRedirect(route('admin.home'))->assertCookie(Auth::guard()->getRecallerName());
+        ])->assertRedirect(route('admin.home'))->assertCookieMissing(Auth::guard()->getRecallerName());
         $this->assertAuthenticatedAs($user);
         $this->get(route('login'))->assertRedirect(route('admin.home'));
     }

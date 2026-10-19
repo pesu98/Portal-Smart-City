@@ -95,6 +95,7 @@
   function markDirty() { dirty = true; dirtyNotice.hidden = false; }
   orderForm.addEventListener('input', e => { if (e.target.name?.startsWith('images[')) markDirty(); });
   orderForm.addEventListener('submit', () => { dirty = false; });
+  window.addEventListener('admin:session-ended', () => { dirty = false; });
   window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
   function selectionChanged() {
     const checked = selections.filter(input => input.checked);

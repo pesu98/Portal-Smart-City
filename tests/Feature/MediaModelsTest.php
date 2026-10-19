@@ -49,7 +49,7 @@ class MediaModelsTest extends TestCase
         ]);
 
         $this->assertSame('2026-10-14', $album->album_date->toDateString());
-        $this->assertNull($album->short_description);
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('gallery_albums', 'short_description'));
         $this->assertNull($album->cover_image);
         $this->assertNull($image->caption);
         $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('gallery_albums', 'sort_order'));

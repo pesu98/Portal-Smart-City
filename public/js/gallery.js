@@ -14,7 +14,7 @@
    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
    const matched = cards.filter(card => {
      const album = albums[Number(card.dataset.album)];
-     const text = [album.title,album.description,album.location,...album.photos.map(p=>p[1])].join(' ').toLowerCase();
+     const text = [album.title,album.location,...album.photos.map(p=>p[1])].join(' ').toLowerCase();
      return (year.value === 'all' || (album.date ? album.date.slice(0,4) : 'undated') === year.value) && words.every(word=>text.includes(word));
    });
    cards.forEach(card => { card.hidden = !matched.slice(0,limit).includes(card); });

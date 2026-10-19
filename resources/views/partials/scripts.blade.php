@@ -164,26 +164,42 @@
               go(nearest() + (event.key === 'ArrowRight' ? 1 : -1));
           });
           let drag = null;
+          let suppressNewsClick = false;
           newsTrack.addEventListener('pointerdown', event => {
               if (event.pointerType !== 'mouse' || event.button !== 0) return;
+              suppressNewsClick = false;
               drag = {
                   id: event.pointerId,
                   x: event.clientX,
-                  left: newsTrack.scrollLeft
+                  left: newsTrack.scrollLeft,
+                  moved: false
               };
-              newsTrack.setPointerCapture(event.pointerId);
-              newsTrack.classList.add('is-dragging');
           });
           newsTrack.addEventListener('pointermove', event => {
-              if (drag) newsTrack.scrollLeft = drag.left + drag.x - event.clientX;
+              if (!drag) return;
+              if (!drag.moved && Math.abs(event.clientX - drag.x) > 6) {
+                  drag.moved = true;
+                  newsTrack.setPointerCapture(event.pointerId);
+                  newsTrack.classList.add('is-dragging');
+              }
+              if (drag.moved) newsTrack.scrollLeft = drag.left + drag.x - event.clientX;
           });
           const stopDrag = event => {
               if (!drag || event.pointerId !== drag.id) return;
+              suppressNewsClick = drag.moved;
               drag = null;
               newsTrack.classList.remove('is-dragging');
               if (newsTrack.hasPointerCapture(event.pointerId)) newsTrack.releasePointerCapture(event.pointerId);
-              go(nearest());
+              if (suppressNewsClick) go(nearest());
           };
+          newsTrack.addEventListener('dragstart', event => event.preventDefault());
+          newsTrack.addEventListener('click', event => {
+              if (suppressNewsClick && event.detail !== 0) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  suppressNewsClick = false;
+              }
+          }, true);
           ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => newsTrack.addEventListener(name, stopDrag));
           window.addEventListener('resize', rebuild);
           document.querySelector('.news-carousel-controls').hidden = false;

@@ -1,6 +1,6 @@
 (() => {
   // Keep original select IDs, values and events for the existing page filters.
-  const selector = 'main :is(.il-filters,.aw-filters,.db-filters,.gallery-filters,.news-filterbar,.il-sort,.news-page-size,.indicator-category-select) select';
+  const selector = 'main :is(.il-filters,.aw-filters,.db-filters,.gallery-filters,.news-filterbar,.il-sort,.news-page-size,.indicator-category-select,.admin-portal-filters) select';
   const controls = new Map();
   let active = null;
   let sequence = 0;
