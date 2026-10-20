@@ -138,7 +138,7 @@
     const active = event => {
         if (!event.isTrusted || document.visibilityState !== 'visible' || dialog.open || ending) return;
         // Choosing any logout control must not first send an activity renewal.
-        if (event.target?.closest('.admin-logout')) return;
+        if (event.target?.closest?.('.admin-logout')) return;
         if (Date.now() >= deadline) check(false);
         else if (Date.now() - lastSent >= 60000) check(true);
     };

@@ -7,7 +7,7 @@ class PublicGalleryController extends Controller
 {
     public function index()
     {
-        $albums = GalleryAlbum::with(['images' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])
+        $albums = GalleryAlbum::where('status', 'published')->with(['images' => fn ($q) => $q->orderBy('sort_order')->orderBy('id')])
             ->orderByDesc('album_date')->get()->map(fn ($album) => [
                 'id' => $album->id, 'title' => $album->title,
                 'date' => $album->album_date->toDateString(), 'location' => null, 'cover' => $album->cover_url,

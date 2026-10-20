@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class GalleryAlbum extends Model
 {
+    protected $attributes = ['status' => 'draft'];
     public function getCoverUrlAttribute(): string
     {
         $first = $this->relationLoaded('images') ? $this->images->sortBy(fn ($image) => [$image->sort_order, $image->id])->first() : $this->images()->orderBy('sort_order')->orderBy('id')->first();
@@ -17,6 +18,7 @@ class GalleryAlbum extends Model
         'title',
         'album_date',
         'cover_image',
+        'status',
     ];
 
     protected function casts(): array

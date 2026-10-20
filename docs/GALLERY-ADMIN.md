@@ -128,3 +128,31 @@ Verified 23 Gallery/model tests (186 assertions), including newest-first orderin
 ## Album description removal (19 October 2026)
 
 Album descriptions have been removed from Add/Edit Album, admin cards, public cards and search data. The new migration `2026_10_19_000000_remove_short_description_from_gallery_albums_table.php` drops `gallery_albums.short_description`. Run `php artisan migrate` after starting XAMPP MySQL; do not manually remove the column in phpMyAdmin. Rolling this migration back recreates an empty nullable column, not its former data. Image captions and image sort order are unchanged.
+
+## Inline steps and publication status (20 October 2026)
+
+The two-step indicator now sits inside the Album Details form card and the photo
+upload card: Album details -> Add photos. The former separate step panel is removed.
+Existing Next/Back navigation, fields, uploads, captions and image ordering remain.
+
+`gallery_albums.status` accepts `draft` or `published`. New albums default to draft.
+The migration preserves all pre-existing albums as published. Admin cards show the
+current status. Draft previews lead to authenticated image management; public Gallery
+cards and lightbox JSON include only published albums. Public layout is unchanged.
+
+Step 1 contains album details, cover image, Next and Cancel. Next saves a new
+album as a draft; editing details preserves its current publication status.
+Publication is controlled only by the Save as Draft / Publish Album buttons at
+the bottom of Step 2. Both also save captions and image order before returning
+to Albums. Save as Draft removes a published album from public listings.
+
+Migration (already run locally):
+`php artisan migrate --path=database/migrations/2026_10_20_000000_add_status_to_gallery_albums_table.php`
+
+No new routes or dependencies. The migration rollback drops publication status;
+rolling back the application together with it restores the old all-public behaviour.
+
+Checks: GalleryPublicationTest, GalleryAdminTest, MediaModelsTest and
+AdminDashboardTest; browser layouts and form controls at 320/390/768/1024/1440px.
+During browser verification, a document-scroll edge case in admin-session.js was
+fixed by checking whether the event target supports closest() before calling it.

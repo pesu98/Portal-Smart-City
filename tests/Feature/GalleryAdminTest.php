@@ -15,7 +15,7 @@ class GalleryAdminTest extends TestCase
 
     protected function setUp(): void { parent::setUp(); Storage::fake('public'); }
     private function admin(): void { $this->actingAs(User::factory()->create())->withSession(['admin.last_activity' => now()->timestamp]); }
-    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','album_date'=>'2026-10-14'], $extra); }
+    private function fields(array $extra = []): array { return array_replace(['title'=>'City Album','album_date'=>'2026-10-14','status'=>'published'], $extra); }
     private function album(array $extra = []): GalleryAlbum { return GalleryAlbum::create($this->fields($extra)); }
     private function photo(GalleryAlbum $album, string $name = 'photo.jpg', int $order = 1): GalleryImage {
         $path = 'gallery/images/'.$name; Storage::disk('public')->put($path, 'image');

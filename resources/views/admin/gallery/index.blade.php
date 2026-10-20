@@ -18,12 +18,12 @@
 @forelse($albums as $album)
 <article class="admin-card gallery-admin-album">
     <div class="gallery-admin-cover"><img src="{{ $album->cover_url }}" alt="" loading="lazy"><span class="gallery-admin-image-count"><x-admin.icon name="image" />{{ $album->images_count }} images</span></div>
-    <div class="gallery-admin-album-copy"><h2>{{ $album->title }}</h2>
+    <div class="gallery-admin-album-copy"><span class="gallery-status {{ $album->status }}">{{ ucfirst($album->status) }}</span><h2>{{ $album->title }}</h2>
         <div class="gallery-admin-meta"><time datetime="{{ $album->album_date->toDateString() }}">{{ $album->album_date->format('j M Y') }}</time><span>{{ $album->images_count }} images</span></div>
         <div class="gallery-admin-actions">
             <a class="admin-button is-soft" href="{{ route('admin.gallery.edit', $album) }}"><x-admin.icon name="edit" />Edit Album</a>
             <a class="admin-button gallery-button-teal" href="{{ route('admin.gallery.images.index', $album) }}"><x-admin.icon name="image" />Manage Images</a>
-            <a class="admin-button gallery-button-muted" href="{{ route('gallery') }}#album-{{ $album->id }}" target="_blank" rel="noopener"><x-admin.icon name="eye" />Preview</a>
+            <a class="admin-button gallery-button-muted" href="{{ $album->status === 'published' ? route('gallery').'#album-'.$album->id : route('admin.gallery.images.index', $album) }}" target="_blank" rel="noopener"><x-admin.icon name="eye" />Preview</a>
             <button class="admin-button gallery-button-danger" type="button" data-gallery-delete="{{ route('admin.gallery.destroy', $album) }}" data-gallery-title="{{ $album->title }}"><x-admin.icon name="trash" />Delete</button>
         </div>
     </div>

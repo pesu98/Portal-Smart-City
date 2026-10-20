@@ -124,3 +124,10 @@ test('warning follows configured duration instead of a hardcoded idle timeout', 
     const s = setup({ timeout: 120 }); s.time(60000); s.state.remaining = 60; await s.tick();
     assert.equal(s.dialog.open, true);
 });
+
+test('document scroll events count as activity without assuming an Element target', async () => {
+    const s = setup(); s.time(61000);
+    s.events.scroll({ isTrusted: true, target: s.document });
+    await flush();
+    assert.equal(s.requests[0].url, '/admin/session/activity');
+});

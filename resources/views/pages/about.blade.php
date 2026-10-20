@@ -12,6 +12,13 @@ $domains = [
   ['environment', 'Environment', 'fa-leaf'],
   ['infrastructure', 'Infrastructure', 'fa-network-wired']
 ];
+// Illustrative UI data only; these are not verified city statistics.
+$cityStats = [
+  ['value' => '350,000+', 'label' => 'Total Population', 'icon' => 'fa-users', 'description' => 'People living in the city'],
+  ['value' => '178.5 km²', 'label' => 'Land Area', 'icon' => 'fa-map-location-dot', 'description' => 'Total geographical area'],
+  ['value' => '25', 'label' => 'Residential Areas', 'icon' => 'fa-house', 'description' => 'Residential areas across the city'],
+  ['value' => '7', 'label' => 'Smart City Domains', 'icon' => 'fa-layer-group', 'description' => 'Domains supporting smart city development'],
+];
 @endphp
 @section('content')
 
@@ -46,6 +53,27 @@ $domains = [
     </div>
   </div>
 
+  <section class="about-glance" aria-labelledby="glance-title" aria-describedby="glance-note">
+    <div class="container">
+      <div class="about-glance-heading">
+        <span class="about-kicker">Our city in numbers</span>
+        <h2 id="glance-title">Iskandar Puteri at a Glance</h2>
+        <p>Discover key facts about Iskandar Puteri, from its population and urban landscape to its smart city development. These figures provide a simple overview of the city and its development priorities.</p>
+      </div>
+      <div class="about-glance-grid">
+        @foreach($cityStats as $stat)
+          <article class="about-glance-card">
+            <i class="fa-solid {{ $stat['icon'] }}" aria-hidden="true"></i>
+            <p class="about-glance-value">{{ $stat['value'] }}</p>
+            <h3>{{ $stat['label'] }}</h3>
+            <p class="about-glance-description">{{ $stat['description'] }}</p>
+          </article>
+        @endforeach
+      </div>
+      <p class="about-glance-note" id="glance-note">Note: Figures shown are illustrative dummy data for demonstration purposes only.</p>
+    </div>
+  </section>
+
   <section class="about-gallery" aria-labelledby="gallery-title">
     <div class="about-gallery-stage container">
       <div class="about-gallery-heading" data-about-reveal="up"><span class="about-kicker">Smart Iskandar Puteri / In everyday life</span>
@@ -70,22 +98,33 @@ $domains = [
     </div>
   </section>
 
-  <section class="about-vision" aria-labelledby="vision-title">
-    <div class="about-vision-image" data-about-reveal="left"><img src="{{ asset('images/Iskandar-Puteri.jpeg') }}" alt="Cityscape of Iskandar Puteri" loading="lazy"></div>
-    <div class="about-vision-content">
-      <div data-about-reveal="right"><span class="about-kicker">04 / Vision &amp; objectives</span>
-        <h2 id="vision-title">A smarter city.<br><em>A shared future.</em></h2>
-        <blockquote lang="ms">“Bandar Raya Pintar, Mampan dan Sejahtera”</blockquote>
+  <section class="about-vision about-vision-location" aria-labelledby="vision-title">
+    <div class="container about-vision-inner">
+      <div class="about-vision-content">
+        <div data-about-reveal="left"><span class="about-kicker">04 / Vision &amp; objectives</span>
+          <h2 id="vision-title">A smarter city.<br><em>A shared future.</em></h2>
+          <blockquote lang="ms">“Bandar Raya Pintar, Mampan dan Sejahtera”</blockquote>
+        </div>
+        <div class="about-objectives">
+          @foreach([['fa-city', 'Liveable communities', 'Support a peaceful, welcoming and competitive environment for residents.'], ['fa-leaf', 'Sustainable development', 'Bring planning and city services together to meet community needs.'], ['fa-laptop', 'Better public services', 'Apply technology to make municipal services more efficient and responsive.'], ['fa-handshake', 'Opportunity & trust', 'Encourage investment and strengthen integrity in city management.']] as [$icon, $title, $copy])
+            <article data-about-reveal="up"><i class="fa-solid {!! $icon !!}" aria-hidden="true"></i>
+              <div>
+                <h3>{!! $title !!}</h3>
+                <p>{!! $copy !!}</p>
+              </div>
+            </article>
+          @endforeach
+        </div>
       </div>
-      <div class="about-objectives">
-        @foreach([['fa-city', 'Liveable communities', 'Support a peaceful, welcoming and competitive environment for residents.'], ['fa-leaf', 'Sustainable development', 'Bring planning and city services together to meet community needs.'], ['fa-laptop', 'Better public services', 'Apply technology to make municipal services more efficient and responsive.'], ['fa-handshake', 'Opportunity & trust', 'Encourage investment and strengthen integrity in city management.']] as [$icon, $title, $copy])
-          <article data-about-reveal="up"><i class="fa-solid {!! $icon !!}" aria-hidden="true"></i>
-            <div>
-              <h3>{!! $title !!}</h3>
-              <p>{!! $copy !!}</p>
-            </div>
-          </article>
-        @endforeach
+      <div class="about-vision-image about-vision-map" data-about-reveal="right" role="region" aria-label="Map of Iskandar Puteri">
+        <iframe title="Iskandar Puteri, Johor, Malaysia — interactive location map" src="https://www.openstreetmap.org/export/embed.html?bbox=103.54%2C1.38%2C103.69%2C1.53&amp;layer=mapnik&amp;marker=1.4523%2C103.6145" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="about-map-label"><span class="about-map-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><strong>Iskandar Puteri</strong><small>Johor, Malaysia</small></div></div>
+        <nav class="about-map-domains" aria-label="Explore smart city domains">
+          <a href="{{ portal_url('smart-mobility.php') }}"><span class="about-map-dot about-map-dot-mobility" aria-hidden="true"></span>Smart Mobility</a>
+          <a href="{{ portal_url('smart-environment.php') }}"><span class="about-map-dot about-map-dot-environment" aria-hidden="true"></span>Environment</a>
+          <a href="{{ portal_url('smart-infrastructure.php') }}"><span class="about-map-dot" aria-hidden="true"></span>Infrastructure</a>
+        </nav>
+        <a class="about-map-open" href="https://www.openstreetmap.org/?mlat=1.4523&amp;mlon=103.6145#map=12/1.4523/103.6145" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Open in Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>

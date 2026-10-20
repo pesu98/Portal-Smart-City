@@ -93,6 +93,31 @@
 @media(max-width:1000px){.gallery-managed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-stats{gap:14px}.gallery-stats>.admin-card{padding:18px;gap:10px}.gallery-stats strong{font-size:17px}.gallery-admin-list-meta{flex-direction:column;gap:6px}}
 @media(max-width:767px){.admin-header{flex-wrap:wrap;gap:14px}.admin-account{flex-wrap:wrap}.gallery-stats{grid-template-columns:1fr}.gallery-stats>.admin-card{padding:18px}.gallery-multi-drop{padding:24px 16px}.gallery-form-section{padding:24px 20px}.gallery-form-footer{padding:20px}.gallery-image-toolbar{padding:16px}.gallery-image-toolbar>div{margin-left:0}.gallery-admin-filters{padding:20px}.gallery-admin-album-copy{padding:18px}.gallery-admin-albums{gap:16px}}
 @media(max-width:480px){.gallery-admin-albums,.gallery-managed-grid{grid-template-columns:1fr}.gallery-managed-photo{height:210px}.gallery-admin-cover{height:200px}.gallery-form-footer .admin-button{width:100%}.gallery-album-label{font-size:11px}.gallery-image-toolbar>div{gap:8px}.gallery-admin-filters>.admin-field{flex-basis:100%}}
-.gallery-flow-steps{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:0 0 24px;padding:16px 22px;background:white;border:1px solid #e0eaf3;border-radius:16px;color:#607a99;font-size:13px;font-weight:600}.gallery-flow-steps>a,.gallery-flow-steps>span:not(.gallery-flow-arrow){display:flex;align-items:center;gap:10px}.gallery-flow-steps>*>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf3fa;color:#557399}.gallery-flow-steps .is-current{color:#007f87}.gallery-flow-steps .is-current>span{background:linear-gradient(135deg,#096aca,#08afb0);color:white}.gallery-flow-steps a:hover{color:#007f87}.gallery-flow-actions{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px}@media(max-width:480px){.gallery-flow-steps{gap:10px;padding:14px;font-size:11px}.gallery-flow-steps>*>span{width:25px;height:25px}.gallery-flow-actions .admin-button{width:100%}}
+/* Inline album steps live inside the form card, not a separate panel. */
+.gallery-flow-steps { display:flex; align-items:center; gap:20px; width:100%; max-width:560px; margin:0 0 32px; padding:0; color:#7c90aa; font-size:16px; font-weight:600; }
+.gallery-flow-steps > a, .gallery-flow-steps > span:not(.gallery-flow-progress) { display:flex; align-items:center; gap:12px; white-space:nowrap; }
+.gallery-flow-steps > a > span, .gallery-flow-steps > span:not(.gallery-flow-progress) > span { display:grid; place-items:center; flex-shrink:0; width:38px; height:38px; border-radius:50%; background:#e8eef6; color:#7890ad; }
+.gallery-flow-steps .is-current, .gallery-flow-steps .is-done { color:var(--admin-navy); }
+.gallery-flow-steps > span.is-current > span, .gallery-flow-steps > a.is-done > span { color:#fff; background:linear-gradient(135deg,#0874ce,#09aab0); }
+.gallery-flow-steps .is-current > span { box-shadow:0 0 0 6px #dbf3f5; }
+.gallery-flow-steps > .gallery-flow-progress { flex:1; min-width:24px; height:5px; border-radius:8px; background:#e0e8f1; overflow:hidden; }
+.gallery-flow-progress > span { display:block; width:45%; height:100%; background:linear-gradient(90deg,#086acb,#0aafb0); }
+.gallery-flow-steps.is-complete .gallery-flow-progress > span { width:100%; }
+.gallery-flow-steps a:hover { color:#008f98; }
+.gallery-photo-step { padding:28px 32px; margin-bottom:24px; }
+.gallery-photo-step .gallery-multi-drop { margin-bottom:0; }
+.gallery-flow-actions, .gallery-publish-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.gallery-flow-actions { justify-content:space-between; margin-top:28px; }
+.gallery-status { display:inline-flex; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; background:#eaf0f6; color:#526782; }
+.gallery-status.published { background:#e0f7ee; color:#15754d; }
+.gallery-admin-album-copy > .gallery-status { align-self:flex-start; margin-bottom:10px; }
+@media(max-width:767px) { .gallery-photo-step { padding:24px 20px; } }
+@media(max-width:480px) {
+ .gallery-flow-steps { gap:10px; font-size:12px; margin-bottom:28px; }
+ .gallery-flow-steps > a, .gallery-flow-steps > span:not(.gallery-flow-progress) { gap:7px; }
+ .gallery-flow-steps > a > span, .gallery-flow-steps > span:not(.gallery-flow-progress) > span { width:30px; height:30px; }
+ .gallery-flow-steps > .gallery-flow-progress { min-width:18px; }
+ .gallery-flow-actions .admin-button, .gallery-publish-actions { width:100%; }
+}
 
 @media(min-width:1251px) and (max-width:1400px){.gallery-image-card-actions{gap:6px}.gallery-image-card-actions .gallery-card-icon{width:40px}.gallery-image-card-actions .admin-button{padding-inline:8px}}

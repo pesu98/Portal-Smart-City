@@ -15,12 +15,29 @@
   let pending = false;
   let glide = null, galleryGlide = null, lastFrame = 0;
   let storyStep = 0, lastScrollY = scrollY, lastScrollTime = 0;
+  let entryHeld = false, lastWheelTime = -Infinity;
+  let compactHoldY = null;
+  const gesturePause = 220;
+  function startCompactView(position = scrollY) {
+    storyStep = 2;
+    compactHoldY = position;
+    window.scrollTo({ top: position, behavior: 'instant' });
+    schedule();
+  }
+  function holdStoryEntry() {
+    entryHeld = true;
+    storyStep = 0;
+    window.scrollTo({ top: scrollY + story.getBoundingClientRect().top, behavior: 'instant' });
+    lastScrollY = scrollY;
+  }
   function draw(time = performance.now()) {
     pending = false;
     const delta = Math.min(64, Math.max(0, time - lastFrame) || 16.67);
     lastFrame = time;
     page.classList.toggle('about-motion', motion.matches);
     if (!motion.matches) {
+      entryHeld = false;
+      compactHoldY = null;
       glide = null;
       galleryGlide = null;
       [definition, local, picture, ...photos].forEach(el => { el.style.removeProperty('transform'); el.style.removeProperty('opacity'); });
@@ -31,6 +48,8 @@
     const entrance = smooth(clamp((innerHeight * .9 - rect.top) / (innerHeight * .85)));
     const entranceOffset = (1 - entrance) * Math.min(140, innerWidth * .12);
     if (!desktop.matches) {
+      entryHeld = false;
+      compactHoldY = null;
       glide = null;
       galleryGlide = null;
       [local, ...photos].forEach(el => { el.style.removeProperty('transform'); el.style.removeProperty('opacity'); });
@@ -41,9 +60,11 @@
       picture.style.transform = `translateX(${(1 - imageEntrance) * 70}px)`;
       return;
     }
-    const scrollProgress = clamp(-rect.top / Math.max(1, rect.height - stage.offsetHeight));
-    if (rect.top > 0) storyStep = 0;
-    else if (scrollProgress > .02 && storyStep === 0) storyStep = 1;
+    if (rect.top > 1) {
+      storyStep = 0;
+      entryHeld = false;
+      compactHoldY = null;
+    }
     // Complete one glide, then hold the full image until another scroll gesture.
     if (rect.bottom <= stage.offsetHeight) storyStep = 2;
     const target = storyStep === 2 ? 1 : storyStep === 1 ? .4 : 0;
@@ -54,14 +75,17 @@
     // Split view → full-screen photo → next content sliding in from the right.
     const fill = smooth(clamp(progress / .4));
     const exit = smooth(clamp((progress - .4) / .6));
-    const move = .5 * fill + exit;
     const distance = stage.clientWidth;
+    // Keep the photo on the left at 42% of its full size after the next scroll.
+    const photoScale = 1 - .58 * exit;
+    const photoX = (-.5 * fill + .06 * exit) * distance + entranceOffset;
+    const photoY = .55 * stage.offsetHeight * (1 - photoScale);
     picture.style.opacity = entrance;
-    picture.style.transform = `translateX(${-move * distance + entranceOffset}px)`;
+    picture.style.transform = `translate(${photoX}px, ${photoY}px) scale(${photoScale})`;
     definition.style.opacity = entrance * (1 - fill);
-    definition.style.transform = `translate(${-move * distance - entranceOffset}px, -50%)`;
-    local.style.opacity = smooth(clamp(exit * 3));
-    local.style.transform = `translate(calc(-50% + ${(1.5 - move) * distance}px), -50%)`;
+    definition.style.transform = `translate(${-(.5 * fill + exit) * distance - entranceOffset}px, -50%)`;
+    local.style.opacity = smooth(clamp((exit - .25) / .75));
+    local.style.transform = `translate(${(1 - exit) * distance * .55}px, -50%)`;
     const galleryRect = gallery.getBoundingClientRect();
     const galleryTarget = clamp((110 - galleryRect.top) / Math.max(1, galleryRect.height - innerHeight + 110));
     if (galleryGlide === null || galleryRect.bottom <= 0 || galleryRect.top >= innerHeight) galleryGlide = galleryTarget;
@@ -89,12 +113,89 @@
     }), { threshold: [0, .12] });
     page.querySelectorAll('[data-about-reveal]').forEach(el => observer.observe(el));
   } else page.querySelectorAll('[data-about-reveal]').forEach(el => el.classList.add('about-visible'));
+  // Stop the incoming wheel gesture at the split view, including trackpad
+  // momentum. A fresh gesture starts the photo glide from this same position.
+  addEventListener('wheel', event => {
+    const now = performance.now();
+    const newGesture = now - lastWheelTime > gesturePause;
+    lastWheelTime = now;
+    if (!motion.matches || !desktop.matches || event.ctrlKey || event.defaultPrevented) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+    if (event.deltaY <= 0) return;
+    if (!event.cancelable) return;
+    // Keep the viewport pinned while the full photo shrinks. Even after it
+    // settles, consume this gesture's momentum until a fresh downward scroll.
+    if (compactHoldY !== null) {
+      if (newGesture && glide >= .999) {
+        compactHoldY = null;
+      } else {
+        event.preventDefault();
+      }
+      lastScrollTime = now;
+      return;
+    }
+    const storyRect = story.getBoundingClientRect();
+    if (storyStep === 1 && storyRect.top <= 1 && storyRect.bottom >= stage.offsetHeight) {
+      event.preventDefault();
+      if (newGesture && glide >= .399) startCompactView();
+      lastScrollTime = now;
+      return;
+    }
+    if (storyStep !== 0) return;
+    const top = story.getBoundingClientRect().top;
+    const travel = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (!entryHeld && (top < -1 || top > travel)) return;
+    if (!event.cancelable) return;
+    event.preventDefault();
+    if (entryHeld && newGesture) {
+      entryHeld = false;
+      storyStep = 1;
+    } else {
+      holdStoryEntry();
+    }
+    lastScrollTime = now;
+    schedule();
+  }, { passive: false });
+  addEventListener('keydown', event => {
+    if (!motion.matches || !desktop.matches || event.defaultPrevented) return;
+    if (event.target.closest?.('input, textarea, select, button, a, [contenteditable="true"], [role="dialog"]')) return;
+    if (!['ArrowDown', 'PageDown', ' '].includes(event.key) || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+    const rect = story.getBoundingClientRect();
+    const photoHeld = storyStep === 1 && rect.top <= 1 && rect.bottom >= stage.offsetHeight;
+    if (!entryHeld && !photoHeld && compactHoldY === null) return;
+    if (compactHoldY !== null && glide >= .999 && !event.repeat) {
+      compactHoldY = null;
+      return;
+    }
+    event.preventDefault();
+    if (event.repeat) return;
+    if (entryHeld) {
+      entryHeld = false;
+      storyStep = 1;
+    } else if (photoHeld && glide >= .399) {
+      startCompactView();
+    }
+    lastScrollTime = performance.now();
+    schedule();
+  });
   addEventListener('scroll', () => {
     const now = performance.now();
     const direction = Math.sign(scrollY - lastScrollY);
-    const newGesture = now - lastScrollTime > 180;
+    const newGesture = now - lastScrollTime > gesturePause;
     if (motion.matches && desktop.matches) {
-      if (direction > 0 && newGesture && storyStep === 1 && glide >= .399) storyStep = 2;
+      if (direction < 0) compactHoldY = null;
+      // Also stop at the section for keyboard, scrollbar and anchor scrolling.
+      if (direction > 0 && compactHoldY !== null) {
+        if (newGesture && glide >= .999) compactHoldY = null;
+        else window.scrollTo({ top: compactHoldY, behavior: 'instant' });
+      } else if (direction > 0 && storyStep === 0 && story.getBoundingClientRect().top <= 0) {
+        if (entryHeld && newGesture) {
+          entryHeld = false;
+          storyStep = 1;
+        } else {
+          holdStoryEntry();
+        }
+      } else if (direction > 0 && newGesture && storyStep === 1 && glide >= .399) startCompactView(lastScrollY);
       if (direction < 0 && newGesture && storyStep === 2) storyStep = 1;
     }
     lastScrollY = scrollY;

@@ -2706,7 +2706,16 @@ html[data-bs-theme="dark"] {
     }
 }
 
-/* Shape the header surface without moving the navbar's inner content. */
+/* Slightly narrower desktop navbar; retain the existing mobile container. */
+@media (min-width:1200px) {
+    #top .navbar > .container { max-width: 1120px; }
+}
+
+@media (min-width:1400px) {
+    #top .navbar > .container { max-width: 1280px; }
+}
+
+/* Rounded header surface when scrolling. */
 header#top {
     isolation: isolate;
     background: transparent;
@@ -2736,7 +2745,7 @@ header#top.is-scrolled {
 }
 
 header#top.is-scrolled::before {
-    inset-inline: clamp(4px, 1.5vw, 24px);
+    inset-inline: clamp(4px, 2.5vw, 40px);
     border: 1px solid rgba(255, 255, 255, .65);
     border-radius: 999px;
 }

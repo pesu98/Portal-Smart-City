@@ -39,17 +39,22 @@ class GalleryImageController extends Controller
     public function update(Request $request, GalleryAlbum $album)
     {
         $data = $request->validate([
-            'images' => ['required', 'array', 'min:1'],
+            'images' => ['required_without:status', 'array', 'min:1'],
+            'status' => ['sometimes', 'required', 'in:draft,published'],
             'images.*.id' => ['required', 'integer', 'distinct', Rule::exists('gallery_images', 'id')->where('gallery_album_id', $album->id)],
             'images.*.caption' => ['nullable', 'string', 'max:1000'],
             'images.*.sort_order' => ['required', 'integer', 'min:0', 'max:2147483647'],
         ]);
         DB::transaction(function () use ($album, $data) {
-            GalleryAlbum::lockForUpdate()->findOrFail($album->id);
-            foreach ($data['images'] as $image) {
+            $record = GalleryAlbum::lockForUpdate()->findOrFail($album->id);
+            if (isset($data['status'])) $record->update(['status' => $data['status']]);
+            foreach ($data['images'] ?? [] as $image) {
                 $album->images()->findOrFail($image['id'])->update(['caption' => $image['caption'] ?? null, 'sort_order' => $image['sort_order']]);
             }
         });
+        if ($request->boolean('finish') && isset($data['status'])) {
+            return redirect()->route('admin.gallery.index')->with('success', $data['status'] === 'published' ? 'Album published successfully.' : 'Album saved as a draft.');
+        }
         return redirect()->route('admin.gallery.images.index', ['album' => $album, ...($request->query('flow') === 'add' ? ['flow' => 'add'] : [])])->with('success', 'Captions and image order saved.');
     }
 
