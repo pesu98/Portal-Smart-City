@@ -215,9 +215,10 @@
 }
 
 .ag-chart-branches {
+    --ag-branch-gap: 24px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: var(--ag-branch-gap);
     padding-top: 28px;
     position: relative
 }
@@ -226,8 +227,8 @@
     content: "";
     position: absolute;
     top: 0;
-    left: calc(100% / 6);
-    right: calc(100% / 6);
+    left: calc((100% - 2 * var(--ag-branch-gap)) / 6);
+    right: calc((100% - 2 * var(--ag-branch-gap)) / 6);
     border-top: 2px solid #8ec7db
 }
 
@@ -251,10 +252,20 @@
 }
 
 .ag-roles,
+.ag-initiatives,
 .ag-partners {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 22px
+}
+
+.ag-roles,
+.ag-initiatives {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ag-initiative-section {
+    background: linear-gradient(145deg, #f1f8fd, #eaf8f8);
 }
 
 .ag-card {
@@ -341,12 +352,13 @@
     }
 
     .ag-roles,
+    .ag-initiatives,
     .ag-partners {
         grid-template-columns: repeat(2, 1fr)
     }
 
     .ag-chart-branches {
-        gap: 12px
+        --ag-branch-gap: 12px
     }
 
     .ag-node summary {
@@ -383,6 +395,7 @@
     }
 
     .ag-roles,
+    .ag-initiatives,
     .ag-partners {
         gap: 14px
     }
@@ -408,6 +421,7 @@
 @media(max-width:479px) {
 
     .ag-roles,
+    .ag-initiatives,
     .ag-partners {
         grid-template-columns: 1fr
     }
@@ -499,13 +513,42 @@
 }
 
 .ag-roles .ag-card {
-    border-top: 3px solid #1676b9;
+    position: relative;
+    overflow: hidden;
     transition: transform .3s, border-color .3s, box-shadow .3s
 }
 
+.ag-roles .ag-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    width: 52px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #1676b9, #00bdc4);
+    transition: width .3s;
+}
+
+.ag-roles .ag-card::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    width: 76px;
+    height: 76px;
+    pointer-events: none;
+    background: radial-gradient(circle, #079eae55 1px, transparent 1.5px) 0 0 / 10px 10px;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.ag-roles .ag-card:hover::before { width: 90px; }
+.ag-roles .ag-card:hover::after { opacity: .65; }
+
 .ag-roles .ag-card:hover {
     transform: translateY(-5px);
-    border-top-color: #00a8ad;
+    border-color: #60c7ce;
     box-shadow: 0 12px 28px #007fb515
 }
 
@@ -550,20 +593,7 @@
 }
 
 @media(prefers-reduced-motion:no-preference) {
-
-    .ag-motion .ag-hero nav,
-    .ag-motion .ag-hero p,
-    .ag-motion .ag-hero .ag-label {
-        animation: ag-enter .65s both
-    }
-
-    .ag-motion .ag-hero h1 {
-        animation: ag-enter .75s .12s both
-    }
-
-    .ag-motion .ag-hero nav:after {
-        animation: ag-line .75s both
-    }
+    /* Hero stagger is handled by the shared page-heroes.js transition. */
 
     .ag-motion [data-ag-reveal] {
         opacity: 0;
@@ -679,19 +709,6 @@
 }
 
 @media(prefers-reduced-motion:no-preference) {
-
-    .ag-motion .ag-hero nav,
-    .ag-motion .ag-hero p,
-    .ag-motion .ag-hero .ag-label,
-    .ag-motion .ag-hero h1 {
-        opacity: 0;
-        transform: translateY(18px)
-    }
-
-    .ag-motion .ag-hero nav:after {
-        transform: scaleX(0)
-    }
-
     .ag-motion [data-ag-reveal].ag-settled {
         animation: none;
         opacity: 1;
@@ -701,4 +718,232 @@
     .ag-motion .ag-roles .ag-card.ag-settled:hover {
         transform: translateY(-5px)
     }
+}
+
+/* One shared visual motif: softly connected data nodes, never a busy backdrop. */
+.ag-network-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(145deg, #edf8fc, #f7fcfd 55%, #e9f8f7);
+}
+.ag-network-surface::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -28px;
+    pointer-events: none;
+    opacity: .45;
+    background: radial-gradient(circle, #4199b04d 1px, transparent 1.5px) 0 0 / 28px 28px;
+    mask-image: linear-gradient(110deg, #000, #0004 50%, #000);
+}
+.ag-structure-section .ag-chart {
+    position: relative;
+    padding: 32px 24px;
+    border: 1px solid #b9dce3;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 50% 36%, #39d9e01a, transparent 60%), #ffffff80;
+    box-shadow: 0 22px 55px #12507109, inset 0 1px 0 #fff;
+}
+.ag-node {
+    background: linear-gradient(135deg, var(--ag-surface), #f3fbfd);
+    box-shadow: 0 8px 24px #1250710a, inset 0 1px 0 #fff;
+}
+.ag-node summary > i {
+    flex: 0 0 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e3f5f8;
+    border: 1px solid #c2ebef;
+    font-size: 21px;
+}
+.ag-node summary { border-radius: 14px; }
+.ag-node.ag-path-active {
+    border-color: #06b3c3;
+    box-shadow: 0 0 0 4px #1ac3d213, 0 0 28px #00b9cf24, 0 12px 28px #1250710d;
+}
+.ag-node.ag-path-active summary > i {
+    color: #007b95;
+    background: #d3f5f6;
+    box-shadow: 0 0 16px #00bbcc30;
+}
+.ag-chart-tier::after,
+.ag-chart-branches::before,
+.ag-chart-branches .ag-node::before {
+    border-color: #66bbcf;
+    filter: drop-shadow(0 0 4px #11b6cd35);
+}
+.ag-chart-tier.ag-path-active::after,
+.ag-chart-branches.ag-path-active::before,
+.ag-chart-branches .ag-node.ag-path-active::before {
+    border-color: #00a6b3;
+    filter: drop-shadow(0 0 5px #00b8c870);
+}
+
+/* Featured IPCCC visual is an abstract network, not live operational data. */
+.ag-initiatives { grid-template-columns: 1.15fr 1fr 1fr; }
+.ag-initiatives .ag-card { min-width: 0; }
+.ag-initiative-featured {
+    grid-row: span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    border-color: #126e97;
+    background: radial-gradient(ellipse at 90% 0, #0a8792, transparent 70%), linear-gradient(150deg, #11396a, #092d4a);
+    box-shadow: 0 18px 38px #164e7820;
+}
+.ag-initiative-featured h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.ag-initiative-featured p { color: #d0e8f2; }
+.ag-initiative-featured .ag-icon {
+    color: #8ef2ed;
+    background: #ffffff12;
+    border: 1px solid #9bece547;
+}
+.ag-command-visual {
+    margin: -4px -12px 30px;
+    border-bottom: 1px solid #88d8e12b;
+    background: radial-gradient(circle, #90e6ed36 1px, transparent 1.5px) 0 0 / 22px 22px;
+}
+.ag-command-visual svg { width: 100%; display: block; stroke: #80d6e5; stroke-width: 1.5; }
+.ag-command-visual rect { fill: #062b4e88; }
+.ag-command-visual circle { fill: #98f5ef; stroke: #b7fff6; }
+.ag-command-visual .ag-visual-hub { fill: #16aeb340; stroke: #64e7e0; stroke-width: 2; }
+.ag-command-visual .ag-visual-links { stroke: #3fc7d4; stroke-width: 2; }
+.ag-initiative-support { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.ag-initiative-support:last-child { grid-column: span 2; }
+.ag-initiative-support .ag-icon { width: 42px; height: 42px; font-size: 19px; margin-bottom: 16px; }
+.ag-initiative-support:hover { border-color: #60c7ce; box-shadow: 0 12px 24px #1250710d; }
+
+.ag-partner-section { background-color: var(--ag-surface); background-image: none; }
+.ag-partners { position: relative; padding-top: 30px; gap: 26px; }
+.ag-partners::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(90deg, #9ed9e0, #03a8ba, #9ed9e0);
+    box-shadow: 0 0 10px #00acbc20;
+}
+.ag-partners .ag-card {
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 28px #12507108;
+    transition: border-color .25s, box-shadow .25s;
+}
+.ag-partners .ag-card::before {
+    content: "";
+    position: absolute;
+    top: -31px;
+    left: 50%;
+    height: 30px;
+    border-left: 2px solid #9ed9e0;
+}
+.ag-partners .ag-card::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00a5b2;
+    box-shadow: 0 0 0 4px #e6f6f8;
+}
+.ag-partners .ag-logo {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    padding: 20px;
+    border: 1px solid #d5e9ef;
+    background: radial-gradient(circle at 30% 15%, #fff, #f1f8fc);
+    box-shadow: inset 0 1px 0 white, 0 8px 20px #1250710b;
+}
+.ag-logo img { transition: transform .3s ease; }
+.ag-partners .ag-card:hover { border-color: #42bac5; box-shadow: 0 12px 30px #00a4b013; }
+.ag-partners .ag-card:hover .ag-logo img { transform: scale(1.06); }
+.ag-partner-details { text-align: left; }
+
+@media (max-width: 991px) {
+    .ag-initiatives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ag-initiative-featured { grid-column: 1 / -1; grid-row: auto; }
+    .ag-command-visual { max-width: 380px; width: 100%; align-self: center; }
+    .ag-partners { row-gap: 46px; }
+    .ag-partners::before { left: 25%; right: 25%; }
+    .ag-partners .ag-card:nth-child(n+3)::before { top: -47px; height: 46px; }
+    .ag-partners .ag-card:nth-child(n+3)::after { top: -27px; }
+}
+@media (max-width: 767px) {
+    .ag-structure-section .ag-chart { padding: 24px 16px; border-radius: 20px; }
+    .ag-chart-branches { padding-left: 18px; }
+    .ag-chart-branches::before {
+        display: block;
+        inset: 0 auto 22px 0;
+        width: 2px;
+        border: 0;
+        background: #66bbcf;
+    }
+    .ag-chart-branches .ag-node::before {
+        display: block;
+        top: 38px;
+        left: -19px;
+        width: 18px;
+        height: 0;
+        border: 0;
+        border-top: 2px solid #66bbcf;
+    }
+    .ag-chart-tier:nth-child(2)::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50%;
+        border-top: 2px solid #66bbcf;
+    }
+}
+@media (max-width: 479px) {
+    .ag-initiatives { grid-template-columns: minmax(0, 1fr); }
+    .ag-initiative-featured, .ag-initiative-support:last-child { grid-column: auto; }
+    .ag-partners { padding-top: 0; padding-left: 18px; row-gap: 18px; }
+    .ag-partners::before { inset: 0 auto 20px 0; width: 2px; height: auto; }
+    .ag-partners .ag-card:nth-child(n)::before { top: 55px; left: -19px; height: 0; width: 18px; border: 0; border-top: 2px solid #9ed9e0; }
+    .ag-partners .ag-card:nth-child(n)::after { top: 52px; left: -23px; }
+}
+[data-bs-theme="dark"] .ag-network-surface,
+[data-bs-theme="dark"] .ag-initiative-section { background: linear-gradient(145deg, #0b2130, #123240); }
+[data-bs-theme="dark"] .ag-structure-section .ag-chart { background: #0e293b99; border-color: #315164; box-shadow: 0 22px 55px #0002; }
+[data-bs-theme="dark"] .ag-node { background: linear-gradient(135deg, #15374a, #102737); }
+[data-bs-theme="dark"] .ag-node summary > i { background: #144456; border-color: #256274; color: #78dedf; }
+[data-bs-theme="dark"] .ag-node.ag-path-active { box-shadow: 0 0 0 4px #1ac3d21c, 0 0 28px #00b9cf25; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ag-motion .ag-network-surface::before { animation: ag-data-drift 24s linear infinite; animation-play-state: paused; }
+    .ag-motion .ag-network-surface.ag-in-view::before { animation-play-state: running; }
+    .ag-motion .ag-chart.ag-visible .ag-path-active summary > i { animation: ag-node-pulse 1.2s ease-out; }
+    .ag-motion .ag-roles .ag-visible .ag-icon { animation: ag-node-pulse 1.2s var(--ag-delay, 0ms) ease-out; }
+    .ag-motion .ag-partners::before { transform: scaleX(0); transform-origin: left; }
+    .ag-motion .ag-partners.ag-visible::before { animation: ag-line .8s .2s both; }
+    .ag-motion .ag-partners .ag-visible .ag-logo img { animation: ag-logo-in .7s var(--ag-delay, 0ms) backwards; }
+    .ag-motion .ag-initiative-featured.ag-visible .ag-visual-links { stroke-dasharray: 400; animation: ag-network-draw 1.5s .2s backwards; }
+    @media (max-width: 767px) {
+        .ag-motion .ag-chart-branches::before { transform: scaleY(0); transform-origin: top; }
+        .ag-motion .ag-chart-branches .ag-node::before { transform: scaleX(0); transform-origin: left; }
+    }
+    @media (max-width: 479px) {
+        .ag-motion .ag-partners::before { transform: scaleY(0); transform-origin: top; }
+    }
+}
+@keyframes ag-data-drift { to { transform: translate(28px, 28px); } }
+@keyframes ag-node-pulse { 50% { box-shadow: 0 0 0 7px #03b6c20d, 0 0 24px #03b6c23b; } }
+@keyframes ag-logo-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes ag-network-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .ag-partners .ag-card:hover .ag-logo img { transform: none; }
 }

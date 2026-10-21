@@ -2742,12 +2742,57 @@ header#top::before {
 
 header#top.is-scrolled {
     top: 12px;
+    --compact-nav-width: 1200px;
 }
 
 header#top.is-scrolled::before {
-    inset-inline: clamp(4px, 2.5vw, 40px);
-    border: 1px solid rgba(255, 255, 255, .65);
+    inset-inline: max(16px, calc((100% - var(--compact-nav-width)) / 2));
+    border: 1px solid rgba(28, 119, 157, .34);
+    border-top-color: rgba(87, 177, 199, .46);
     border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(13, 69, 105, .14),
+        0 2px 6px rgba(13, 69, 105, .06),
+        inset 0 1px 0 rgba(255, 255, 255, .92),
+        inset 0 -1px 0 rgba(29, 163, 177, .12);
+}
+
+/* Compact dimensions apply only after scrolling, across every portal page. */
+#top.is-scrolled .navbar {
+    min-height: 72px;
+    padding-block: 8px;
+}
+
+#top.is-scrolled .navbar > .container {
+    width: calc(100% - 32px);
+    max-width: var(--compact-nav-width);
+    padding-inline: 24px;
+}
+
+#top.is-scrolled .navbar-brand { gap: 8px; padding-block: 4px; }
+#top.is-scrolled .mbip-brand-logo { width: 42px; height: 42px; }
+#top.is-scrolled .smart-city-brand-logo { width: 46px; height: 42px; }
+#top.is-scrolled .brand-text strong { font-size: 17px; }
+#top.is-scrolled .navbar-nav { gap: 6px; }
+#top.is-scrolled .navbar-nav .nav-link { font-size: 13px; padding-block: 12px; }
+/* Dropdowns use ::before for the underline; ::after remains their caret. */
+#top.is-scrolled .navbar-nav .nav-link.active:not(.dropdown-toggle)::after,
+#top.is-scrolled .navbar-nav .dropdown-toggle.active::before { bottom: 4px; }
+#top.is-scrolled .nav-actions { gap: 6px; }
+#top.is-scrolled .nav-icon-button { width: 34px; height: 34px; font-size: 16px; }
+#top.is-scrolled .language-switch { font-size: 12px; gap: 6px; }
+
+@media (max-width:1199.98px) {
+    #top.is-scrolled .navbar { min-height: 68px; }
+    #top.is-scrolled .navbar > .container { padding-inline: 18px; }
+    #top.is-scrolled .navbar-collapse {
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        padding-block: 12px;
+    }
+    #top.is-scrolled .navbar-nav { gap: 0; }
+    #top.is-scrolled .navbar-nav .nav-link { font-size: 14px; padding-block: 10px; }
+    #top.is-scrolled .nav-icon-button { width: 44px; height: 44px; }
+    #top.is-scrolled .navbar-toggler { min-width: 44px; min-height: 44px; padding: 4px 8px; }
 }
 
 header#top.is-scrolled:has(.collapse.show, .collapsing)::before {
@@ -2763,14 +2808,34 @@ header#top.is-scrolled .scroll-progress {
     border-color: #334b61;
 }
 
+[data-bs-theme="dark"] header#top.is-scrolled::before {
+    border-color: rgba(93, 181, 199, .42);
+    box-shadow: 0 10px 28px rgba(0, 12, 24, .3),
+        inset 0 1px 0 rgba(155, 225, 235, .15),
+        inset 0 -1px 0 rgba(29, 163, 177, .1);
+}
+
 @media (max-width:575.98px) {
     header#top.is-scrolled {
         top: 6px;
     }
 
     header#top.is-scrolled::before {
-        inset-inline: 4px;
+        inset-inline: 8px;
     }
+
+    #top.is-scrolled .navbar > .container { width: calc(100% - 16px); padding-inline: 14px; }
+    #top.is-scrolled .navbar-brand { gap: 6px; margin-right: 8px; }
+    #top.is-scrolled .mbip-brand-logo { width: 30px; height: 32px; }
+    #top.is-scrolled .smart-city-brand-logo { width: 34px; height: 32px; }
+    #top.is-scrolled .brand-text strong { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #top .navbar { transition: min-height .25s ease, padding .25s ease; }
+    #top .navbar > .container { transition: max-width .25s ease, width .25s ease, padding .25s ease; }
+    #top .navbar-brand img { transition: width .25s ease, height .25s ease; }
+    #top .brand-text strong { transition: font-size .25s ease; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2802,7 +2867,8 @@ header#top.is-scrolled .scroll-progress {
     box-shadow: none;
 }
 
-#top .navbar-nav .nav-link:hover:not(.dropdown-toggle)::after {
+#top .navbar-nav .nav-link:hover:not(.dropdown-toggle)::after,
+#top .navbar-nav .dropdown-toggle.active:hover::before {
     background: transparent;
 }
 

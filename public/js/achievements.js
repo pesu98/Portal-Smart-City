@@ -1,12 +1,192 @@
-(() => {
- const root=document.querySelector('.aw-page');if(!root)return;
- const data=JSON.parse(root.querySelector('#aw-data').textContent), cards=[...root.querySelectorAll('.aw-item')], reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const search=root.querySelector('#aw-search'),year=root.querySelector('#aw-year'),category=root.querySelector('#aw-category'),level=root.querySelector('#aw-level'),more=root.querySelector('#aw-more');let limit=12;
- function render(){const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);const matches=cards.filter(card=>(year.value==='all'||card.dataset.year===year.value)&&(category.value==='all'||card.dataset.category===category.value)&&(level.value==='all'||card.dataset.level===level.value)&&terms.every(term=>card.textContent.toLowerCase().includes(term)));cards.forEach(card=>card.hidden=true);matches.slice(0,limit).forEach(card=>card.hidden=false);root.querySelector('#aw-results').textContent=`Showing ${Math.min(limit,matches.length)} of ${matches.length} sample achievements`;more.hidden=matches.length<=limit;root.querySelector('.aw-empty').hidden=matches.length>0;}
- [search,year,category,level].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{limit=12;render();}));root.querySelector('.aw-filters').addEventListener('submit',e=>e.preventDefault());root.querySelector('#aw-reset').addEventListener('click',()=>{search.value='';year.value=category.value=level.value='all';limit=12;render();});more.addEventListener('click',()=>{limit+=12;render();});root.querySelector('.aw-filters').hidden=false;render();
- const dialog=root.querySelector('.aw-dialog');let opener,overflow;
- root.querySelectorAll('[data-aw-detail]').forEach(button=>button.addEventListener('click',()=>{const [date,title,cat,recognition]=data.awards[Number(button.dataset.awDetail)];root.querySelector('#aw-dialog-title').textContent=title;root.querySelector('#aw-dialog-meta').textContent=`${date} · ${cat} · ${recognition}`;root.querySelector('#aw-dialog-description').textContent=data.descriptions[cat];opener=button;overflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();}));root.querySelector('#aw-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;opener?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('aw-visible',entry.isIntersecting)),{threshold:0});root.querySelectorAll('[data-aw-reveal]').forEach(el=>observer.observe(el));root.classList.add('aw-motion');}
- if(!reduced.matches){const start=performance.now();const counters=[...root.querySelectorAll('[data-aw-count]')];function count(now){const t=Math.min(1,(now-start)/1100);counters.forEach(el=>el.textContent=Math.round(Number(el.dataset.awCount)*(1-Math.pow(1-t,3)))+'+');if(t<1)requestAnimationFrame(count);}requestAnimationFrame(count);}
- const timeline=root.querySelector('.aw-timeline');let pending=false;function draw(){pending=false;const r=timeline.getBoundingClientRect();timeline.style.setProperty('--aw-line',reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.35))));}function schedule(){if(!pending){pending=true;requestAnimationFrame(draw);}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});draw();
+﻿(() => {
+    const root = document.querySelector('.aw-page');
+    if (!root || root.dataset.awInitialized) return;
+    root.dataset.awInitialized = 'true';
+    const data = JSON.parse(root.querySelector('#aw-data').textContent);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = [...root.querySelectorAll('.aw-item')];
+    const search = root.querySelector('#aw-search');
+    const year = root.querySelector('#aw-year');
+    const category = root.querySelector('#aw-category');
+    const level = root.querySelector('#aw-level');
+    const more = root.querySelector('#aw-more');
+    let limit = 12;
+
+    function render() {
+        const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const matches = cards.filter(card =>
+            (year.value === 'all' || card.dataset.year === year.value) &&
+            (category.value === 'all' || card.dataset.category === category.value) &&
+            (level.value === 'all' || card.dataset.level === level.value) &&
+            terms.every(term => card.textContent.toLowerCase().includes(term))
+        );
+        cards.forEach(card => { card.hidden = true; });
+        matches.slice(0, limit).forEach((card, index) => {
+            card.hidden = false;
+            card.style.setProperty('--aw-delay', `${(index % 3) * 75}ms`);
+        });
+        root.querySelector('#aw-results').textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length} sample achievements`;
+        more.hidden = matches.length <= limit;
+        root.querySelector('.aw-empty').hidden = matches.length > 0;
+        scheduleTimeline();
+    }
+    [search, year, category, level].forEach(el => {
+        el.addEventListener(el === search ? 'input' : 'change', () => { limit = 12; render(); });
+    });
+    root.querySelector('.aw-filters').addEventListener('submit', event => event.preventDefault());
+    root.querySelector('#aw-reset').addEventListener('click', () => {
+        search.value = '';
+        year.value = category.value = level.value = 'all';
+        limit = 12;
+        render();
+    });
+    more.addEventListener('click', () => {
+        const firstNew = limit;
+        limit += 12;
+        render();
+        // Move focus to the newly exposed content before hiding Load More.
+        if (more.hidden) cards.filter(card => !card.hidden)[firstNew]?.querySelector('[data-aw-detail]').focus();
+    });
+    root.querySelector('.aw-filters').hidden = false;
+
+    const dialog = root.querySelector('.aw-dialog');
+    const closeButton = root.querySelector('#aw-close');
+    let opener;
+    let previousOverflow;
+    function openDetails(button, gallery = false) {
+        if (dialog.open) return;
+        const index = Number(gallery ? button.dataset.awGallery : button.dataset.awDetail);
+        const photo = data.photos[index % data.photos.length];
+        const image = root.querySelector('#aw-dialog-image');
+        image.src = photo.image;
+        image.alt = photo.alt;
+        dialog.classList.toggle('aw-gallery-preview', gallery);
+        root.querySelector('#aw-dialog-facts').hidden = gallery;
+        root.querySelector('#aw-dialog-kicker').textContent = gallery ? 'Recognition gallery preview' : 'Sample achievement';
+        root.querySelector('#aw-dialog-notice').textContent = gallery
+            ? 'Temporary city context photograph. An official event photograph is still required for this gallery item.'
+            : 'Illustrative content awaiting an official award record. This context photograph does not document the sample achievement.';
+        if (gallery) {
+            root.querySelector('#aw-dialog-title').textContent = button.dataset.caption;
+            root.querySelector('#aw-dialog-meta').textContent = 'Sample gallery image';
+            root.querySelector('#aw-dialog-description').textContent = photo.alt + '.';
+        } else {
+            const [date, title, cat, recognition] = data.awards[index];
+            root.querySelector('#aw-dialog-title').textContent = title;
+            root.querySelector('#aw-dialog-meta').textContent = cat;
+            root.querySelector('#aw-dialog-description').textContent = data.descriptions[cat];
+            root.querySelector('#aw-dialog-year').textContent = date;
+            root.querySelector('#aw-dialog-level').textContent = recognition;
+        }
+        opener = button;
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        closeButton.focus({preventScroll: true});
+    }
+    root.querySelectorAll('[data-aw-detail]').forEach(button => button.addEventListener('click', () => openDetails(button)));
+    root.querySelectorAll('[data-aw-gallery]').forEach(button => button.addEventListener('click', () => openDetails(button, true)));
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        document.body.style.overflow = previousOverflow;
+        opener?.focus({preventScroll: true});
+    });
+    // Native dialog handles Escape and the inert background. Keep Tab in the
+    // card too, including when Close is its only interactive control.
+    dialog.addEventListener('keydown', event => {
+        if (event.key !== 'Tab') return;
+        const controls = [...dialog.querySelectorAll('button:not([disabled]), a[href], input, select, textarea, [tabindex="0"]')]
+            .filter(el => el.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('aw-visible');
+            revealObserver.unobserve(entry.target);
+        }), {threshold: .08});
+        root.querySelectorAll('[data-aw-reveal]').forEach(el => revealObserver.observe(el));
+        root.classList.add('aw-motion');
+        root.addEventListener('transitionend', event => {
+            if (event.propertyName === 'opacity' && event.target.matches('[data-aw-reveal]')) event.target.classList.add('aw-settled');
+        });
+    }
+
+    // One animation frame loop for all counters. Accessible values remain static.
+    const counters = [...root.querySelectorAll('[data-aw-count]')];
+    const activeCounters = new Map();
+    let counterFrame = 0;
+    function finishCounters() {
+        cancelAnimationFrame(counterFrame);
+        counterFrame = 0;
+        activeCounters.clear();
+        counters.forEach(el => { el.textContent = `${el.dataset.awCount}+`; });
+    }
+    function count(now) {
+        activeCounters.forEach((start, el) => {
+            const progress = Math.min(1, (now - start) / 1400);
+            el.textContent = `${Math.round(Number(el.dataset.awCount) * (1 - (1 - progress) ** 3))}+`;
+            if (progress === 1) activeCounters.delete(el);
+        });
+        counterFrame = activeCounters.size ? requestAnimationFrame(count) : 0;
+    }
+    if ('IntersectionObserver' in window) {
+        const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(entry.target);
+            if (reduced.matches) return;
+            entry.target.textContent = '0+';
+            activeCounters.set(entry.target, performance.now());
+            if (!counterFrame) counterFrame = requestAnimationFrame(count);
+        }), {threshold: .5});
+        counters.forEach(el => countObserver.observe(el));
+    }
+
+    const timeline = root.querySelector('.aw-timeline');
+    const milestones = [...timeline.children];
+    let timelineFrame = 0;
+    function drawTimeline() {
+        timelineFrame = 0;
+        const bounds = timeline.getBoundingClientRect();
+        const first = milestones[0].querySelector('.aw-point').getBoundingClientRect();
+        const last = milestones.at(-1).querySelector('.aw-point').getBoundingClientRect();
+        const vertical = matchMedia('(max-width: 650px)').matches;
+        const startX = first.left + first.width / 2;
+        const startY = first.top + first.height / 2;
+        const length = vertical ? last.top - first.top : last.left - first.left;
+        timeline.style.setProperty('--aw-track-x', `${startX - bounds.left - 1}px`);
+        timeline.style.setProperty('--aw-track-y', `${startY - bounds.top - 1}px`);
+        timeline.style.setProperty('--aw-track-width', vertical ? '3px' : `${length}px`);
+        timeline.style.setProperty('--aw-track-height', vertical ? `${length}px` : '3px');
+        const distance = vertical ? innerHeight * .78 - startY : innerHeight * .85 - bounds.top;
+        const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, distance / Math.max(1, vertical ? length : innerHeight * .35)));
+        timeline.style.setProperty('--aw-line', progress);
+        milestones.forEach((el, index) => el.classList.toggle('aw-reached', progress > 0 && progress >= index / (milestones.length - 1)));
+    }
+    function scheduleTimeline() {
+        if (!timelineFrame) timelineFrame = requestAnimationFrame(drawTimeline);
+    }
+    addEventListener('scroll', scheduleTimeline, {passive: true});
+    addEventListener('resize', scheduleTimeline, {passive: true});
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(timeline);
+    reduced.addEventListener('change', () => {
+        if (reduced.matches) finishCounters();
+        scheduleTimeline();
+    });
+    render();
 })();

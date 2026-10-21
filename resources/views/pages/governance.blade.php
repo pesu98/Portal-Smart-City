@@ -13,23 +13,23 @@ $pageStyles = ['css/about-governance.css'];
 
       <span class="ag-label">Working together for a smarter city</span>
       <h1>Smart City<br><span>Governance</span></h1>
-      <p>A collaborative approach to managing Iskandar Puteri's smart city development, connecting stakeholders and initiatives to build a smarter, more sustainable city.</p><a class="portal-hero-scroll" href="#page-content">Explore our governance <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      <p>MBIP's Smart City Unit connects planning, technology and collaboration to address urban challenges and improve residents' quality of life.</p><a class="portal-hero-scroll" href="#page-content">Explore our governance <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </section>
   <section class="container ag-section ag-overview" aria-labelledby="overview-title" id="page-content">
-    <div><span class="ag-label">01 — Governance overview</span>
+    <div><span class="ag-label">Governance overview</span>
       <h2 id="overview-title">A shared direction.<br><em>Coordinated action.</em></h2>
-      <p>MBIP's Smart City Unit guides and coordinates smart city planning and implementation under the supervision of the Mayor.</p>
-      <p>This portal brings the work into focus through seven domains, their indicators and related initiatives—helping visitors understand how city priorities connect to action.</p>
+      <p>The Unit Bandar Pintar (Smart City Unit) of Majlis Bandaraya Iskandar Puteri guides smart city planning and development under the supervision of the Mayor.</p>
+      <p>The unit coordinates, facilitates, implements and monitors initiatives with departments and partners. Its work connects technology with urban needs to support better public services and quality of life.</p>
       <a class="ag-source" href="https://www.mbip.gov.my/pengurusan/jabatan-bahagian-unit?id=38">Read MBIP’s Smart City Unit profile ↗</a>
     </div>
     <figure><img src="{{ asset('images/mbip.jpeg') }}" alt="Majlis Bandaraya Iskandar Puteri" loading="lazy">
       <figcaption><img src="{{ asset('images/logo2.png') }}" alt="MBIP logo">Majlis Bandaraya Iskandar Puteri</figcaption>
     </figure>
   </section>
-  <section class="ag-tint ag-section" aria-labelledby="structure-title">
+  <section class="ag-tint ag-section ag-structure-section ag-network-surface" aria-labelledby="structure-title">
     <div class="container">
-      <div class="ag-heading"><span class="ag-label">02 — Governance structure</span>
+      <div class="ag-heading"><span class="ag-label">Governance structure</span>
         <h2 id="structure-title">Connected leadership &amp; delivery</h2>
         <p>Select a node to explore its role.</p>
       </div>
@@ -43,15 +43,15 @@ $pageStyles = ['css/about-governance.css'];
         <div class="ag-chart-tier">
           <details class="ag-node ag-unit" open>
             <summary><i class="fa-solid fa-city" aria-hidden="true"></i><span>Smart City Unit<small>Planning &amp; coordination</small></span><span class="ag-plus" aria-hidden="true">+</span></summary>
-            <p>Plans, coordinates and monitors smart city implementation, helping translate priorities into practical solutions.</p>
+            <p>Connects planning, implementation and monitoring across departments and partners, while supporting smart city policies and governance committees.</p>
           </details>
         </div>
         <div class="ag-chart-branches">
           @foreach(
             [
-              ['fa-building', 'MBIP departments', 'Service delivery', 'Departmental expertise connects smart solutions with municipal services.'],
-              ['fa-handshake', 'Strategic partners', 'Expertise & collaboration', 'Public agencies, research and industry partners contribute knowledge and collaboration.'],
-              ['fa-users', 'Community & stakeholders', 'Participation & feedback', 'Residents and local stakeholders contribute needs and feedback to inform better city services.']
+              ['fa-building', 'MBIP departments', 'Internal coordination', 'The unit coordinates with council departments on smart city projects, operations and service digitalisation.'],
+              ['fa-landmark', 'Government agencies', 'Policy & project alignment', 'Coordination with public agencies connects local initiatives with wider smart city plans.'],
+              ['fa-handshake', 'Private organisations & stakeholders', 'Project collaboration', 'The unit works with external stakeholders to coordinate smart city initiatives and assess suitable solutions.']
             ] as [$icon, $title, $subtitle, $description]
           )
             <details class="ag-node">
@@ -65,16 +65,21 @@ $pageStyles = ['css/about-governance.css'];
     </div>
   </section>
   <section class="container ag-section" aria-labelledby="roles-title">
-    <div class="ag-heading"><span class="ag-label">03 — Roles &amp; responsibilities</span>
+    <div class="ag-heading"><span class="ag-label">Roles &amp; responsibilities</span>
       <h2 id="roles-title">From direction to delivery</h2>
     </div>
     <div class="ag-roles">
       @foreach(
         [
-          ['fa-compass', 'Planning & direction', 'Shape smart city priorities and align programmes with city development needs.'],
-          ['fa-network-wired', 'Coordination', 'Bring departments and stakeholders together around shared implementation priorities.'],
-          ['fa-chart-line', 'Monitoring', 'Follow implementation progress and use information to support decisions.'],
-          ['fa-handshake', 'Facilitation', 'Encourage collaboration and help practical smart solutions move forward.']
+          ['fa-compass', 'Strategic planning', 'Guide smart city development in line with relevant state and local plans.'],
+          ['fa-network-wired', 'Digital infrastructure', 'Facilitate digital infrastructure and technology-enabled services.'],
+          ['fa-laptop', 'Digital transformation', 'Support the digitalisation of council operations and public services.'],
+          ['fa-chart-line', 'Data & analytics', 'Develop data resources and analytics to support informed planning and decisions.'],
+          ['fa-handshake', 'Coordination & collaboration', 'Coordinate projects across council departments, government agencies, private organisations and other stakeholders.'],
+          ['fa-list-check', 'Smart city monitoring', 'Coordinate and monitor initiatives and their implementation progress.'],
+          ['fa-lightbulb', 'Innovation & technology', 'Study and evaluate technologies and innovative solutions suited to urban challenges.'],
+          ['fa-landmark', 'Policies & governance', 'Support smart city policies, planning and the work of relevant governance committees.'],
+          ['fa-display', 'Urban operations', 'Plan and manage IPCCC operations to support city monitoring and operational coordination.']
         ] as [$icon, $title, $description]
       )
         <article class="ag-card"><span class="ag-icon"><i class="fa-solid {!! $icon !!}" aria-hidden="true"></i></span>
@@ -84,9 +89,48 @@ $pageStyles = ['css/about-governance.css'];
       @endforeach
     </div>
   </section>
-  <section class="ag-tint ag-section" aria-labelledby="partners-title">
+  <section class="ag-section ag-initiative-section" aria-labelledby="initiatives-title">
     <div class="container">
-      <div class="ag-heading"><span class="ag-label">04 — Strategic collaboration</span>
+    <div class="ag-heading"><span class="ag-label">Initiatives in focus</span>
+      <h2 id="initiatives-title">Connecting governance with practical solutions</h2>
+      <p>These examples appear in MBIP's Smart City Unit profile. They illustrate the scope of its work; their inclusion does not confirm current availability or implementation status.</p>
+    </div>
+    <div class="ag-initiatives">
+      @foreach([
+        ['fa-display', 'Iskandar Puteri Command and Control Centre (IPCCC)', 'City monitoring and operational coordination, bringing information together to support urban management.'],
+        ['fa-mobile-screen-button', 'Super Apps for Greater JB', 'A shared access point for digital services from local authorities and agencies across Greater JB.'],
+        ['fa-square-parking', 'Smart Parking', 'Digital parking payments as an example of technology-enabled public services.'],
+        ['fa-bullhorn', 'Smart Digital Display', 'Digital displays for municipal information, traffic updates and public announcements.'],
+        ['fa-database', 'Open Data Policy', 'Planned guidance for local authority data management, aligned with national and state policies.'],
+        ['fa-recycle', 'Smart Deep Collection System (SDCS)', 'A proposed use of connected collection equipment and sensors to support waste monitoring.'],
+      ] as [$icon, $title, $description])
+        <article class="ag-card {{ $loop->first ? 'ag-initiative-featured' : 'ag-initiative-support' }}">
+          @if($loop->first)
+            <div class="ag-command-visual" aria-hidden="true">
+              <svg viewBox="0 0 400 240" fill="none" focusable="false">
+                <rect x="52" y="24" width="296" height="176" rx="18" />
+                <path d="M52 58H348M176 200V218M224 200V218M146 218H254" />
+                <path class="ag-visual-links" d="M108 102L200 146L294 94M108 166L200 146L280 174M200 146V84" />
+                <circle class="ag-visual-hub" cx="200" cy="146" r="25" />
+                <circle cx="200" cy="146" r="8" />
+                <circle cx="108" cy="102" r="8" /><circle cx="294" cy="94" r="8" />
+                <circle cx="108" cy="166" r="6" /><circle cx="280" cy="174" r="6" /><circle cx="200" cy="84" r="6" />
+                <path d="M72 41H108M118 41H132M303 41H326" />
+              </svg>
+            </div>
+          @endif
+          <span class="ag-icon"><i class="fa-solid {{ $icon }}" aria-hidden="true"></i></span>
+          <h3>{{ $title }}</h3>
+          <p>{{ $description }}</p>
+        </article>
+      @endforeach
+    </div>
+    <a class="ag-source" href="https://www.mbip.gov.my/pengurusan/jabatan-bahagian-unit?id=38">View the initiative descriptions in MBIP's official unit profile ↗</a>
+    </div>
+  </section>
+  <section class="ag-tint ag-section ag-partner-section ag-network-surface" aria-labelledby="partners-title">
+    <div class="container">
+      <div class="ag-heading"><span class="ag-label">Strategic collaboration</span>
         <h2 id="partners-title">Progress through partnership</h2>
         <p>State direction and regional collaboration connect Iskandar Puteri to a wider smart city network.</p>
       </div>

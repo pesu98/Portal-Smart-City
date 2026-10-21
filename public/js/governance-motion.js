@@ -1,9 +1,21 @@
 (() => {
   const page = document.querySelector('.ag-page');
-  if (!page) return;
+  if (!page || page.dataset.governanceInitialized) return;
+  page.dataset.governanceInitialized = 'true';
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   page.classList.toggle('ag-motion', motion.matches);
-  motion.addEventListener('change', () => page.classList.toggle('ag-motion', motion.matches));
+  motion.addEventListener('change', () => {
+    page.classList.toggle('ag-motion', motion.matches);
+    if (!motion.matches) states.forEach((state, detail) => {
+      if (state.animation) {
+        state.animation.onfinish = null;
+        state.animation.cancel();
+        state.animation = null;
+        detail.open = state.target;
+        detail.style.overflow = '';
+      }
+    });
+  });
   const chart = page.querySelector('.ag-chart');
   const nodes = [...chart.querySelectorAll('.ag-node')];
   const reveal = (el, direction = 'up', delay = 0) => {
@@ -13,11 +25,11 @@
   reveal(page.querySelector('.ag-overview>div'), 'left');
   reveal(page.querySelector('.ag-overview figure'), 'right');
   page.querySelectorAll('.ag-heading').forEach(el => reveal(el));
-  page.querySelectorAll('.ag-roles, .ag-partners').forEach(group => {
-    [...group.children].forEach((el, i) => reveal(el, 'up', i * 100));
+  page.querySelectorAll('.ag-roles, .ag-initiatives, .ag-partners').forEach(group => {
+    [...group.children].forEach((el, i) => reveal(el, 'up', (i % 3) * 90));
   });
   nodes.forEach((node, i) => node.style.setProperty('--ag-delay', i * 160 + 'ms'));
-  const targets = [...page.querySelectorAll('[data-ag-reveal]'), chart];
+  const targets = [...page.querySelectorAll('[data-ag-reveal]'), chart, page.querySelector('.ag-partners')];
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -26,6 +38,11 @@
       }
     }), {threshold: .12});
     targets.forEach(el => observer.observe(el));
+    // Ambient motion only runs while its section is actually on screen.
+    const ambientObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      entry.target.classList.toggle('ag-in-view', entry.isIntersecting);
+    }));
+    page.querySelectorAll('.ag-network-surface').forEach(el => ambientObserver.observe(el));
   } else targets.forEach(el => el.classList.add('ag-visible'));
   page.addEventListener('animationend', event => {
     if (event.animationName === 'ag-enter' && event.target.matches('[data-ag-reveal]')) {

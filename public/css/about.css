@@ -165,7 +165,8 @@
 
 .about-glance {
     padding: 90px 0;
-    background: var(--about-surface);
+    background: radial-gradient(ellipse at 12% 65%, #009ead19, transparent 48%),
+        radial-gradient(ellipse at 88% 40%, #086abb13, transparent 46%), var(--about-surface);
 }
 
 .about-glance-heading {
@@ -183,12 +184,52 @@
 }
 
 .about-glance-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-width: 0;
     padding: 30px 24px;
-    border: 1px solid #d9e4ed;
+    border: 1px solid #009ead59;
     border-radius: 22px;
-    background: var(--about-surface);
-    box-shadow: 0 6px 20px #104e8308;
+    background: linear-gradient(140deg, #ffffffeb, #ffffff8c);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 #fff, inset 0 0 22px #009ead09,
+        0 10px 28px #104e830a, 0 0 16px #009ead12;
+}
+
+.about-glance-card > * { position: relative; z-index: 1; }
+
+/* Eight short strokes form four corner brackets without extra markup. */
+.about-glance-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: 2;
+    pointer-events: none;
+    color: #009ead99;
+    background:
+        linear-gradient(currentColor, currentColor) left top / 17px 2px,
+        linear-gradient(currentColor, currentColor) left top / 2px 17px,
+        linear-gradient(currentColor, currentColor) right top / 17px 2px,
+        linear-gradient(currentColor, currentColor) right top / 2px 17px,
+        linear-gradient(currentColor, currentColor) left bottom / 17px 2px,
+        linear-gradient(currentColor, currentColor) left bottom / 2px 17px,
+        linear-gradient(currentColor, currentColor) right bottom / 17px 2px,
+        linear-gradient(currentColor, currentColor) right bottom / 2px 17px;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 4px #009ead40);
+}
+
+.about-glance-card::after {
+    content: "";
+    position: absolute;
+    inset: -25% auto -25% 0;
+    width: 55%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffffffa6, #65e3e833, transparent);
+    transform: translateX(-180%) skewX(-20deg);
 }
 
 .about-glance-card > i {
@@ -197,6 +238,7 @@
     line-height: 1;
     color: #009ead;
     margin-bottom: 24px;
+    filter: drop-shadow(0 0 8px #009ead33);
 }
 
 .about-glance-card .about-glance-value {
@@ -206,6 +248,9 @@
     line-height: 1.2;
     color: var(--about-ink);
     margin: 0 0 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-shadow: 0 0 18px #009ead30;
 }
 
 .about-glance-card h3 {
@@ -228,9 +273,28 @@
     margin: 22px 0 0;
 }
 
+@keyframes about-glance-beam {
+    from { transform: translateX(-180%) skewX(-20deg); }
+    to { transform: translateX(300%) skewX(-20deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .about-glance-card::after { animation: about-glance-beam 2.8s ease-in-out .2s both; }
+    .about-glance-card:nth-child(2)::after { animation-delay: .4s; }
+    .about-glance-card:nth-child(3)::after { animation-delay: .6s; }
+    .about-glance-card:nth-child(4)::after { animation-delay: .8s; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .about-glance-card:hover {
+        border-color: #009eada6;
+        box-shadow: inset 0 0 25px #009ead12, 0 16px 36px #104e8314, 0 0 25px #009ead30;
+    }
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .about-glance-card { transition: transform .2s ease, box-shadow .2s ease; }
-    .about-glance-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #104e8312; }
+    .about-glance-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .about-glance-card:hover { transform: translateY(-6px); }
 }
 
 @media (max-width: 1199px) {
@@ -247,7 +311,14 @@
     .about-glance-grid { grid-template-columns: 1fr; }
 }
 
-[data-bs-theme="dark"] .about-glance-card { border-color: #2b4c60; }
+[data-bs-theme="dark"] .about-glance-card {
+    background: linear-gradient(140deg, #183e52e6, #102737a6);
+    border-color: #36cbd170;
+    box-shadow: inset 0 1px 0 #65e3e830, 0 12px 28px #0002, 0 0 20px #009ead20;
+}
+[data-bs-theme="dark"] .about-glance-card::before { color: #65e3e8aa; }
+[data-bs-theme="dark"] .about-glance-card > i { color: #65e3e8; }
+[data-bs-theme="dark"] .about-glance-card:hover { box-shadow: inset 0 0 25px #009ead18, 0 16px 36px #0003, 0 0 28px #009ead40; }
 
 .about-gallery {
     padding: 40px 0 100px
@@ -361,12 +432,14 @@
 }
 
 .about-framework {
-    padding: 90px 0;
-    background: linear-gradient(160deg, #f4fbff, #e4f4fa)
+    padding: 70px 0 80px;
+    background: var(--about-surface)
 }
 
 .about-framework-heading {
-    text-align: center
+    text-align: center;
+    max-width: 800px;
+    margin-inline: auto
 }
 
 .about-page a:focus-visible {
@@ -765,9 +838,9 @@
 .about-domain-grid {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 20px;
-    margin: 45px auto 55px;
-    max-width: 1100px
+    gap: 22px;
+    margin: 52px auto 0;
+    max-width: 1140px
 }
 
 .about-domain-card {
@@ -775,19 +848,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
-    min-height: 155px;
-    padding: 24px 16px;
-    border: 1px solid #d7e5ed;
-    border-radius: 14px;
+    min-height: 220px;
+    padding: 28px 20px;
+    border: 1px solid #e0eaf2;
+    border-radius: 26px;
     background: var(--about-surface);
     color: var(--about-ink);
-    text-decoration: none;
     text-align: center;
     font-size: 15px;
-    font-weight: 700;
-    transition: border-color .2s, box-shadow .2s
+    font-weight: 700
 }
 
 .about-domain-card:nth-child(5) {
@@ -798,24 +867,36 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
+    width: 68px;
+    height: 68px;
     flex-shrink: 0;
     border-radius: 50%;
-    font-size: 26px;
-    background: var(--domain-accent);
-    color: #fff
+    font-size: 22px;
+    background: var(--domain-tint);
+    color: var(--domain-accent);
+    margin-bottom: 18px
 }
 
-.about-domain-card:hover {
-    color: var(--domain-accent);
-    border-color: var(--domain-accent);
-    box-shadow: 0 5px 18px #124b7010
+.about-domain-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--about-ink);
+    margin: 0 0 8px;
 }
+
+.about-domain-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 400;
+    margin: 0;
+}
+
+[data-bs-theme="dark"] .about-domain-card { border-color: #2b4c60; }
 
 @media(max-width:991px) {
     .about-domain-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 16px
     }
 
@@ -824,25 +905,27 @@
     }
 
     .about-domain-card:last-child {
-        grid-column: 3 / span 2
+        grid-column: 2 / span 2
     }
 }
 
 @media(max-width:575px) {
     .about-domain-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin: 30px auto 40px
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 380px;
+        margin: 32px auto 0
     }
 
     .about-domain-card {
-        min-height: 135px;
-        padding: 20px 10px;
-        font-size: 14px
+        min-height: 220px;
+        padding: 26px 20px;
+        grid-column: 1
     }
 
+    .about-domain-card:nth-child(5),
     .about-domain-card:last-child {
-        grid-column: 2 / span 2
+        grid-column: 1
     }
 }
 

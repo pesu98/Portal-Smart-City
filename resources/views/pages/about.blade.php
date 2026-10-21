@@ -4,20 +4,20 @@ $pageTitle = 'About Iskandar Puteri | Smart Iskandar Puteri';
 $activePage = 'about';
 $pageStyles = ['css/domain-themes.css', 'css/about.css'];
 $domains = [
-  ['governance', 'Governance', 'fa-landmark'],
-  ['economy', 'Economy', 'fa-chart-line'],
-  ['living', 'Living', 'fa-house'],
-  ['people', 'People', 'fa-users'],
-  ['mobility', 'Mobility', 'fa-bicycle'],
-  ['environment', 'Environment', 'fa-leaf'],
-  ['infrastructure', 'Infrastructure', 'fa-network-wired']
+  ['governance', 'Governance', 'fa-landmark', 'Transparent, efficient public services.'],
+  ['economy', 'Economy', 'fa-chart-line', 'Innovation and opportunity for business.'],
+  ['living', 'Living', 'fa-house', 'A comfortable, safe everyday life.'],
+  ['people', 'People', 'fa-users', 'Skills, inclusion and community.'],
+  ['mobility', 'Mobility', 'fa-bicycle', 'Easier, cleaner ways to move.'],
+  ['environment', 'Environment', 'fa-leaf', 'Protecting nature and resources.'],
+  ['infrastructure', 'Infrastructure', 'fa-network-wired', 'Reliable, connected foundations.']
 ];
 // Illustrative UI data only; these are not verified city statistics.
 $cityStats = [
-  ['value' => '350,000+', 'label' => 'Total Population', 'icon' => 'fa-users', 'description' => 'People living in the city'],
-  ['value' => '178.5 km²', 'label' => 'Land Area', 'icon' => 'fa-map-location-dot', 'description' => 'Total geographical area'],
-  ['value' => '25', 'label' => 'Residential Areas', 'icon' => 'fa-house', 'description' => 'Residential areas across the city'],
-  ['value' => '7', 'label' => 'Smart City Domains', 'icon' => 'fa-layer-group', 'description' => 'Domains supporting smart city development'],
+  ['value' => '350,000+', 'target' => 350000, 'decimals' => 0, 'suffix' => '+', 'label' => 'Total Population', 'icon' => 'fa-users', 'description' => 'People living in the city'],
+  ['value' => '178.5 km²', 'target' => 178.5, 'decimals' => 1, 'suffix' => ' km²', 'label' => 'Land Area', 'icon' => 'fa-map-location-dot', 'description' => 'Total geographical area'],
+  ['value' => '25', 'target' => 25, 'decimals' => 0, 'suffix' => '', 'label' => 'Residential Areas', 'icon' => 'fa-house', 'description' => 'Residential areas across the city'],
+  ['value' => '7', 'target' => 7, 'decimals' => 0, 'suffix' => '', 'label' => 'Smart City Domains', 'icon' => 'fa-layer-group', 'description' => 'Domains supporting smart city development'],
 ];
 @endphp
 @section('content')
@@ -36,7 +36,7 @@ $cityStats = [
   <div class="about-story" id="smart-city">
     <div class="about-story-stage container">
       <section class="about-definition" aria-labelledby="city-definition">
-        <span class="about-kicker">02 / Connected by possibility</span>
+        <span class="about-kicker">Connected by possibility</span>
         <h2 id="city-definition">What is a<br><em>Smart City?</em></h2>
         <p>A smart city brings technology, data and people together to solve everyday urban challenges. Connected services help a city use resources wisely, protect its environment and improve quality of life.</p>
         <p>From easier access to public services to more efficient transport, the purpose is simple: a better place to live, work and grow.</p>
@@ -44,7 +44,7 @@ $cityStats = [
       </section>
       <div class="about-story-picture"><img src="{{ asset('images/smartcity.jpg') }}" alt="Smart city concept"></div>
       <section class="about-local" aria-labelledby="city-local">
-        <span class="about-kicker">03 / Our city, moving forward</span>
+        <span class="about-kicker">Our city, moving forward</span>
         <h2 id="city-local">Smart<br><em>Iskandar Puteri</em></h2>
         <p>Majlis Bandaraya Iskandar Puteri (MBIP) connects urban development with digital services, environmental responsibility and community participation.</p>
         <p>Seven smart city domains bring these priorities together—from governance and economic opportunity to everyday living, people, mobility, the environment and infrastructure.</p>
@@ -64,7 +64,10 @@ $cityStats = [
         @foreach($cityStats as $stat)
           <article class="about-glance-card">
             <i class="fa-solid {{ $stat['icon'] }}" aria-hidden="true"></i>
-            <p class="about-glance-value">{{ $stat['value'] }}</p>
+            <p class="about-glance-value">
+              <span class="visually-hidden">{{ $stat['value'] }}</span>
+              <span aria-hidden="true" data-glance-count="{{ $stat['target'] }}" data-decimals="{{ $stat['decimals'] }}" data-suffix="{{ $stat['suffix'] }}">{{ $stat['value'] }}</span>
+            </p>
             <h3>{{ $stat['label'] }}</h3>
             <p class="about-glance-description">{{ $stat['description'] }}</p>
           </article>
@@ -101,7 +104,7 @@ $cityStats = [
   <section class="about-vision about-vision-location" aria-labelledby="vision-title">
     <div class="container about-vision-inner">
       <div class="about-vision-content">
-        <div data-about-reveal="left"><span class="about-kicker">04 / Vision &amp; objectives</span>
+        <div data-about-reveal="left"><span class="about-kicker">Vision &amp; objectives</span>
           <h2 id="vision-title">A smarter city.<br><em>A shared future.</em></h2>
           <blockquote lang="ms">“Bandar Raya Pintar, Mampan dan Sejahtera”</blockquote>
         </div>
@@ -131,16 +134,23 @@ $cityStats = [
 
   <section class="about-framework" aria-labelledby="framework-title">
     <div class="container">
-      <div class="about-framework-heading" data-about-reveal="up"><span class="about-kicker">05 / One connected framework</span>
-        <h2 id="framework-title">Seven domains.<br><em>One shared direction.</em></h2>
+      <div class="about-framework-heading" data-about-reveal="up"><span class="about-kicker">One connected framework</span>
+        <h2 id="framework-title">Seven domains. <em>One shared direction.</em></h2>
         <p>Explore how the portal connects city priorities with measures and action.</p>
       </div>
       <div class="about-domain-grid" data-about-reveal="up">
-        @foreach($domains as [$key, $name, $icon])<a class="about-domain-card domain-theme domain-{!! $key !!}" href="{{ portal_url('smart-' . ($key) . '.php') }}"><i class="fa-solid {!! $icon !!}" aria-hidden="true"></i><span>Smart {!! $name !!}</span></a>@endforeach
+        @foreach($domains as [$key, $name, $icon, $description])
+          <article class="about-domain-card domain-theme domain-{{ $key }}" aria-labelledby="about-domain-{{ $key }}">
+            <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
+            <h3 id="about-domain-{{ $key }}">Smart {{ $name }}</h3>
+            <p>{{ $description }}</p>
+          </article>
+        @endforeach
       </div>
     </div>
   </section>
 </main>
 <script src="{{ asset('js/about-scroll.js?v=' . (filemtime(public_path('js/about-scroll.js')))) }}" defer></script>
+<script src="{{ asset('js/about-glance.js?v=' . filemtime(public_path('js/about-glance.js'))) }}" defer></script>
 
 @endsection

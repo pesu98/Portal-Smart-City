@@ -290,7 +290,9 @@
       const siteHeader = document.querySelector('#top');
       let progressScheduled = false;
       const updateProgress = () => {
-          siteHeader?.classList.toggle('is-scrolled', window.scrollY > 40);
+          // Separate thresholds avoid flicker as the sticky navbar shrinks.
+          const compactThreshold = siteHeader?.classList.contains('is-scrolled') ? 12 : 64;
+          siteHeader?.classList.toggle('is-scrolled', window.scrollY > compactThreshold);
           const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
           progress.style.width = (maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0) + '%';
           progressScheduled = false;
