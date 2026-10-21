@@ -27,7 +27,7 @@ $pageStyles = ['css/about-governance.css'];
       <figcaption><img src="{{ asset('images/logo2.png') }}" alt="MBIP logo">Majlis Bandaraya Iskandar Puteri</figcaption>
     </figure>
   </section>
-  <section class="ag-tint ag-section ag-structure-section ag-network-surface" aria-labelledby="structure-title">
+  <section class="ag-tint ag-section" aria-labelledby="structure-title">
     <div class="container">
       <div class="ag-heading"><span class="ag-label">Governance structure</span>
         <h2 id="structure-title">Connected leadership &amp; delivery</h2>
@@ -89,8 +89,7 @@ $pageStyles = ['css/about-governance.css'];
       @endforeach
     </div>
   </section>
-  <section class="ag-section ag-initiative-section" aria-labelledby="initiatives-title">
-    <div class="container">
+  <section class="container ag-section ag-initiative-section" aria-labelledby="initiatives-title">
     <div class="ag-heading"><span class="ag-label">Initiatives in focus</span>
       <h2 id="initiatives-title">Connecting governance with practical solutions</h2>
       <p>These examples appear in MBIP's Smart City Unit profile. They illustrate the scope of its work; their inclusion does not confirm current availability or implementation status.</p>
@@ -104,21 +103,7 @@ $pageStyles = ['css/about-governance.css'];
         ['fa-database', 'Open Data Policy', 'Planned guidance for local authority data management, aligned with national and state policies.'],
         ['fa-recycle', 'Smart Deep Collection System (SDCS)', 'A proposed use of connected collection equipment and sensors to support waste monitoring.'],
       ] as [$icon, $title, $description])
-        <article class="ag-card {{ $loop->first ? 'ag-initiative-featured' : 'ag-initiative-support' }}">
-          @if($loop->first)
-            <div class="ag-command-visual" aria-hidden="true">
-              <svg viewBox="0 0 400 240" fill="none" focusable="false">
-                <rect x="52" y="24" width="296" height="176" rx="18" />
-                <path d="M52 58H348M176 200V218M224 200V218M146 218H254" />
-                <path class="ag-visual-links" d="M108 102L200 146L294 94M108 166L200 146L280 174M200 146V84" />
-                <circle class="ag-visual-hub" cx="200" cy="146" r="25" />
-                <circle cx="200" cy="146" r="8" />
-                <circle cx="108" cy="102" r="8" /><circle cx="294" cy="94" r="8" />
-                <circle cx="108" cy="166" r="6" /><circle cx="280" cy="174" r="6" /><circle cx="200" cy="84" r="6" />
-                <path d="M72 41H108M118 41H132M303 41H326" />
-              </svg>
-            </div>
-          @endif
+        <article class="ag-card">
           <span class="ag-icon"><i class="fa-solid {{ $icon }}" aria-hidden="true"></i></span>
           <h3>{{ $title }}</h3>
           <p>{{ $description }}</p>
@@ -126,12 +111,11 @@ $pageStyles = ['css/about-governance.css'];
       @endforeach
     </div>
     <a class="ag-source" href="https://www.mbip.gov.my/pengurusan/jabatan-bahagian-unit?id=38">View the initiative descriptions in MBIP's official unit profile ↗</a>
-    </div>
   </section>
-  <section class="ag-tint ag-section ag-partner-section ag-network-surface" aria-labelledby="partners-title">
+  <section class="ag-tint ag-section" aria-labelledby="partners-title">
     <div class="container">
       <div class="ag-heading"><span class="ag-label">Strategic collaboration</span>
-        <h2 id="partners-title">Progress through partnership</h2>
+         <h2 id="partners-title">Progress through partnership</h2>
         <p>State direction and regional collaboration connect Iskandar Puteri to a wider smart city network.</p>
       </div>
       <div class="ag-partners">
