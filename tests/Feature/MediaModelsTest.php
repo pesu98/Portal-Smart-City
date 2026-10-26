@@ -18,19 +18,22 @@ class MediaModelsTest extends TestCase
             'title' => 'Portal update',
             'news_date' => '2026-10-14',
             'image' => 'images/news.jpg',
-            'url' => 'https://example.com/news',
+            'domain' => 'mobility',
         ])->fresh();
 
         $this->assertDatabaseHas('news', [
             'id' => $news->id,
             'title' => 'Portal update',
             'image' => 'images/news.jpg',
-            'url' => 'https://example.com/news',
+            'domain' => 'mobility',
         ]);
         $this->assertSame('2026-10-14', $news->news_date->toDateString());
         $this->assertTrue(News::whereKey($news->id)->whereDate('news_date', '2026-10-14')->exists());
         $this->assertNotNull($news->created_at);
         $this->assertNotNull($news->updated_at);
+        $this->assertTrue(\Illuminate\Support\Facades\Schema::hasColumn('news', 'domain'));
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('news', 'source'));
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('news', 'url'));
     }
 
     public function test_album_relationships_defaults_and_database_cascade_delete(): void

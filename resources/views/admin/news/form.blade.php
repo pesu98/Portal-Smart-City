@@ -15,11 +15,15 @@
                 @error('title')<p class="admin-field-error" id="title-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
             </div>
             <div class="admin-field">
-                <div class="admin-label-row"><label for="source">Source</label><span class="admin-muted">Optional</span></div>
-                <input id="source" name="source" type="text" maxlength="100" list="news-source-options" value="{{ old('source', $news->source) }}" placeholder="e.g. Berita Harian, The Star" @class(['is-invalid'=>$errors->has('source')]) aria-describedby="source-help @error('source') source-error @enderror" @error('source') aria-invalid="true" @enderror>
-                <datalist id="news-source-options"><option value="Berita Harian"><option value="The Star"><option value="Bernama"><option value="New Straits Times"><option value="Harian Metro"><option value="MBIP"></datalist>
-                @error('source')<p class="admin-field-error" id="source-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
-                <p class="admin-help" id="source-help">Enter the publisher or organisation. This appears as a small source badge on the public news card.</p>
+                <label for="domain">Domain <span class="admin-required">*</span></label>
+                <select id="domain" name="domain" required @class(['is-invalid'=>$errors->has('domain')]) aria-describedby="domain-help @error('domain') domain-error @enderror" @error('domain') aria-invalid="true" @enderror>
+                    <option value="">Select a domain</option>
+                    @foreach(\App\Models\News::DOMAINS as $key => $label)
+                    <option value="{{ $key }}" @selected(old('domain', $news->domain) === $key)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('domain')<p class="admin-field-error" id="domain-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
+                <p class="admin-help" id="domain-help">This domain appears as a tag on the public news card.</p>
             </div>
             <div class="admin-field">
                 <label for="news_date">Date Published<span class="admin-required">*</span></label>
@@ -44,21 +48,23 @@
                 <p class="admin-help" id="image-help" data-file-status role="status">{{ $errors->any() ? 'Please reselect any new image after a failed submission. Your other input has been preserved.' : ($news->exists ? 'Your current image will remain until you save a replacement.' : 'Choose a landscape image. A preview will appear here before saving.') }}</p>
             </div>
             <div class="admin-field">
-                <div class="admin-label-row"><label for="url">External URL</label><span class="admin-muted">Optional</span></div>
-                <input id="url" name="url" type="url" maxlength="255" value="{{ old('url', $news->url) }}" placeholder="https://www.example.com/news" @class(['is-invalid'=>$errors->has('url')]) aria-describedby="url-help @error('url') url-error @enderror" @error('url') aria-invalid="true" @enderror>
-                @error('url')<p class="admin-field-error" id="url-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
-                <p class="admin-help" id="url-help"><x-admin.icon name="link" />Readers are taken to this link when they open the news item.</p>
+                <div class="admin-label-row"><label for="short_description">Short Description</label><span class="admin-muted">Optional</span></div>
+                <textarea id="short_description" name="short_description" rows="3" maxlength="2000" placeholder="A short introduction for the news card" @class(['is-invalid'=>$errors->has('short_description')]) @error('short_description') aria-invalid="true" aria-describedby="short_description-error" @enderror>{{ old('short_description', $news->short_description) }}</textarea>
+                @error('short_description')<p class="admin-field-error" id="short_description-error">{{ $message }}</p>@enderror
             </div>
-            <div class="admin-form-actions"><button class="admin-button" type="submit"><x-admin.icon name="check" />{{ $news->exists ? 'Save Changes' : 'Save News' }}</button><button class="admin-button is-soft" type="button" data-preview-news><x-admin.icon name="eye" />Preview</button><a class="admin-cancel" href="{{ route('admin.news.index') }}">Cancel</a></div>
+            <div class="admin-field">
+                <label for="content">Full News Content <span class="admin-required">*</span></label>
+                <textarea id="content" name="content" rows="14" maxlength="200000" required placeholder="Write the full news article here" @class(['is-invalid'=>$errors->has('content')]) aria-describedby="content-help @error('content') content-error @enderror" @error('content') aria-invalid="true" @enderror>{{ old('content', $news->content) }}</textarea>
+                @error('content')<p class="admin-field-error" id="content-error">{{ $message }}</p>@enderror
+                <p class="admin-help" id="content-help">Use blank lines between paragraphs. For a section heading, start a new line with ## followed by the heading. HTML is not required.</p>
+            </div>
+            <div class="admin-form-actions"><button class="admin-button" type="submit"><x-admin.icon name="check" />{{ $news->exists ? 'Save Changes' : 'Save News' }}</button><button class="admin-button is-soft" type="submit" formaction="{{ route('admin.news.preview', $news->exists ? $news : []) }}" formtarget="_blank"><x-admin.icon name="eye" />Preview</button><a class="admin-cancel" href="{{ route('admin.news.index') }}">Cancel</a></div>
         </form>
     </section>
     <aside class="admin-info-stack" aria-label="Publishing guidance">
         <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="check" /></span>Publishing Tips</h2><ul class="admin-tips"><li><x-admin.icon name="check" />Use a short, clear headline that summarises the news.</li><li><x-admin.icon name="check" />Set the date to when the news was announced.</li><li><x-admin.icon name="check" />Use Preview to check how it looks before saving.</li><li><x-admin.icon name="check" />Saving publishes your news immediately on the public portal.</li></ul></section>
         <section class="admin-card admin-info-card"><h2><span class="admin-info-icon is-blue"><x-admin.icon name="image" /></span>Recommended Image Size</h2><strong class="admin-image-size">1200 × 630 px</strong><p>Landscape, 16:9 or similar. JPG, PNG or WebP, up to 10 MB. Keep key content away from the edges.</p></section>
-        <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="link" /></span>URL Note</h2><p>Paste the full link, including <strong>https://</strong>. Use a page that is publicly accessible so readers can open it without signing in.</p></section>
+        <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="link" /></span>Portal News</h2><p>Your article opens directly on this portal. Preview opens the full article in a new tab without publishing it.</p></section>
     </aside>
 </div>
 @endsection
-@push('dialogs')
-<dialog class="admin-dialog admin-preview-dialog" id="news-preview" aria-labelledby="preview-heading"><div class="admin-dialog-heading"><h2 id="preview-heading">News Preview</h2><button type="button" class="admin-icon-button" data-close-dialog aria-label="Close preview"><x-admin.icon name="close" /></button></div><p class="admin-help">Unsaved preview of your news card.</p><article class="admin-preview-card"><img alt="Selected news image" data-preview-image hidden><div><time data-preview-date></time><span class="admin-source-badge" data-preview-source hidden></span><h3 data-preview-title></h3><a class="admin-button is-soft" data-preview-link target="_blank" rel="noopener noreferrer" hidden>Open external URL <x-admin.icon name="external" /></a></div></article></dialog>
-@endpush

@@ -1,6 +1,5 @@
+import { createBus } from './bus.js';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ENTRANCE, entranceFrame } from './entrance.js';
 import { INTRO, introFrame } from './intro.js';
@@ -19,7 +18,7 @@ export async function startCar(host, motion) {
   wording.style.removeProperty('--mobility-text-opacity');
  };
  host.dataset.state = 'loading';
- let renderer, environment, scene, decoder, frame = 0, stopped = false;
+ let renderer, environment, scene, frame = 0, stopped = false;
  let resizeObserver, visibilityObserver, removalObserver, elapsed = 0, previous = 0, visible = true;
  const cleanups = [];
  const textures = new Set(), materials = new Set(), geometries = new Set();
@@ -39,7 +38,6 @@ export async function startCar(host, motion) {
   cancelAnimationFrame(frame);
   resizeObserver?.disconnect(); visibilityObserver?.disconnect(); removalObserver?.disconnect();
   cleanups.forEach(fn => fn());
-  decoder?.dispose();
   if (scene) track(scene);
   textures.forEach(t => t.dispose()); materials.forEach(m => m.dispose()); geometries.forEach(g => g.dispose());
   environment?.dispose();
@@ -76,28 +74,9 @@ export async function startCar(host, motion) {
   scene.add(new THREE.HemisphereLight(0xdff7ff,0x193957,1.2));
   const sun = new THREE.DirectionalLight(0xffffff,2); sun.position.set(3,5,4); scene.add(sun);
   const camera = new THREE.OrthographicCamera(-10,10,1.75,-1.75,.1,100);
-  camera.position.set(0,3,8); camera.lookAt(0,.5,0);
-  decoder = new DRACOLoader().setDecoderPath(host.dataset.decoder).setWorkerLimit(1);
-  const loader = new GLTFLoader().setDRACOLoader(decoder);
-  const gltf = await loader.loadAsync(host.dataset.model);
-  track(gltf.scene);
-  if (stopped || motion.matches || hero.dataset.mobilityEntrance !== 'pending') {
-   textures.forEach(t=>t.dispose()); materials.forEach(m=>m.dispose()); geometries.forEach(g=>g.dispose());
-   return;
-  }
-  const car = gltf.scene.children[0];
-  const body = new THREE.MeshPhysicalMaterial({color:new THREE.Color(getComputedStyle(host).getPropertyValue('--domain-accent').trim() || '#b10b41'),metalness:.7,roughness:.28,clearcoat:1,clearcoatRoughness:.15});
-  const white = new THREE.MeshStandardMaterial({color:0xf2f8ff,metalness:.75,roughness:.25});
-  const glass = new THREE.MeshPhysicalMaterial({color:0x163b53,metalness:.2,roughness:.1,clearcoat:1});
-  car.getObjectByName('body').material = body;
-  ['rim_fl','rim_fr','rim_rl','rim_rr','trim'].forEach(name=>{car.getObjectByName(name).material=white;});
-  car.getObjectByName('glass').material = glass;
-  const wheels = ['wheel_fl','wheel_fr','wheel_rl','wheel_rr'].map(name=>car.getObjectByName(name));
-  car.rotation.y = -Math.PI/2;
-  const bounds = new THREE.Box3().setFromObject(car);
-  car.position.y -= bounds.min.y;
-  const vehicle = new THREE.Group(); vehicle.add(car); scene.add(vehicle);
-  const carHalfLength=Math.max(Math.abs(bounds.min.x),Math.abs(bounds.max.x));
+  camera.position.set(0,.5,8); camera.lookAt(0,.5,0);
+  const {bus,halfLength:carHalfLength,update:updateBus}=createBus();
+  const vehicle = new THREE.Group(); vehicle.add(bus); scene.add(vehicle);
   let halfWidth=10, previewRect, introHalfHeight=1.6;
   function setView(width,height,halfHeight,allocate=false) {
    camera.top=halfHeight;camera.bottom=-halfHeight;
@@ -127,7 +106,7 @@ export async function startCar(host, motion) {
    vehicle.scale.setScalar(sample.scale);
    if(lastX!==null)wheelAngle-=(sample.x-lastX)/(ENTRANCE.wheelRadius*sample.scale);
    lastX=sample.x;
-   wheels.forEach(w=>{w.rotation.x=wheelAngle;});
+   updateBus(wheelAngle,elapsed);
    if(sample.textSettled) {
     if(hero.dataset.mobilityEntrance==='running')revealWording('settled');
    } else {
@@ -158,6 +137,7 @@ export async function startCar(host, motion) {
     intro.querySelector('.mobility-intro-copy').style.opacity=1-t;
     intro.querySelector('.mobility-intro-credit').style.opacity=1-t;
     hero.dataset.mobilityEntrance=t>0?'handoff':'intro';
+    updateBus(0,elapsed);
     renderer.render(scene,camera);
    } else {
     if(phase!=='hero') {
@@ -182,6 +162,6 @@ export async function startCar(host, motion) {
   host.dataset.state='running';resume();
  } catch(error) {
   stop('unavailable');
-  console.warn('Smart Mobility car animation unavailable; portal content is unchanged.', error);
+  console.warn('Smart Mobility bus animation unavailable; portal content is unchanged.', error);
  }
 }

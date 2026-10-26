@@ -10,4 +10,11 @@
 @media(max-width:440px){.admin-upload-grid{grid-template-columns:1fr}.admin-form-actions{gap:9px}.admin-button{padding:10px 15px;font-size:13px}.admin-form-actions>.admin-cancel{margin:0}.admin-editor{padding:24px 18px}h2{font-size:21px}.admin-intro{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.admin-source-badge{display:table;max-width:100%;margin-top:6px;padding:3px 9px;border:1px solid #c9e8eb;border-radius:20px;background:#e7f5f8;color:#136578;font-size:11px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.admin-source-badge[hidden]{display:none}
+.admin-domain-badge{display:table;max-width:100%;margin-top:6px;padding:3px 9px;border:1px solid #c9e8eb;border-radius:20px;background:#e7f5f8;color:#136578;font-size:11px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.admin-domain-badge[hidden]{display:none}
+
+/* Article text fields use the existing News form styling. */
+.admin-field textarea{display:block;width:100%;min-width:0;padding:12px 15px;border:1px solid #d7e2ef;border-radius:12px;background:#fff;color:var(--admin-navy);font:inherit;line-height:1.7;resize:vertical}
+.admin-field textarea:focus{border-color:#1c9eaf;outline:3px solid #1abcc5;outline-offset:3px}
+.admin-field textarea.is-invalid{border-color:#ff6975;background:#fff8f8}
+
+.admin-field select.is-invalid{border-color:#ff6975;background:#fff8f8}

@@ -1,0 +1,24 @@
+﻿html:has(.governance-logo-intro[open]) { overflow:hidden; scrollbar-gutter:stable; }
+.governance-logo-intro {
+ position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
+ margin:0; padding:0; border:0; overflow:hidden; background:transparent; color:#fff;
+ z-index:10000; font-family:Inter,sans-serif;
+}
+.governance-logo-intro::backdrop { background:transparent; }
+.governance-intro-backdrop {
+ position:absolute; inset:0; background:radial-gradient(ellipse at 50% 43%,#44659c30,transparent 60%),#071c328c;
+ -webkit-backdrop-filter:blur(9px) saturate(.8); backdrop-filter:blur(9px) saturate(.8);
+}
+.governance-intro-stage { position:absolute; inset:0; opacity:0; pointer-events:none; will-change:opacity; }
+.governance-intro-stage canvas { display:block; width:100%; height:100%; }
+.governance-intro-copy { position:absolute; top:67%; left:20px; right:20px; text-align:center; }
+.governance-intro-copy > span { display:block; font-size:10px; font-weight:600; letter-spacing:.2em; color:#d2e9ff; }
+.governance-intro-copy > strong { display:block; margin:12px 0 8px; font-size:clamp(24px,3vw,32px); font-weight:700; }
+.governance-intro-copy > p { margin:0; font-size:13px; color:#e2e9ee; }
+.governance-intro-skip { position:absolute; top:max(20px,env(safe-area-inset-top)); right:24px; padding:10px 16px; border:1px solid #ffffff60; border-radius:24px; background:#0c293f40; color:#fff; font:500 13px Inter,sans-serif; cursor:pointer; }
+.governance-intro-skip:focus-visible { outline:2px solid #c8eaff; outline-offset:4px; }
+@media(max-width:600px) { .governance-intro-skip { right:16px; } }
+@media(prefers-reduced-motion:reduce) {
+ .governance-logo-intro { display:none!important; }
+ html:has(.governance-logo-intro[open]) { overflow:initial; }
+}

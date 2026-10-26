@@ -109,6 +109,10 @@
       const panel = document.createElement('div');
       panel.className = main.className;
       panel.append(...main.childNodes);
+      // Keep the Domains scroll position behind the car, house and logo introductions.
+      panel.querySelectorAll('[data-domain-intro-background]').forEach(backdrop => {
+        backdrop.dataset.backgroundScroll = String(previousY);
+      });
       current.append(panel);
       domainContent.hidden = true;
       hero.hidden = true;

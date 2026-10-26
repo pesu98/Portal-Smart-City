@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Economy Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-economy.css'];
 $categories = ['Digital Economy', 'Business & Entrepreneurship', 'Innovation & Knowledge Economy'];
 $indicators = [
   ['Open Data City Services', 0, 'fa-database', 'Percentage of city service contracts that include an open data policy.'],
@@ -15,7 +15,7 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
 @section('content')
 
 <main class="governance-page domain-theme domain-economy domain-dashboard">
-  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
+  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero economy-hero">
     <img class="domain-hero-photo" src="{{ asset('images/smart%20economy.jpg?v=' . (filemtime(public_path('images/smart economy.jpg')))) }}" alt="" fetchpriority="high">
     <div class="container">
       @include('partials.breadcrumb', ['items' => [['Domains', 'domains.php'], ['Smart Economy', null]], 'includeHome' => false])
@@ -33,7 +33,7 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
           </div>
           <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
-
+        @include('partials.economy-hero-graph')
       </section>
 
     </div>
@@ -99,6 +99,15 @@ $domainLabel = 'Smart Economy';
   </div>
 </main>
 <script>
+  (() => {
+    const graph = document.querySelector('[data-economy-graph]');
+    if (!graph || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    graph.dataset.state = 'pending';
+    const fallback = setTimeout(() => { if (graph.dataset.state === 'pending') graph.dataset.state = 'complete'; }, 4500);
+    import("{{ asset('js/economy-hero-graph.js?v=' . filemtime(public_path('js/economy-hero-graph.js'))) }}")
+      .then(({ initializeEconomyGraph }) => { clearTimeout(fallback); initializeEconomyGraph(graph); })
+      .catch(() => { clearTimeout(fallback); graph.dataset.state = 'complete'; });
+  })();
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

@@ -46,7 +46,7 @@ class AdminDashboardTest extends TestCase
         $this->admin();
         $album = GalleryAlbum::create(['title' => 'Community event', 'album_date' => '2026-10-19']);
         foreach (range(1, 8) as $index) {
-            News::create(['title' => 'Article '.$index, 'news_date' => '2026-10-'.str_pad($index, 2, '0', STR_PAD_LEFT), 'image' => 'images/mbip.jpeg', 'url' => '']);
+            News::create(['title' => 'Article '.$index, 'news_date' => '2026-10-'.str_pad($index, 2, '0', STR_PAD_LEFT), 'image' => 'images/mbip.jpeg']);
             $image = new GalleryImage(['image_path' => 'images/mbip.jpeg', 'caption' => 'Photo '.$index, 'sort_order' => 9 - $index]);
             $image->created_at = now()->subDays(9 - $index);
             $album->images()->save($image);
@@ -69,7 +69,7 @@ class AdminDashboardTest extends TestCase
     {
         $this->admin();
         $title = '<script>alert("unsafe")</script>';
-        News::create(['title' => $title, 'news_date' => '2026-10-19', 'image' => 'images/mbip.jpeg', 'url' => '']);
+        News::create(['title' => $title, 'news_date' => '2026-10-19', 'image' => 'images/mbip.jpeg']);
         $album = GalleryAlbum::create(['title' => 'Album without caption', 'album_date' => '2026-10-19']);
         $album->images()->create(['image_path' => 'images/mbip.jpeg']);
         $this->get(route('admin.home'))->assertOk()->assertSee($title)

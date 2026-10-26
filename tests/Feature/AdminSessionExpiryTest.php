@@ -112,7 +112,7 @@ class AdminSessionExpiryTest extends TestCase
     public function test_expired_mutation_is_rejected_before_changing_data(): void
     {
         $this->login();
-        $news = News::create(['title' => 'Keep me', 'news_date' => '2026-10-16', 'image' => 'news/keep.jpg', 'url' => '']);
+        $news = News::create(['title' => 'Keep me', 'news_date' => '2026-10-16', 'image' => 'news/keep.jpg']);
         $this->travel(31)->minutes();
         $this->delete(route('admin.news.destroy', $news))->assertRedirect(route('login', ['expired' => 1]));
         $this->assertDatabaseHas('news', ['id' => $news->id]);

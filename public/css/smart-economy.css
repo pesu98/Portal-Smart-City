@@ -1,0 +1,39 @@
+/* Shared hero layout, with an unboxed data visual beside the existing copy. */
+.domain-economy .economy-hero {
+ --economy-graph-width:520px;
+ --economy-graph-offset-y:12px;
+ --economy-hero-gap:40px;
+}
+.domain-economy .economy-hero .governance-banner {
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+ align-items:center;gap:var(--economy-hero-gap);
+}
+.domain-economy .economy-hero .governance-banner-copy {width:100%;max-width:none;padding-right:0;min-width:0}
+.economy-graph {width:100%;max-width:var(--economy-graph-width);margin:var(--economy-graph-offset-y) 0 0 auto;min-width:0;color:#eaf6ff}
+.economy-graph figcaption {font:500 12px/1.6 Inter,sans-serif;letter-spacing:.025em;color:#d2e8f3;text-align:center;margin:0 0 4px}
+.economy-graph svg {display:block;width:100%;height:auto;overflow:visible}
+.economy-graph-line {fill:none;stroke:url(#economy-line-colour);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.economy-graph-baseline {fill:none;stroke:#bbdfed30;stroke-width:1}
+.economy-graph-guide {fill:none;stroke:#cae9f580;stroke-width:1;stroke-dasharray:2 5}
+.economy-graph-dot {fill:#0d3650;stroke:#7ce7d7;stroke-width:2.5}
+.economy-graph-halo {fill:#49ddc51a;stroke:#6ee2d655;stroke-width:1;transform-box:fill-box;transform-origin:center}
+.economy-graph-value {fill:#f4fbff;font:600 15px Inter,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#082e464d;stroke-width:3px;stroke-linejoin:round}
+.economy-graph-years {fill:#d6eaf5;font:500 13px Inter,sans-serif;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){
+ .economy-graph[data-state="pending"] .economy-graph-line {stroke-dashoffset:1}
+ .economy-graph[data-state="pending"] .economy-graph-point,
+ .economy-graph[data-state="running"] .economy-graph-point:not(.is-reached) {opacity:0}
+ .economy-graph[data-state="running"] .is-reached .economy-graph-value {animation:economy-value-arrive .45s cubic-bezier(.22,.75,.25,1) both}
+ .economy-graph[data-state="running"] .is-reached .economy-graph-dot,
+ .economy-graph[data-state="running"] .is-reached .economy-graph-guide {animation:economy-point-arrive .35s ease-out both}
+ .economy-graph[data-state="running"] .is-reached .economy-graph-halo {animation:economy-point-pulse .75s ease-out both}
+}
+@keyframes economy-value-arrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes economy-point-arrive {from{opacity:0}to{opacity:1}}
+@keyframes economy-point-pulse {0%{opacity:0;transform:scale(.5)}45%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:1100px){
+ .domain-economy .economy-hero .governance-banner {grid-template-columns:1fr;gap:24px}
+ .economy-graph {--economy-graph-offset-y:0px;margin-left:0}
+}
+@media(max-width:575px){.economy-graph-value{font-size:17px}.economy-graph-years{font-size:15px}.economy-graph figcaption{text-align:left;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.economy-graph *{animation:none!important}.economy-graph-line{stroke-dashoffset:0!important}.economy-graph-point{opacity:1!important}}

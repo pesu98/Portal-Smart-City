@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Bandar Pintar Iskandar Puteri';
 $activePage = 'home';
-$pageStyles = ['css/home-scroll-story.css', 'css/home-partners.css'];
+$pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-story.css', 'css/home-partners.css'];
 @endphp
 @section('content')
 

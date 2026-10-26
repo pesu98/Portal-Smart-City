@@ -6,12 +6,8 @@
     </div>
     <div class="news-content">
         <h3 class="news-title">
-            @if($story->external_url)
-                <a class="home-news-link" href="{{ $story->external_url }}" target="_blank" rel="noopener noreferrer">{{ $story->title }}<span class="visually-hidden"> (opens in a new tab)</span></a>
-            @else
-                {{ $story->title }}
-            @endif
+            <a class="home-news-link" href="{{ route('news.show', $story) }}">{{ $story->title }}</a>
         </h3>
-        <div class="news-bottom"><span>{{ $story->source }}</span>@if($story->external_url)<i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i>@endif</div>
+        <div class="news-bottom"><x-news-domain-tag :domain="$story->domain" /><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
     </div>
 </article>

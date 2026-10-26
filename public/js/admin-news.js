@@ -78,26 +78,6 @@
     input.files = event.dataTransfer.files;
     selectImage();
   });
-  form.querySelector('[data-preview-news]').addEventListener('click', () => {
-    const dialog = document.querySelector('#news-preview');
-    dialog.querySelector('[data-preview-title]').textContent = title.value.trim() || 'Your news headline';
-    const source = dialog.querySelector('[data-preview-source]');
-    source.textContent = form.querySelector('#source').value.trim();
-    source.hidden = !source.textContent;
-    dialog.querySelector('[data-preview-date]').textContent = form.querySelector('#news_date').value || 'News date';
-    const previewImage = dialog.querySelector('[data-preview-image]');
-    previewImage.hidden = card.hidden;
-    if (!card.hidden) previewImage.src = image.src;
-    else previewImage.removeAttribute('src');
-    const link = dialog.querySelector('[data-preview-link]');
-    link.hidden = true;
-    link.removeAttribute('href');
-    try {
-      const url = new URL(form.querySelector('#url').value);
-      if (['http:', 'https:'].includes(url.protocol)) { link.href = url.href; link.hidden = false; }
-    } catch (_) {}
-    dialog.showModal();
-  });
   document.querySelector('[data-error-summary]')?.focus();
   window.addEventListener('pagehide', () => { if (objectUrl) URL.revokeObjectURL(objectUrl); });
 })();

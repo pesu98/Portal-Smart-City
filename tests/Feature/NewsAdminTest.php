@@ -33,13 +33,13 @@ class NewsAdminTest extends TestCase
         Storage::disk('public')->put('news/current.jpg', 'test image content');
         return News::create(array_merge([
             'title' => 'Smart city update', 'news_date' => '2026-10-14',
-            'image' => 'news/current.jpg', 'url' => 'https://example.com/news',
+            'image' => 'news/current.jpg', 'domain' => 'mobility',
         ], $attributes));
     }
 
     private function fields(array $attributes = []): array
     {
-        return array_merge(['title' => 'Community news', 'news_date' => '2026-10-14', 'url' => 'https://example.com/article'], $attributes);
+        return array_merge(['content' => 'Full portal article.', 'short_description' => 'Article introduction.', 'title' => 'Community news', 'news_date' => '2026-10-14', 'domain' => 'mobility'], $attributes);
     }
 
     public function test_admin_routes_require_sign_in(): void
@@ -73,9 +73,11 @@ class NewsAdminTest extends TestCase
             ->assertRedirect(route('admin.news.index'))->assertSessionHas('success')->assertSessionHasNoErrors();
         $news = News::sole();
         $this->assertStringStartsWith('news/', $news->image);
-        $this->assertSame('https://example.com/article', $news->url);
+        $this->assertSame('mobility', $news->domain);
+        $this->assertSame('Full portal article.', $news->content);
+        $this->assertSame('Article introduction.', $news->short_description);
         Storage::disk('public')->assertExists($news->image);
-        $this->get('/news')->assertOk()->assertSee('Community news')->assertSee($news->image_url)->assertSee('href="https://example.com/article"', false)->assertSee('rel="noopener noreferrer"', false);
+        $this->get('/news')->assertOk()->assertSee('Community news')->assertSee($news->image_url)->assertSee('href="'.route('news.show', $news).'"', false)->assertSee('Article introduction.');
     }
 
     public static function invalidFields(): array
@@ -85,10 +87,8 @@ class NewsAdminTest extends TestCase
             'long title' => ['title', str_repeat('A', 121)],
             'missing date' => ['news_date', ''],
             'invalid date' => ['news_date', '2026-02-30'],
-            'missing protocol' => ['url', 'www.example.com/news'],
-            'javascript URL' => ['url', 'javascript:alert(1)'],
-            'FTP URL' => ['url', 'ftp://example.com/news'],
-            'too long URL' => ['url', 'https://example.com/'.str_repeat('a', 250)],
+            'missing content' => ['content', ''],
+            'long description' => ['short_description', str_repeat('a', 2001)],
         ];
     }
 
@@ -117,35 +117,34 @@ class NewsAdminTest extends TestCase
         $this->assertSame([], Storage::disk('public')->allFiles('news'));
     }
 
-    public function test_source_is_saved_displayed_updated_and_can_be_cleared(): void
+    public function test_domain_is_saved_displayed_updated_and_required(): void
     {
         $this->signIn();
         $this->post(route('admin.news.store'), $this->fields([
-            'source' => 'The Star', 'image' => UploadedFile::fake()->image('source.jpg'),
+            'domain' => 'mobility', 'image' => UploadedFile::fake()->image('domain.jpg'),
         ]))->assertSessionHasNoErrors()->assertRedirect(route('admin.news.index'));
         $news = News::firstOrFail();
-        $this->assertSame('The Star', $news->source);
-        $this->get(route('admin.news.edit', $news))->assertSee('value="The Star"', false);
-        $this->get(route('admin.news.index'))->assertSee('The Star');
+        $this->assertSame('mobility', $news->domain);
+        $this->get(route('admin.news.edit', $news))->assertSee('value="mobility" selected', false)->assertDontSee('External URL')->assertDontSee('for="source"', false);
+        $this->get(route('admin.news.index'))->assertSee('Smart Mobility');
         $response = $this->get(route('news'))->assertOk();
-        $this->assertSame(3, substr_count($response->getContent(), 'aria-label="Source: The Star"'));
-        $this->put(route('admin.news.update', $news), $this->fields(['source' => 'Berita Harian']))->assertSessionHasNoErrors();
-        $this->assertSame('Berita Harian', $news->fresh()->source);
-        $this->put(route('admin.news.update', $news), $this->fields(['source' => '']))->assertSessionHasNoErrors();
-        $this->assertNull($news->fresh()->source);
-        $this->get(route('news'))->assertOk()->assertDontSee('aria-label="Source:', false);
+        $this->assertSame(3, substr_count($response->getContent(), 'aria-label="Domain: Smart Mobility"'));
+        $this->put(route('admin.news.update', $news), $this->fields(['domain' => 'living']))->assertSessionHasNoErrors();
+        $this->assertSame('living', $news->fresh()->domain);
+        $this->get(route('news.show', $news))->assertSee('Domain: Smart Living');
+        $this->put(route('admin.news.update', $news), $this->fields(['domain' => '']))->assertSessionHasErrors('domain');
+        $this->assertSame('living', $news->fresh()->domain);
     }
 
-    public function test_source_validation_preserves_input_and_public_badges_escape_html(): void
+    public function test_invalid_domain_is_rejected_and_input_is_preserved(): void
     {
         $this->signIn();
         $news = $this->article();
-        $source = str_repeat('s', 101);
-        $this->from(route('admin.news.edit', $news))->put(route('admin.news.update', $news), $this->fields(['source' => $source]))
-            ->assertSessionHasErrors('source')->assertSessionHasInput('source', $source);
-        $news->update(['source' => '<script>alert(1)</script>']);
-        $this->get(route('news'))->assertOk()->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
-            ->assertDontSee('<script>alert(1)</script>', false);
+        foreach (['unknown', '<script>alert(1)</script>'] as $domain) {
+            $this->from(route('admin.news.edit', $news))->put(route('admin.news.update', $news), $this->fields(['domain' => $domain]))
+                ->assertSessionHasErrors('domain')->assertSessionHasInput('domain', $domain);
+        }
+        $this->assertSame('mobility', $news->fresh()->domain);
     }
 
     public function test_ten_mb_image_is_accepted_on_create_and_replacement(): void
@@ -162,15 +161,15 @@ class NewsAdminTest extends TestCase
         Storage::disk('public')->assertExists($news->fresh()->image);
     }
 
-    public function test_jpg_png_and_webp_uploads_are_accepted_and_url_is_optional(): void
+    public function test_jpg_png_and_webp_uploads_are_accepted(): void
     {
         $this->signIn();
         foreach (['jpg', 'png', 'webp'] as $extension) {
-            $this->post('/admin/news', $this->fields(['url' => '', 'image' => UploadedFile::fake()->image('city.'.$extension)]))->assertSessionHasNoErrors()->assertRedirect(route('admin.news.index'));
+            $this->post('/admin/news', $this->fields(['image' => UploadedFile::fake()->image('city.'.$extension)]))->assertSessionHasNoErrors()->assertRedirect(route('admin.news.index'));
         }
         $this->assertDatabaseCount('news', 3);
         foreach (News::all() as $news) {
-            $this->assertSame('', $news->url);
+            $this->assertSame('mobility', $news->domain);
             Storage::disk('public')->assertExists($news->image);
         }
     }
@@ -179,9 +178,9 @@ class NewsAdminTest extends TestCase
     {
         $this->signIn();
         $news = $this->article();
-        $this->put(route('admin.news.update', $news), $this->fields(['url' => '']))->assertRedirect(route('admin.news.index'))->assertSessionHas('success');
+        $this->put(route('admin.news.update', $news), $this->fields())->assertRedirect(route('admin.news.index'))->assertSessionHas('success');
         $this->assertSame('Community news', $news->fresh()->title);
-        $this->assertSame('', $news->fresh()->url);
+        $this->assertSame('mobility', $news->fresh()->domain);
         $this->assertSame('news/current.jpg', $news->fresh()->image);
         Storage::disk('public')->assertExists('news/current.jpg');
         $this->put(route('admin.news.update', $news), $this->fields(['image' => UploadedFile::fake()->image('replacement.webp')]))->assertSessionHasNoErrors();
@@ -236,10 +235,11 @@ class NewsAdminTest extends TestCase
     public function test_public_news_sorts_by_date_escapes_content_and_omits_unsafe_links(): void
     {
         $old = $this->article(['title' => 'Old announcement', 'news_date' => '2024-01-01']);
-        $new = $this->article(['title' => '<script>alert("news")</script>', 'news_date' => '2026-10-14', 'url' => 'javascript:alert(1)']);
+        $new = $this->article(['title' => '<script>alert("news")</script>', 'news_date' => '2026-10-14']);
         $html = $this->get('/news')->assertOk()->assertSeeInOrder([$new->title, $old->title])->assertDontSee('href="javascript:', false)->getContent();
         $this->assertStringNotContainsString('<script>alert("news")</script>', $html);
-        $this->assertStringContainsString('target="_blank" rel="noopener noreferrer"', $html);
+        $this->assertStringContainsString('href="'.route('news.show', $new).'"', $html);
+        $this->assertStringNotContainsString('href="https://example.com/news"', $html);
         $this->get('/news.php')->assertRedirect(route('news'));
     }
 

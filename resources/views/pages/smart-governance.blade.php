@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Governance Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-governance.css', 'css/domain-intro-background.css'];
 $categories = ['Digital Government', 'Open Data & Planning', 'City Management'];
 $indicators = [
   ['Online Municipal Services', 0, 'fa-laptop', 'Access to municipal services through digital channels.'],
@@ -19,7 +19,17 @@ $initiatives = [['Iskandar Puteri Command and Control Centre', 'fa-display', 'Br
 @section('content')
 
 <main class="governance-page domain-theme domain-governance domain-dashboard">
-  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
+  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero" data-governance-entrance="pending">
+    <dialog class="governance-logo-intro" data-governance-intro data-logo="{{ asset('images/majujohor.png') }}" aria-label="Smart Governance introduction">
+      @include('partials.domain-intro-background', ['backdropClass' => 'governance-intro-backdrop'])
+      <div class="governance-intro-stage" data-governance-logo-stage aria-hidden="true"></div>
+      <div class="governance-intro-copy" role="status">
+        <span>SMART CITY ISKANDAR PUTERI</span>
+        <strong>Smart Governance</strong>
+        <p>Opening connected governance.</p>
+      </div>
+      <button type="button" class="governance-intro-skip" autofocus>Skip intro <span aria-hidden="true">&rarr;</span></button>
+    </dialog>
     <img class="domain-hero-photo" src="{{ asset('images/smart%20governance.webp?v=' . (filemtime(public_path('images/smart governance.webp')))) }}" alt="" fetchpriority="high">
     <div class="container">
       @include('partials.breadcrumb', ['items' => [['Domains', 'domains.php'], ['Smart Governance', null]], 'includeHome' => false])
@@ -103,6 +113,53 @@ $domainLabel = 'Smart Governance';
   </div>
 </main>
 <script>
+
+  (() => {
+    const hero = document.querySelector('[data-governance-entrance]');
+    const dialog = hero?.querySelector('[data-governance-intro]');
+    if (!dialog || hero.dataset.governanceEntrance !== 'pending') return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !dialog.showModal) { hero.dataset.governanceEntrance = 'fallback'; return; }
+    const listeners = new AbortController();
+    let stopped = false, watchdog;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); listeners.abort(); removal.disconnect();
+      hero.dataset.governanceEntrance = state;
+      dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = hero.querySelector('h1');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll:true });
+      }
+    }
+    dialog.querySelector('.governance-intro-skip').addEventListener('click', () => finish('skipped'), { signal:listeners.signal });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        dialog.querySelector('.governance-intro-skip').focus();
+      }
+    }, { signal:listeners.signal });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish('complete'), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 8000);
+    import("{{ asset('js/domain-intro-background.js') }}?v={{ filemtime(public_path('js/domain-intro-background.js')) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/governance-logo/governance-logo.js') }}?v={{ filemtime(public_path('js/governance-logo/governance-logo.js')) }}"))
+      .then(module => {
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog);
+        // Release the page even if a device cannot finish rendering the intro.
+        watchdog = setTimeout(() => finish('fallback'), 15000);
+        module.startGovernanceLogo(dialog, finish);
+      }).catch(() => finish('fallback'));
+  })();
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

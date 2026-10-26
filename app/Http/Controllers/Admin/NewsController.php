@@ -39,7 +39,7 @@ class NewsController extends Controller
     {
         $path = $this->storeImage($request);
         try {
-            DB::transaction(fn () => News::create([...$request->safe()->except('image'), 'url' => $request->input('url') ?? '', 'image' => $path]));
+            DB::transaction(fn () => News::create([...$request->safe()->except('image'), 'image' => $path]));
         } catch (Throwable $exception) {
             Storage::disk('public')->delete($path);
             throw $exception;
@@ -60,7 +60,7 @@ class NewsController extends Controller
             $oldImage = DB::transaction(function () use ($news, $request, $path) {
                 $record = News::lockForUpdate()->findOrFail($news->id);
                 $old = $record->image;
-                $record->fill([...$request->safe()->except('image'), 'url' => $request->input('url') ?? '']);
+                $record->fill($request->safe()->except('image'));
                 if ($path !== null) $record->image = $path;
                 $record->save();
                 return $old;
@@ -72,6 +72,21 @@ class NewsController extends Controller
         if ($path !== null) $this->removeUnusedImage($oldImage);
 
         return redirect()->route('admin.news.index')->with('success', 'News updated successfully.');
+    }
+
+    public function preview(NewsRequest $request, ?News $news = null): \Illuminate\Http\Response
+    {
+        // Render unsaved input using the public article template without writing files or records.
+        $article = new News($request->safe()->except('image'));
+        $previewImage = $news?->image_url;
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $previewImage = 'data:'.$file->getMimeType().';base64,'.base64_encode($file->get());
+        }
+
+        return response()->view('pages.news-show', [
+            'news' => $article, 'isPreview' => true, 'previewImage' => $previewImage,
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function destroy(News $news): RedirectResponse

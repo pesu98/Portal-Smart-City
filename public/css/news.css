@@ -714,7 +714,23 @@
 [data-bs-theme="dark"] .news-side-item:hover {
     background: #20495b
 }
-.news-source-badge{display:table;max-width:100%;margin:7px 0;padding:3px 9px;border:1px solid #16a6b32e;border-radius:20px;background:#e7f5f8;color:#136578;font-size:11px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
 .news-tile-meta{min-width:0}
-.news-tile .news-source-badge{color:#fff;background:#083950c9;border-color:#ffffff50}
-[data-bs-theme="dark"] .news-source-badge{background:#163e50;color:#a3e6ed;border-color:#4e8b98}
+
+/* Keep the existing image-card layout; add an excerpt and internal read-more label. */
+.news-tile h3{margin-top:auto;padding-bottom:12px}
+.news-tile-description{margin:0 20px 12px;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#edf7ff}
+.news-tile-read-more{padding:0 20px 20px;font-size:13px;font-weight:700}
+.news-tile-read-more i{margin-left:6px}
+.news-article{padding-top:48px;padding-bottom:55px}
+.news-article-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--news-muted);margin-bottom:30px;overflow-wrap:anywhere}
+.news-article-breadcrumb a:hover{text-decoration:underline}
+.news-article-heading{max-width:960px;margin-bottom:28px}
+.news-article-heading h1{font-size:clamp(30px,4vw,52px);line-height:1.18;letter-spacing:-.035em;overflow-wrap:anywhere;margin-bottom:20px}
+.news-article-heading time{font-size:14px;color:var(--news-muted);margin-right:12px}
+.news-article-image{width:100%;max-height:650px;object-fit:contain;background:var(--news-surface);border-radius:16px;margin-bottom:32px}
+.news-article-body{max-width:860px;margin-inline:auto;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.news-article-intro{font-size:19px;font-weight:500;color:var(--news-muted);margin-bottom:24px}
+.news-article-paragraph{white-space:pre-wrap;margin-bottom:24px}
+.news-article-body .news-button{margin-top:20px}
+.news-article-preview{padding:12px 18px;border:1px solid var(--news-border);border-radius:10px;background:var(--news-surface)}
+@media(max-width:575px){.news-article{padding-top:28px}.news-article-body{font-size:16px}.news-article-image{border-radius:10px}}

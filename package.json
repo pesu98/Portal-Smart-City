@@ -5,7 +5,9 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "build:home-car": "node scripts/build-home-car.mjs"
+        "build:home-car": "node scripts/build-home-car.mjs",
+        "build:living-house": "vite build --config vite.living-house.config.js",
+        "build:governance-logo": "vite build --config vite.governance-logo.config.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

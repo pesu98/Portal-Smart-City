@@ -70,12 +70,10 @@ html:has(.mobility-car-intro[open]) { overflow:hidden; }
 .mobility-car-intro::backdrop { background:transparent; }
 .mobility-intro-backdrop {
  position:absolute; inset:0;
- background:radial-gradient(ellipse at 50% 48%,#73143570,transparent 52%),linear-gradient(135deg,#071c32,#0a2940 62%,#113747);
-}
-.mobility-intro-backdrop::after {
- content:""; position:absolute; inset:0; opacity:.1;
- background-image:linear-gradient(#ffffff25 1px,transparent 1px),linear-gradient(90deg,#ffffff25 1px,transparent 1px);
- background-size:54px 54px;
+ /* Blur the actual page underneath; keep the car canvas and controls sharp. */
+ background:radial-gradient(ellipse at 50% 48%,#73143524,transparent 58%),#071c3266;
+ -webkit-backdrop-filter:blur(9px) saturate(.8);
+ backdrop-filter:blur(9px) saturate(.8);
 }
 .mobility-intro-stage { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; will-change:transform,opacity; }
 .mobility-intro-stage canvas { display:block; width:100%; height:100%; }

@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Living Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-living.css', 'css/domain-intro-background.css'];
 $categories = ['Health', 'Housing', 'Recreation', 'Safety', 'Sports & Recreation'];
 $indicators = [
   ['Online Unified Health File', 0, 'fa-file-medical', 'Percentage of the population with an online unified health file accessible to healthcare providers.'],
@@ -31,7 +31,17 @@ $initiatives = [
 @section('content')
 
 <main class="governance-page domain-theme domain-living domain-dashboard">
-  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
+  <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero" data-living-entrance="pending">
+    <dialog class="living-house-intro" data-living-intro aria-label="Smart Living introduction">
+      @include('partials.domain-intro-background', ['backdropClass' => 'living-intro-backdrop'])
+      <div class="living-intro-stage" data-living-house-stage aria-hidden="true"></div>
+      <div class="living-intro-copy" role="status">
+        <span>SMART CITY ISKANDAR PUTERI</span>
+        <strong>Smart Living</strong>
+        <p>Opening the door to smarter living.</p>
+      </div>
+      <button type="button" class="living-intro-skip" autofocus>Skip intro <span aria-hidden="true">&rarr;</span></button>
+    </dialog>
     <img class="domain-hero-photo" src="{{ asset('images/smart%20living.jpeg?v=' . (filemtime(public_path('images/smart living.jpeg')))) }}" alt="" fetchpriority="high">
     <div class="container">
       @include('partials.breadcrumb', ['items' => [['Domains', 'domains.php'], ['Smart Living', null]], 'includeHome' => false])
@@ -116,6 +126,53 @@ $domainLabel = 'Smart Living';
   </div>
 </main>
 <script>
+
+  (() => {
+    const hero = document.querySelector('[data-living-entrance]');
+    const dialog = hero?.querySelector('[data-living-intro]');
+    if (!dialog || hero.dataset.livingEntrance !== 'pending') return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !dialog.showModal) { hero.dataset.livingEntrance = 'fallback'; return; }
+    const listeners = new AbortController();
+    let stopped = false, watchdog;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); listeners.abort(); removal.disconnect();
+      hero.dataset.livingEntrance = state;
+      dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = hero.querySelector('h1');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll:true });
+      }
+    }
+    dialog.querySelector('.living-intro-skip').addEventListener('click', () => finish('skipped'), { signal:listeners.signal });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        dialog.querySelector('.living-intro-skip').focus();
+      }
+    }, { signal:listeners.signal });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish('complete'), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 8000);
+    import("{{ asset('js/domain-intro-background.js') }}?v={{ filemtime(public_path('js/domain-intro-background.js')) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/living-house/living-house.js') }}?v={{ filemtime(public_path('js/living-house/living-house.js')) }}"))
+      .then(module => {
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog);
+        // Release the page even if a device cannot finish rendering the intro.
+        watchdog = setTimeout(() => finish('fallback'), 15000);
+        module.startLivingHouse(dialog, finish);
+      }).catch(() => finish('fallback'));
+  })();
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

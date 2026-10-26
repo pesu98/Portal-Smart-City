@@ -1,0 +1,15 @@
+﻿/* A non-interactive Domains preview stays behind all three domain introductions. */
+dialog .domain-intro-backdrop {
+ overflow:hidden; background:#16354c;
+ -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.domain-intro-background-frame {
+ position:absolute; inset:-15px; width:calc(100% + 30px); height:calc(100% + 30px);
+ border:0; pointer-events:none; filter:blur(9px) saturate(.8);
+ opacity:0;
+}
+.domain-intro-backdrop[data-ready] .domain-intro-background-frame { opacity:1; }
+.domain-intro-backdrop::after {
+ content:""; position:absolute; inset:0; pointer-events:none;
+ background:linear-gradient(135deg,#071c3266,#071c3280);
+}

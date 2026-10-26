@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Storage;
 
 class News extends Model
 {
+    public const DOMAINS = [
+        'governance' => 'Smart Governance',
+        'economy' => 'Smart Economy',
+        'living' => 'Smart Living',
+        'people' => 'Smart People',
+        'mobility' => 'Smart Mobility',
+        'environment' => 'Smart Environment',
+        'infrastructure' => 'Smart Infrastructure',
+    ];
+
     public function getImageUrlAttribute(): string
     {
         // Existing portal assets can still be referenced without copying or deleting them.
@@ -15,22 +25,48 @@ class News extends Model
             : Storage::disk('public')->url($this->image);
     }
 
-    public function getExternalUrlAttribute(): ?string
+    public function getDomainLabelAttribute(): ?string
     {
-        $url = $this->url;
-        return is_string($url) && filter_var($url, FILTER_VALIDATE_URL)
-            && in_array(strtolower(parse_url($url, PHP_URL_SCHEME) ?? ''), ['http', 'https'], true)
-            ? $url : null;
+        return self::DOMAINS[$this->domain] ?? null;
+    }
+
+    public function getContentBlocksAttribute(): array
+    {
+        $blocks = [];
+        $paragraph = [];
+        $flush = function () use (&$blocks, &$paragraph) {
+            if ($paragraph !== []) $blocks[] = ['type' => 'paragraph', 'text' => implode("\n", $paragraph)];
+            $paragraph = [];
+        };
+        foreach (preg_split('/\R/u', trim($this->content ?? '')) as $line) {
+            if (preg_match('/^#{2,3}\s+(.+)$/u', trim($line), $heading)) {
+                $flush();
+                $blocks[] = ['type' => 'heading', 'text' => $heading[1]];
+            } elseif (trim($line) === '') {
+                $flush();
+            } else {
+                $paragraph[] = $line;
+            }
+        }
+        $flush();
+        return $blocks;
+    }
+
+    public function getReadingMinutesAttribute(): int
+    {
+        $words = preg_split('/\s+/u', trim(($this->short_description ?? '').' '.($this->content ?? '')), -1, PREG_SPLIT_NO_EMPTY);
+        return max(1, (int) ceil(count($words) / 200));
     }
 
     protected $table = 'news';
 
     protected $fillable = [
         'title',
-        'source',
+        'short_description',
+        'content',
+        'domain',
         'news_date',
         'image',
-        'url',
     ];
 
     protected function casts(): array

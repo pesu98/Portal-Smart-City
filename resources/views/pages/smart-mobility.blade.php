@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Mobility Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-mobility.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-mobility.css', 'css/domain-intro-background.css'];
 $categories = ['Smart Parking', 'Electric Mobility', 'Active & Sustainable Mobility', 'Intelligent Transportation'];
 $indicators = [
 ['Digital Parking Payment', 0, 'fa-mobile-screen-button', 'Availability of electronic parking payment services.'],
@@ -38,7 +38,7 @@ $initiatives = [
 <main class="governance-page domain-theme domain-mobility domain-dashboard mobility-dashboard">
   <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero mobility-photo-hero" data-mobility-entrance="pending">
     <dialog class="mobility-car-intro" data-mobility-intro open aria-label="Smart Mobility introduction">
-      <div class="mobility-intro-backdrop" aria-hidden="true"></div>
+      @include('partials.domain-intro-background', ['backdropClass' => 'mobility-intro-backdrop'])
       <div class="mobility-intro-stage" data-mobility-intro-stage aria-hidden="true"></div>
       <div class="mobility-intro-copy" role="status">
         <span>SMART CITY ISKANDAR PUTERI</span>
@@ -46,7 +46,7 @@ $initiatives = [
         <p>Preparing your journey&hellip;</p>
       </div>
       <button type="button" class="mobility-intro-skip">Skip intro <span aria-hidden="true">&rarr;</span></button>
-      <small class="mobility-intro-credit"><a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Car: vicent091036</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
+      <small class="mobility-intro-credit">Bas Muafakat Johor</small>
     </dialog>
     <img class="domain-hero-photo mobility-hero-photo" src="{{ asset('images/smart%20mobility.jpg?v=' . (filemtime(public_path('images/smart mobility.jpg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -72,8 +72,8 @@ $initiatives = [
       </section>
 
     </div>
-    <div class="mobility-car-track" data-mobility-car data-model="{{ asset('models/home-car/car.glb') }}" data-decoder="{{ asset('vendor/draco/') }}/" aria-hidden="true"></div>
-    <small class="mobility-car-credit" title="Ferrari 458 Italia; adapted with Smart Mobility maroon paint"><a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Car: vicent091036</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
+    <div class="mobility-car-track" data-mobility-car aria-hidden="true"></div>
+    <small class="mobility-car-credit">Bas Muafakat Johor</small>
   </div>
   <div class="container">
     <section class="governance-explorer" aria-labelledby="indicators-title">
@@ -178,7 +178,9 @@ $initiatives = [
     motion.addEventListener('change', motionChanged);
     intro.addEventListener('close', () => motion.removeEventListener('change', motionChanged), { once:true });
     setTimeout(() => { if (hero.dataset.mobilityEntrance === 'pending') fallback(); }, 8000);
-    import("{{ asset('js/home-car/home-car.js') }}?v={{ filemtime(public_path('js/home-car/home-car.js')) }}")
+    import("{{ asset('js/domain-intro-background.js') }}?v={{ filemtime(public_path('js/domain-intro-background.js')) }}")
+      .then(module => module.prepareDomainIntroBackground(intro))
+      .then(() => import("{{ asset('js/home-car/home-car.js') }}?v={{ filemtime(public_path('js/home-car/home-car.js')) }}"))
       .then(module => module.initializeMobilityCar())
       .catch(fallback);
   })();

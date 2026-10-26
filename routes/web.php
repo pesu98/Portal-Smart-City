@@ -33,6 +33,7 @@ Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy']
 Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
 Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
 Route::get('/news', [PublicNewsController::class, 'index'])->name('news');
+Route::get('/news/{news}', [PublicNewsController::class, 'show'])->whereNumber('news')->name('news.show');
 Route::get('/news.php', [PortalController::class, 'legacy'])->defaults('page', 'news');
 Route::get('/parkmax', [PortalController::class, 'show'])->defaults('page', 'parkmax')->name('parkmax');
 Route::get('/parkmax.php', [PortalController::class, 'legacy'])->defaults('page', 'parkmax');
@@ -61,6 +62,7 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::
     Route::post('/session/activity', [SessionController::class, 'status'])->middleware('throttle:30,1')->name('session.activity');
     Route::get('/', [DashboardController::class, 'index'])->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+    Route::match(['post', 'put'], 'news/preview/{news?}', [NewsController::class, 'preview'])->whereNumber('news')->name('news.preview');
     Route::resource('news', NewsController::class)->except('show');
     Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');
     Route::get('gallery/{album}/images', [GalleryImageController::class, 'index'])->name('gallery.images.index');
