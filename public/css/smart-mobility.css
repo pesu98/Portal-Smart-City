@@ -81,8 +81,6 @@ html:has(.mobility-car-intro[open]) { overflow:hidden; }
 .mobility-intro-copy > span { display:block; font-size:10px; letter-spacing:.2em; color:#e3a1b9; }
 .mobility-intro-copy > strong { display:block; margin:12px 0 8px; font-size:clamp(22px,3vw,32px); font-weight:700; }
 .mobility-intro-copy > p { margin:0; font-size:13px; color:#c3cfdb; }
-.mobility-intro-skip { position:absolute; top:max(20px,env(safe-area-inset-top)); right:24px; padding:10px 16px; border:1px solid #ffffff50; border-radius:24px; background:#ffffff0c; color:#fff; font:500 13px Inter,sans-serif; cursor:pointer; }
-.mobility-intro-skip:focus-visible { outline:2px solid #eb7da2; outline-offset:4px; }
 .mobility-intro-credit { position:absolute; bottom:14px; right:20px; font-size:10px; color:#b3c3d2; }
 .mobility-intro-credit a { color:inherit; }
 @media(prefers-reduced-motion:no-preference) {

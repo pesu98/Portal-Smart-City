@@ -40,7 +40,7 @@ $initiatives = [
         <strong>Smart Living</strong>
         <p>Opening the door to smarter living.</p>
       </div>
-      <button type="button" class="living-intro-skip" autofocus>Skip intro <span aria-hidden="true">&rarr;</span></button>
+
     </dialog>
     <img class="domain-hero-photo" src="{{ asset('images/smart%20living.jpeg?v=' . (filemtime(public_path('images/smart living.jpeg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -148,13 +148,7 @@ $domainLabel = 'Smart Living';
         heading?.focus({ preventScroll:true });
       }
     }
-    dialog.querySelector('.living-intro-skip').addEventListener('click', () => finish('skipped'), { signal:listeners.signal });
-    dialog.addEventListener('keydown', event => {
-      if (event.key === 'Tab') {
-        event.preventDefault();
-        dialog.querySelector('.living-intro-skip').focus();
-      }
-    }, { signal:listeners.signal });
+
     dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
     dialog.addEventListener('close', () => finish('complete'), { signal:listeners.signal });
     motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });

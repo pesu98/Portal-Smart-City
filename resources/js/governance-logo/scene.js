@@ -103,8 +103,8 @@ export async function startGovernanceLogo(dialog,finish) {
    key.position.x=-3+state.reveal*5;
    sheen.value=(elapsed-700)/1300*1.8-.4;
    stage.style.opacity=state.reveal;
-   dialog.querySelector('.governance-intro-backdrop').style.opacity=1-state.exit;
-   dialog.querySelector('.governance-intro-copy').style.opacity=1-Math.min(1,state.split*3);
+   dialog.style.opacity=1-state.exit;
+   dialog.querySelector('.governance-intro-copy').style.opacity=state.reveal;
    dialog.dataset.phase=state.split>0?'opening':'assembled';
    hero.dataset.governanceEntrance=state.split>0?'opening':'intro';
    renderer.render(scene,camera);

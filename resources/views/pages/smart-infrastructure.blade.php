@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Infrastructure Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-infrastructure.css', 'css/domain-intro-background.css'];
 $categories = ['Digital Connectivity', 'Intelligent Urban Infrastructure', 'Asset Management', 'Integrated City Systems'];
 $indicators = [
   ['Broadband Connectivity Coverage', 0, 'fa-wifi', 'Availability of broadband connections across the city.'],
@@ -25,6 +25,19 @@ $initiatives = [
 @section('content')
 
 <main class="governance-page domain-theme domain-infrastructure domain-dashboard">
+  <dialog class="infrastructure-intro" data-infrastructure-intro aria-labelledby="infrastructure-intro-title">
+    @include('partials.domain-intro-background', ['backdropClass' => 'infrastructure-intro-backdrop'])
+    <div class="infrastructure-intro-stage" aria-hidden="true">
+      <div class="infrastructure-building">
+        @for($panel = 0; $panel < 9; $panel++)
+          <img class="infrastructure-building-panel" data-building-panel="{{ $panel }}" style="clip-path:inset({{ intdiv($panel, 3) * 100 / 3 }}% {{ (2 - $panel % 3) * 100 / 3 }}% {{ (2 - intdiv($panel, 3)) * 100 / 3 }}% {{ ($panel % 3) * 100 / 3 }}%)" src="{{ asset('images/building-cutout.png') }}" width="1832" height="858" alt="" draggable="false">
+        @endfor
+        <img class="infrastructure-building-complete" src="{{ asset('images/building-cutout.png') }}" width="1832" height="858" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="infrastructure-intro-copy"><span>SMART CITY ISKANDAR PUTERI</span><strong id="infrastructure-intro-title">Smart Infrastructure</strong><p>Building a connected city.</p></div>
+
+  </dialog>
   <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
     <img class="domain-hero-photo" src="{{ asset('images/smart%20infrastructure.jpeg?v=' . (filemtime(public_path('images/smart infrastructure.jpeg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -112,6 +125,43 @@ $domainLabel = 'Smart Infrastructure';
   </div>
 </main>
 <script>
+  (() => {
+    const dialog = document.querySelector('[data-infrastructure-intro]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!dialog || dialog.dataset.initialized || motion.matches || !dialog.showModal) return;
+    dialog.dataset.initialized = 'true';
+    const listeners = new AbortController();
+    let stopped = false, watchdog;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); listeners.abort(); removal.disconnect(); dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = dialog.closest('.domain-infrastructure').querySelector('h1');
+        heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll:true });
+      }
+    }
+
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish(), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 10000);
+    import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/infrastructure-building-intro.js?v=' . filemtime(public_path('js/infrastructure-building-intro.js'))) }}"))
+      .then(async ({ startInfrastructureBuilding }) => {
+        await dialog.querySelector('img').decode();
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog); watchdog = setTimeout(() => finish('fallback'), 9000);
+        startInfrastructureBuilding(dialog, { signal:listeners.signal, onComplete:finish });
+      }).catch(() => finish('fallback'));
+  })();
+
+
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

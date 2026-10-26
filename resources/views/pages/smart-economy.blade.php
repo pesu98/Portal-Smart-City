@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Economy Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-economy.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-economy.css', 'css/domain-intro-background.css'];
 $categories = ['Digital Economy', 'Business & Entrepreneurship', 'Innovation & Knowledge Economy'];
 $indicators = [
   ['Open Data City Services', 0, 'fa-database', 'Percentage of city service contracts that include an open data policy.'],
@@ -15,6 +15,14 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
 @section('content')
 
 <main class="governance-page domain-theme domain-economy domain-dashboard">
+  <dialog class="economy-intro" data-economy-intro aria-labelledby="economy-intro-title">
+    @include('partials.domain-intro-background', ['backdropClass' => 'economy-intro-backdrop'])
+    <div class="economy-intro-stage">
+      @include('partials.economy-hero-graph')
+      <div class="economy-intro-heading"><span>Smart City Iskandar Puteri</span><h2 id="economy-intro-title">Smart Economy</h2></div>
+    </div>
+
+  </dialog>
   <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero economy-hero">
     <img class="domain-hero-photo" src="{{ asset('images/smart%20economy.jpg?v=' . (filemtime(public_path('images/smart economy.jpg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -33,7 +41,6 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
           </div>
           <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
-        @include('partials.economy-hero-graph')
       </section>
 
     </div>
@@ -100,13 +107,47 @@ $domainLabel = 'Smart Economy';
 </main>
 <script>
   (() => {
-    const graph = document.querySelector('[data-economy-graph]');
-    if (!graph || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const dialog = document.querySelector('[data-economy-intro]');
+    if (!dialog || dialog.dataset.initialized) return;
+    dialog.dataset.initialized = 'true';
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !dialog.showModal) return;
+    const graph = dialog.querySelector('[data-economy-graph]');
+    const listeners = new AbortController();
+    let stopped = false, watchdog, exitTimer;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); clearTimeout(exitTimer);
+      listeners.abort(); removal.disconnect(); dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = dialog.closest('.domain-economy').querySelector('h1');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll:true });
+      }
+    }
+
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish(), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
     graph.dataset.state = 'pending';
-    const fallback = setTimeout(() => { if (graph.dataset.state === 'pending') graph.dataset.state = 'complete'; }, 4500);
-    import("{{ asset('js/economy-hero-graph.js?v=' . filemtime(public_path('js/economy-hero-graph.js'))) }}")
-      .then(({ initializeEconomyGraph }) => { clearTimeout(fallback); initializeEconomyGraph(graph); })
-      .catch(() => { clearTimeout(fallback); graph.dataset.state = 'complete'; });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 8000);
+    import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/economy-hero-graph.js?v=' . filemtime(public_path('js/economy-hero-graph.js'))) }}"))
+      .then(({ initializeEconomyGraph }) => {
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog);
+        watchdog = setTimeout(() => finish('fallback'), 6000);
+        initializeEconomyGraph(graph, { signal:listeners.signal, onComplete:() => {
+          dialog.classList.add('is-leaving');
+          exitTimer = setTimeout(() => finish(), 300);
+        } });
+      }).catch(() => finish('fallback'));
   })();
   (() => {
     const search = document.querySelector('#indicator-search');

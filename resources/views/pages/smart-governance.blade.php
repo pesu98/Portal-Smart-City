@@ -28,7 +28,7 @@ $initiatives = [['Iskandar Puteri Command and Control Centre', 'fa-display', 'Br
         <strong>Smart Governance</strong>
         <p>Opening connected governance.</p>
       </div>
-      <button type="button" class="governance-intro-skip" autofocus>Skip intro <span aria-hidden="true">&rarr;</span></button>
+
     </dialog>
     <img class="domain-hero-photo" src="{{ asset('images/smart%20governance.webp?v=' . (filemtime(public_path('images/smart governance.webp')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -135,13 +135,7 @@ $domainLabel = 'Smart Governance';
         heading?.focus({ preventScroll:true });
       }
     }
-    dialog.querySelector('.governance-intro-skip').addEventListener('click', () => finish('skipped'), { signal:listeners.signal });
-    dialog.addEventListener('keydown', event => {
-      if (event.key === 'Tab') {
-        event.preventDefault();
-        dialog.querySelector('.governance-intro-skip').focus();
-      }
-    }, { signal:listeners.signal });
+
     dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
     dialog.addEventListener('close', () => finish('complete'), { signal:listeners.signal });
     motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });

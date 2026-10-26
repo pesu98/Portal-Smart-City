@@ -45,7 +45,7 @@ $initiatives = [
         <strong>Smart Mobility</strong>
         <p>Preparing your journey&hellip;</p>
       </div>
-      <button type="button" class="mobility-intro-skip">Skip intro <span aria-hidden="true">&rarr;</span></button>
+
       <small class="mobility-intro-credit">Bas Muafakat Johor</small>
     </dialog>
     <img class="domain-hero-photo mobility-hero-photo" src="{{ asset('images/smart%20mobility.jpg?v=' . (filemtime(public_path('images/smart mobility.jpg')))) }}" alt="" fetchpriority="high">
@@ -168,7 +168,7 @@ $initiatives = [
       hero.dispatchEvent(new window.Event('mobility-entrance-fallback'));
     };
     hero?.addEventListener('mobility-entrance-fallback', () => intro?.close());
-    intro?.querySelector('.mobility-intro-skip').addEventListener('click', fallback);
+
     intro?.addEventListener('cancel', event => { event.preventDefault(); fallback(); });
     if (motion.matches || !intro?.showModal) { fallback(); return; }
     intro.removeAttribute('open');

@@ -1,4 +1,4 @@
-export const INTRO = Object.freeze({ revealMs:900, holdMs:2200, handoffMs:900 });
+export const INTRO = Object.freeze({ revealMs:600, holdMs:2200, handoffMs:800 });
 export const smooth = value => {
  const t=Math.min(1,Math.max(0,value));
  return t*t*(3-2*t);

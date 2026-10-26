@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart People Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-people.css', 'css/domain-intro-background.css'];
 $categories = ['Digital Literacy & Education', 'Community Participation', 'Sustainability Education'];
 $indicators = [
   ['Digital Literacy Participation', 0, 'fa-laptop', 'Participation in digital skills programmes.'],
@@ -22,6 +22,19 @@ $initiatives = [
 @section('content')
 
 <main class="governance-page domain-theme domain-people domain-dashboard">
+  <dialog class="people-intro" data-people-intro aria-labelledby="people-intro-title">
+    @include('partials.domain-intro-background', ['backdropClass' => 'people-intro-backdrop'])
+    <div class="people-robot-anchor" aria-hidden="true">
+      <div class="people-robot-position"><div class="people-robot-rig">
+        @foreach(['leg-left', 'leg-right', 'body', 'arm-left', 'arm-right'] as $part)
+          <img class="people-robot-part people-robot-{{ $part }}" src="{{ asset('images/robot-cutout.png') }}" alt="" width="1356" height="1159" draggable="false">
+        @endforeach
+        <span class="people-robot-blink"><span class="people-robot-eyelid eye-left"></span><span class="people-robot-eyelid eye-right"></span></span>
+      </div></div>
+    </div>
+    <div class="people-intro-copy"><span>SMART CITY ISKANDAR PUTERI</span><strong id="people-intro-title">Smart People</strong><p>Connecting people and possibilities.</p></div>
+
+  </dialog>
   <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
     <img class="domain-hero-photo" src="{{ asset('images/smart people.jpg?v=' . (filemtime(public_path('images/smart people.jpg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -108,6 +121,42 @@ $domainLabel = 'Smart People';
   </div>
 </main>
 <script>
+  (() => {
+    const dialog = document.querySelector('[data-people-intro]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!dialog || dialog.dataset.initialized || motion.matches || !dialog.showModal) return;
+    dialog.dataset.initialized = 'true';
+    const listeners = new AbortController();
+    let stopped = false, watchdog;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); listeners.abort(); removal.disconnect(); dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = dialog.closest('.domain-people').querySelector('h1');
+        heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll:true });
+      }
+    }
+
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish(), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 10000);
+    import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/people-robot-intro.js?v=' . filemtime(public_path('js/people-robot-intro.js'))) }}"))
+      .then(async ({ startPeopleRobot }) => {
+        await dialog.querySelector('img').decode();
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog); watchdog = setTimeout(() => finish('fallback'), 9000);
+        startPeopleRobot(dialog, { signal:listeners.signal, onComplete:finish });
+      }).catch(() => finish('fallback'));
+  })();
+
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');

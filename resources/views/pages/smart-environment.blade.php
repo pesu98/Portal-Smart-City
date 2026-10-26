@@ -2,7 +2,7 @@
 @php
 $pageTitle = 'Smart Environment Indicators | Smart Iskandar Puteri';
 $activePage = 'domains';
-$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css'];
+$pageStyles = ['css/governance.css', 'css/domain-themes.css', 'css/indicator-layout.css', 'css/domain-dashboard.css', 'css/smart-environment.css', 'css/domain-intro-background.css'];
 $categories = ['Green Spaces & Biodiversity', 'Waste Management & Recycling', 'Environmental Monitoring', 'Sustainable Food Systems'];
 $indicators = [
   ['Green Space Coverage', 0, 'fa-tree', 'Availability of green spaces within Iskandar Puteri.'],
@@ -25,6 +25,12 @@ $initiatives = [
 @section('content')
 
 <main class="governance-page domain-theme domain-environment domain-dashboard">
+  <dialog class="environment-intro" data-environment-intro aria-labelledby="environment-intro-title">
+    @include('partials.domain-intro-background', ['backdropClass' => 'environment-intro-backdrop'])
+    <div class="environment-intro-stage" data-environment-stage aria-hidden="true"></div>
+    <div class="environment-intro-copy"><span>SMART CITY ISKANDAR PUTERI</span><strong id="environment-intro-title">Smart Environment</strong><p>Reduce. Reuse. Recycle.</p></div>
+
+  </dialog>
   <div class="indicator-domain-hero domain-hero-illustrated domain-photo-hero">
     <img class="domain-hero-photo" src="{{ asset('images/smart%20environment.jpeg?v=' . (filemtime(public_path('images/smart environment.jpeg')))) }}" alt="" fetchpriority="high">
     <div class="container">
@@ -112,6 +118,42 @@ $domainLabel = 'Smart Environment';
   </div>
 </main>
 <script>
+  (() => {
+    const dialog = document.querySelector('[data-environment-intro]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!dialog || dialog.dataset.initialized || motion.matches || !dialog.showModal) return;
+    dialog.dataset.initialized = 'true';
+    const listeners = new AbortController();
+    let stopped = false, watchdog;
+    const removal = new MutationObserver(() => { if (!dialog.isConnected) finish('removed'); });
+    function finish(state = 'complete') {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(watchdog); listeners.abort(); removal.disconnect(); dialog.close();
+      if (dialog.isConnected && state !== 'removed' && state !== 'pagehide') {
+        const heading = dialog.closest('.domain-environment').querySelector('h1');
+        heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll:true });
+      }
+    }
+
+    dialog.addEventListener('cancel', event => { event.preventDefault(); finish('skipped'); }, { signal:listeners.signal });
+    dialog.addEventListener('close', () => finish(), { signal:listeners.signal });
+    motion.addEventListener('change', () => { if (motion.matches) finish('fallback'); }, { signal:listeners.signal });
+    window.addEventListener('pagehide', () => finish('pagehide'), { signal:listeners.signal });
+    removal.observe(document.body, { childList:true, subtree:true });
+    dialog.showModal();
+    watchdog = setTimeout(() => finish('fallback'), 10000);
+    import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
+      .then(module => module.prepareDomainIntroBackground(dialog))
+      .then(() => import("{{ asset('js/environment-intro/environment-intro.js?v=' . filemtime(public_path('js/environment-intro/environment-intro.js'))) }}"))
+      .then(({ startEnvironmentIntro }) => {
+        if (stopped || !dialog.isConnected || motion.matches) return;
+        clearTimeout(watchdog); watchdog = setTimeout(() => finish('fallback'), 9000);
+        startEnvironmentIntro(dialog, { signal:listeners.signal, onComplete:finish });
+      }).catch(() => finish('fallback'));
+  })();
+
+
   (() => {
     const search = document.querySelector('#indicator-search');
     const categorySelect = document.querySelector('#indicator-category');
