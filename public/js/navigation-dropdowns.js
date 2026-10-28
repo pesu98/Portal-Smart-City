@@ -1,13 +1,13 @@
 (() => {
     if (!window.bootstrap?.Dropdown) return;
-    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    const hover = matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
     const links = [...document.querySelectorAll('#primary-navigation .navbar-nav > .nav-item > .nav-link')];
     const currentPageLinks = new Set(links.filter(link => link.classList.contains('active')));
     const updateHighlight = () => {
         const openMenu = links.find(link => link.classList.contains('show'));
         links.forEach(link => link.classList.toggle('active', openMenu ? link === openMenu : currentPageLinks.has(link)));
     };
-    document.querySelectorAll('#media-menu, #about-menu').forEach(trigger => {
+    document.querySelectorAll('#media-menu, #about-menu, #ratings-menu').forEach(trigger => {
         const item = trigger.closest('.dropdown');
         const dropdown = bootstrap.Dropdown.getOrCreateInstance(trigger);
         let timeout;

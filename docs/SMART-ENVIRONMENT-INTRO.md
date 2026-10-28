@@ -13,7 +13,7 @@ Four procedural 3D trees sway around three 3R recycling bins. Uses the existing 
 
 ## Controls
 
-ENVIRONMENT_INTRO in scene.js sets revealMs (450), exitStartMs (2600), durationMs (3000) and windStrength (.045 radians). Tree calls set four tree locations/heights; tree crown phases vary their wind motion. The resize function fits the scene to the screen. The CSS stage and copy rules control visual/text positioning.
+ENVIRONMENT_INTRO in scene.js sets revealMs (600), exitStartMs (4600), durationMs (5000) and windStrength (.045 radians). Tree calls set four tree locations/heights; tree crown phases vary their wind motion. The resize function fits the scene to the screen. The CSS stage and copy rules control visual/text positioning.
 
 After source changes, run npm.cmd run build:environment-intro. The bundle is already built; no migration is needed.
 

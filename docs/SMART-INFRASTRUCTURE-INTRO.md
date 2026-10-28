@@ -1,20 +1,29 @@
-# Smart Infrastructure building intro
+# Smart Infrastructure server-rack intro
 
-Uses public/images/building-cutout.png, a transparent photographic cutout derived from the supplied public/images/building.avif. The original is preserved. This is a layered photograph animation, not a reconstructed 3D building. Nine image panels open from the centre like box flaps: centre, sides, top/bottom, then corners. The whole building grows from 38% to full size around a fixed centre, then switches to the seamless image before the page reveal.
+A single procedural Three.js server rack replaces the previous folding-building intro. The canvas is transparent and remains above the existing shared blurred Domains preview. It does not replace the portal background or add a data-centre scene. The previous building assets and script are preserved, but are no longer loaded by this page.
 
-## Files and controls
+## Shared behaviour
 
-- resources/views/pages/smart-infrastructure.blade.php: native dialog, nine image panels, heading below the building, automatic completion and lifecycle.
-- public/css/smart-infrastructure.css: responsive stage width/position, image aspect ratio, caption and modal styling.
-- public/js/infrastructure-building-intro.js: panelMs (640), staggerMs (170), holdMs (700), exitMs (300). Total sequence approximately 3 seconds. Panels hinge along their inner edges from 88 degrees to flat; the growth keyframes control overall size.
-- public/images/building-cutout.png: transparent project asset, produced using the built-in image_gen tool.
+Uses the existing native dialog, domain-intro-background partial/module, lazy import, caption below the object, focus restoration and cleanup pattern. Playback is one-shot, approximately 5 seconds after setup, matching the standard domain intros. Reduced motion bypasses the intro. Escape, module/WebGL failure, context loss, navigation and DOM removal release the page safely. No changes to routes, page content, filters or database.
 
-Reuses the existing blurred Domains preview, keyboard handling and reduced-motion behaviour. No build or migration required. Preview from Domains > Smart Infrastructure or a direct visit to /smart-infrastructure.
+## Visuals and controls
 
-Browser checks covered centre-first opening and growth, final image, auto close, focus restoration, existing indicator search, re-entry, Escape, 390px and 320px widths, reduced motion, no JavaScript and failed image fallback.
+- resources/js/infrastructure-intro/scene.js: actual 3D geometry, metallic cabinet, perforated side panels, network switch, eight server trays, drive carriers, mounting screws and status lights. Lighting reflections use Three.js RoomEnvironment without displaying the environment. Materials and ventilation texture are procedural; no GLB, image, HDR or remote downloads are needed.
+- INFRASTRUCTURE_INTRO controls revealMs (650), lightsStartMs (900), lightStepMs (220), exitStartMs (4700), durationMs (5000).
+- Scale eases from .93 to 1 with a .025-unit float. Status lights illuminate row by row; three short cyan connection traces appear after 1500 ms.
+- public/css/smart-infrastructure.css: stage centred at top 40%, width min(560px,92vw), height clamp(260px,58dvh,500px); caption at 72%, consistent with the other object intros.
+- resources/views/pages/smart-infrastructure.blade.php: transparent canvas mount, existing caption and lazy-loaded initialization.
+- vite.infrastructure-intro.config.js and package.json: build command and bundle output.
+- public/js/infrastructure-intro/infrastructure-intro.js: built production module, approximately 125 KB gzipped including Three.js.
 
-## Asset prompt
+Renderer pixel ratio is capped at 1.25 on mobile and 1.5 on desktop; anti-aliasing smooths the fine rack detail. The canvas resizes with its container. Completion disposes geometry, materials, textures, environment, renderer, animation frame and ResizeObserver.
 
-Use case: background-extraction. Input image is the edit target, a photograph of a blue glass modern building. Make a clean photographic cutout of this SAME entire building, preserving exact architecture, perspective, glass blue reflections, lower white columns and entrance, left canopy and side wings. Remove the sky, asphalt road/parking area, surrounding trees, distant objects, and all outside surroundings. Preserve the building's integral foundation edge only. Actual transparent alpha background, no backdrop, no floor, no baked checkerboard, no added shadow. Do not invent, redesign or turn the building into an illustration. Wide composition matching the reference, with a small transparent margin around the entire building, no cropping. Retain sky reflections WITHIN the glass facade. This is a transparent website animation asset that will be revealed from foundation to rooftop.
+## Build and preview
 
-The intro has no visible Skip button. It completes automatically; Escape, reduced motion and loading-failure recovery remain available.
+The bundle is already built. After changing the scene source, run:
+
+    npm.cmd run build:infrastructure-intro
+
+Open Domains > Smart Infrastructure, or /smart-infrastructure directly. No migration is needed.
+
+Browser checks: Domains navigation, sequential lights, title and canvas rendering, automatic completion and disposal, focus restoration, indicator search, re-entry, 390px/320px layouts, Escape, reduced motion, no JavaScript, failed module and WebGL context loss.

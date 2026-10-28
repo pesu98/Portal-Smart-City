@@ -34,8 +34,5 @@ dialog.economy-intro {--economy-graph-width:680px;position:fixed;inset:0;margin:
 @media(max-height:500px){.economy-intro-stage{gap:12px;padding:48px 20px 16px}.economy-graph{max-width:440px}.economy-intro-heading h2{font-size:24px}.economy-intro-heading span{display:none}}
 @media(prefers-reduced-motion:reduce){dialog.economy-intro{display:none;transition:none}.economy-graph *{animation:none!important}.economy-graph-line{stroke-dashoffset:0!important}.economy-graph-point{opacity:1!important}}
 
-.economy-coin-side {fill:url(#economy-coin-side);stroke:#a4772f;stroke-width:.45}
-.economy-coin-top {fill:url(#economy-coin-top);stroke:#fff0ba;stroke-width:.5}
-.economy-coin-rim {fill:none;stroke:#ffe6a0;stroke-width:.55;opacity:.65}
 @media(prefers-reduced-motion:no-preference){.economy-graph[data-state="pending"] .economy-coin,.economy-graph[data-state="running"] .economy-coin{opacity:0}}
 @media(prefers-reduced-motion:reduce){.economy-coin{opacity:1!important;transform:none!important}}

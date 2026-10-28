@@ -7,25 +7,18 @@
             <linearGradient id="economy-line-colour" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#91c9ef"/><stop offset="1" stop-color="#49ddc5"/>
             </linearGradient>
-            <linearGradient id="economy-coin-side" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#9a6b22"/><stop offset=".35" stop-color="#f5ce70"/><stop offset=".7" stop-color="#dfac46"/><stop offset="1" stop-color="#a77425"/>
-            </linearGradient>
-            <linearGradient id="economy-coin-top" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff1b5"/><stop offset="1" stop-color="#e5b64f"/>
-            </linearGradient>
         </defs>
         <!-- Equal year spacing; all heights share a zero baseline and RM120B range. -->
         <g aria-hidden="true">
             <!-- Decorative coin stacks share the graph's zero baseline and value heights. -->
             @foreach([[64, 160.587, 8], [250, 153.333, 9], [436, 71.267, 21]] as [$coinX, $pointY, $coinCount])
-                @php($coinPitch = (218 - $pointY - 6) / $coinCount)
+                @php($coinHeight = 15.2)
+                @php($coinPitch = (218 - $pointY - 6 - $coinHeight) / ($coinCount - 1))
                 <g data-economy-stack>
                     @for($coin = 0; $coin < $coinCount; $coin++)
                         <g transform="translate({{ $coinX }} {{ 218 - $coin * $coinPitch }})">
                             <g class="economy-coin" data-economy-coin>
-                                <path class="economy-coin-side" d="M-17 {{ -$coinPitch + 2.5 }} V-2.5 A17 2.5 0 0 0 17 -2.5 V{{ -$coinPitch + 2.5 }} Z"/>
-                                <ellipse class="economy-coin-top" cx="0" cy="{{ -$coinPitch + 2.5 }}" rx="17" ry="2.5"/>
-                                <path class="economy-coin-rim" d="M-14 -2.5 Q0 1 14 -2.5"/>
+                                <image href="{{ asset('images/economy-gold-coin.webp') }}" x="-32" y="{{ -$coinHeight }}" width="64" height="{{ $coinHeight }}" preserveAspectRatio="xMidYMid meet"/>
                             </g>
                         </g>
                     @endfor

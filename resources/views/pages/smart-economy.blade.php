@@ -139,10 +139,16 @@ $domainLabel = 'Smart Economy';
     import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
       .then(module => module.prepareDomainIntroBackground(dialog))
       .then(() => import("{{ asset('js/economy-hero-graph.js?v=' . filemtime(public_path('js/economy-hero-graph.js'))) }}"))
-      .then(({ initializeEconomyGraph }) => {
+      .then(async ({ initializeEconomyGraph }) => {
+          const coinSource = graph.querySelector('[data-economy-coin] image')?.getAttribute('href');
+          if (coinSource) {
+            const coinImage = new Image();
+            coinImage.src = coinSource;
+            await coinImage.decode();
+          }
         if (stopped || !dialog.isConnected || motion.matches) return;
         clearTimeout(watchdog);
-        watchdog = setTimeout(() => finish('fallback'), 6000);
+        watchdog = setTimeout(() => finish('fallback'), 8000);
         initializeEconomyGraph(graph, { signal:listeners.signal, onComplete:() => {
           dialog.classList.add('is-leaving');
           exitTimer = setTimeout(() => finish(), 300);

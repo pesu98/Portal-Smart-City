@@ -10,7 +10,16 @@
         <div class="collapse navbar-collapse" id="primary-navigation">
           <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
             <li class="nav-item"><a class="nav-link{!! ($activePage ?? '') === 'home' ? ' active' : '' !!}" href="{{ portal_url('index.php') }}" {!! ($activePage ?? '') === 'home' ? ' aria-current="page"' : '' !!}>Home</a></li>
-            <li class="nav-item"><a class="nav-link{!! ($activePage ?? '') === 'domains' ? ' active' : '' !!}" href="{{ portal_url('domains.php') }}" {!! ($activePage ?? '') === 'domains' ? ' aria-current="page"' : '' !!}>Domains</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle{{ ($activePage ?? '') === 'ratings' ? ' active' : '' }}" id="ratings-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false">Ratings</button>
+              <ul class="dropdown-menu ratings-menu" aria-labelledby="ratings-menu">
+                @foreach(config('ratings.levels') as $ratingNumber => $ratingItem)
+                <li><a class="dropdown-item{{ request()->routeIs('ratings.show') && (int) request()->route('level') === $ratingNumber ? ' active' : '' }}" href="{{ route('ratings.show', ['level' => $ratingNumber]) }}" @if(request()->routeIs('ratings.show') && (int) request()->route('level') === $ratingNumber) aria-current="page" @endif><span>Level {{ $ratingNumber }} &ndash; {{ $ratingItem['title'] }}</span>@if($ratingNumber === 1)<small class="ratings-menu-status">Achieved</small>@endif</a></li>
+                @endforeach
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{{ route('domains') }}">Domains / Indicators</a></li>
+              </ul>
+            </li>
             <li class="nav-item"><a class="nav-link{!! ($activePage ?? '') === 'dashboard' ? ' active' : '' !!}" href="{{ portal_url('dashboard.php') }}" {!! ($activePage ?? '') === 'dashboard' ? ' aria-current="page"' : '' !!}>Dashboard</a></li>
             <li class="nav-item"><a class="nav-link{!! in_array($activePage ?? '', ['initiatives', 'parkmax'], true) ? ' active' : '' !!}" href="{{ portal_url('initiatives.php') }}" {!! ($activePage ?? '') === 'initiatives' ? ' aria-current="page"' : '' !!}>Initiatives</a></li>
             <li class="nav-item dropdown">

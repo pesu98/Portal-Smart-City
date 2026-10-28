@@ -27,14 +27,7 @@ $initiatives = [
 <main class="governance-page domain-theme domain-infrastructure domain-dashboard">
   <dialog class="infrastructure-intro" data-infrastructure-intro aria-labelledby="infrastructure-intro-title">
     @include('partials.domain-intro-background', ['backdropClass' => 'infrastructure-intro-backdrop'])
-    <div class="infrastructure-intro-stage" aria-hidden="true">
-      <div class="infrastructure-building">
-        @for($panel = 0; $panel < 9; $panel++)
-          <img class="infrastructure-building-panel" data-building-panel="{{ $panel }}" style="clip-path:inset({{ intdiv($panel, 3) * 100 / 3 }}% {{ (2 - $panel % 3) * 100 / 3 }}% {{ (2 - intdiv($panel, 3)) * 100 / 3 }}% {{ ($panel % 3) * 100 / 3 }}%)" src="{{ asset('images/building-cutout.png') }}" width="1832" height="858" alt="" draggable="false">
-        @endfor
-        <img class="infrastructure-building-complete" src="{{ asset('images/building-cutout.png') }}" width="1832" height="858" alt="" draggable="false">
-      </div>
-    </div>
+    <div class="infrastructure-intro-stage" data-infrastructure-stage aria-hidden="true"></div>
     <div class="infrastructure-intro-copy"><span>SMART CITY ISKANDAR PUTERI</span><strong id="infrastructure-intro-title">Smart Infrastructure</strong><p>Building a connected city.</p></div>
 
   </dialog>
@@ -152,12 +145,11 @@ $domainLabel = 'Smart Infrastructure';
     watchdog = setTimeout(() => finish('fallback'), 10000);
     import("{{ asset('js/domain-intro-background.js?v=' . filemtime(public_path('js/domain-intro-background.js'))) }}")
       .then(module => module.prepareDomainIntroBackground(dialog))
-      .then(() => import("{{ asset('js/infrastructure-building-intro.js?v=' . filemtime(public_path('js/infrastructure-building-intro.js'))) }}"))
-      .then(async ({ startInfrastructureBuilding }) => {
-        await dialog.querySelector('img').decode();
+      .then(() => import("{{ asset('js/infrastructure-intro/infrastructure-intro.js?v=' . filemtime(public_path('js/infrastructure-intro/infrastructure-intro.js'))) }}"))
+      .then(({ startInfrastructureIntro }) => {
         if (stopped || !dialog.isConnected || motion.matches) return;
         clearTimeout(watchdog); watchdog = setTimeout(() => finish('fallback'), 9000);
-        startInfrastructureBuilding(dialog, { signal:listeners.signal, onComplete:finish });
+        startInfrastructureIntro(dialog, { signal:listeners.signal, onComplete:finish });
       }).catch(() => finish('fallback'));
   })();
 

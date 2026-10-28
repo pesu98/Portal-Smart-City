@@ -2918,3 +2918,8 @@ header#top.is-scrolled .scroll-progress {
 .home-page .home-news-link::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
 .home-page .home-news-link:focus-visible::after { box-shadow: inset 0 0 0 3px #0872cf; }
 .home-page .news-showcase.is-single { grid-template-columns: minmax(0, 1fr); }
+
+/* Ratings reuses the portal dropdown; longer level names wrap inside the menu. */
+.navbar-nav .ratings-menu {width:370px;max-width:calc(100vw - 40px)}
+.navbar-nav .ratings-menu .dropdown-item {display:flex;align-items:center;gap:12px;white-space:normal}
+.ratings-menu-status {margin-left:auto;flex:none;font-size:10px;border-radius:20px;padding:3px 7px;background:#e0f6eb;color:#176a47;font-weight:700}

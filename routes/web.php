@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\PublicNewsController;
 use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
@@ -10,6 +11,9 @@ use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Middleware\EnsureAdminSessionIsActive;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/ratings', fn () => redirect()->route('ratings.show', ['level' => 1]))->name('ratings.index');
+Route::get('/ratings/level-{level}', [RatingController::class, 'show'])->whereIn('level', ['1', '2', '3', '4'])->name('ratings.show');
 
 // Explicit page routes; the original .php URLs remain bookmarked aliases.
 Route::get('/about', [PortalController::class, 'show'])->defaults('page', 'about')->name('about');

@@ -26,11 +26,20 @@ $initiatives = [
     @include('partials.domain-intro-background', ['backdropClass' => 'people-intro-backdrop'])
     <div class="people-robot-anchor" aria-hidden="true">
       <div class="people-robot-position"><div class="people-robot-rig">
-        @foreach(['leg-left', 'leg-right', 'body', 'arm-left', 'arm-right'] as $part)
-          <img class="people-robot-part people-robot-{{ $part }}" src="{{ asset('images/robot-cutout.png') }}" alt="" width="1356" height="1159" draggable="false">
+        @foreach(['leg-left', 'leg-right', 'body'] as $part)
+          <img class="people-robot-part people-robot-{{ $part }}" src="{{ asset('images/robot-controller.webp') }}" alt="" width="1356" height="1159" draggable="false">
         @endforeach
         <span class="people-robot-blink"><span class="people-robot-eyelid eye-left"></span><span class="people-robot-eyelid eye-right"></span></span>
       </div></div>
+    </div>
+    <div class="people-drone-flight-area" aria-hidden="true">
+      <div class="people-drone-position">
+        <div class="people-drone-rig">
+          <img src="{{ asset('images/people-drone.webp') }}" alt="" width="640" height="292" draggable="false">
+          <span class="people-drone-rotor rotor-back-left"></span><span class="people-drone-rotor rotor-back-right"></span>
+          <span class="people-drone-rotor rotor-front-left"></span><span class="people-drone-rotor rotor-front-right"></span>
+        </div>
+      </div>
     </div>
     <div class="people-intro-copy"><span>SMART CITY ISKANDAR PUTERI</span><strong id="people-intro-title">Smart People</strong><p>Connecting people and possibilities.</p></div>
 
@@ -150,7 +159,7 @@ $domainLabel = 'Smart People';
       .then(module => module.prepareDomainIntroBackground(dialog))
       .then(() => import("{{ asset('js/people-robot-intro.js?v=' . filemtime(public_path('js/people-robot-intro.js'))) }}"))
       .then(async ({ startPeopleRobot }) => {
-        await dialog.querySelector('img').decode();
+        await Promise.all([...dialog.querySelectorAll('img')].map(image => image.decode()));
         if (stopped || !dialog.isConnected || motion.matches) return;
         clearTimeout(watchdog); watchdog = setTimeout(() => finish('fallback'), 9000);
         startPeopleRobot(dialog, { signal:listeners.signal, onComplete:finish });

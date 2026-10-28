@@ -1,0 +1,8 @@
+# Economy coin asset
+
+Asset: `public/images/economy-gold-coin.webp` (320 x 76, transparent WebP, approximately 13 KB).
+Generated with the built-in imagegen tool; transparent margins trimmed and output resized/compressed for the portal. This is a decorative fictional RM coin, not a reproduction of legal tender. The graph values and timing remain unchanged. Coins use a 64 x 15.2 SVG image footprint, with overlapping layers so the stacks look closely packed. The image is decoded before starting the intro.
+
+## Final generation prompt
+
+Use case: product-mockup. Asset type: transparent sprite for an animated financial coin stack in a website SVG graph. Generate ONE single realistic gold coin lying flat horizontally, viewed from a very low slightly elevated camera angle, showing an elliptical top face and thick finely reeded front edge. It must look like macro product PHOTOGRAPHY of real metal, not illustration, not cartoon, not vector, not plastic. The entire coin is visible, isolated on genuine transparent alpha, no ground plane, no background, no external drop shadow. Coin fills the canvas horizontally, centered, straight level rim, no tilt. Wide shallow silhouette: width about 5 times its total height; edge thickness about one third of the total silhouette height. Warm natural gold, restrained highlights with dark bronze reflections at sides, tiny scratches, sharply milled edge grooves, engraved concentric rim rings and small embossed 'RM' letters centered on the top face. No other text or numbers. No stack, no chart, no watermark, no decorative objects. The coin will be repeatedly layered vertically to form closely packed realistic stacks, so keep lighting consistent from upper left and symmetrical perspective.

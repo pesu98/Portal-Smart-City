@@ -12,8 +12,8 @@
       // Bootstrap loads after this script; initialize hover once it is ready.
       document.addEventListener('DOMContentLoaded', () => {
           if (!window.bootstrap?.Dropdown) return;
-          const hoverNavigation = window.matchMedia('(hover: hover) and (pointer: fine)');
-          const dropdownToggles = [...document.querySelectorAll('#media-menu, #about-menu')];
+          const hoverNavigation = window.matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
+          const dropdownToggles = [...document.querySelectorAll('#media-menu, #about-menu, #ratings-menu')];
           document.querySelectorAll('#primary-navigation .navbar-nav > .nav-item').forEach(navItem => {
               navItem.addEventListener('mouseenter', () => {
                   if (!hoverNavigation.matches) return;
@@ -22,7 +22,7 @@
                   });
               });
           });
-          document.querySelectorAll('#media-menu, #about-menu').forEach(toggle => {
+          document.querySelectorAll('#media-menu, #about-menu, #ratings-menu').forEach(toggle => {
               const item = toggle.closest('.dropdown');
               const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
               let closeTimer;

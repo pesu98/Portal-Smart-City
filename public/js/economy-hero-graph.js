@@ -2,9 +2,9 @@ const initialized = new WeakSet();
 export function initializeEconomyGraph(graph, { signal, onComplete } = {}) {
  if (!graph?.isConnected || initialized.has(graph)) return;
  initialized.add(graph);
- const durationMs = 1900;
+ const durationMs = 3400;
  const startDelayMs = 100;
- const settleMs = 700;
+ const settleMs = 1200;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const lines = [...graph.querySelectorAll('[data-economy-segment]')];
  const points = [...graph.querySelectorAll('[data-economy-point]')];
@@ -29,8 +29,8 @@ export function initializeEconomyGraph(graph, { signal, onComplete } = {}) {
  const lengths=lines.map(line=>line.getTotalLength());
  const total=lengths.reduce((sum,length)=>sum+length,0);
  const firstDuration=durationMs*lengths[0]/total;
- const stackStarts=[0,200,400];
- const stackEnds=[700,firstDuration+300,durationMs];
+ const stackStarts=[0,350,700];
+ const stackEnds=[900,firstDuration+300,durationMs];
  const started=performance.now();
  lines.forEach(line=>line.style.strokeDashoffset='1');
  graph.dataset.state='running';

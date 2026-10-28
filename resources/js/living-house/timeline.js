@@ -1,7 +1,7 @@
 export const HOUSE_INTRO = Object.freeze({
-    revealMs:450, doorStartMs:650, doorMs:900,
-    zoomStartMs:1650, zoomMs:1000,
-    exitStartMs:2650, durationMs:3000,
+    revealMs:600, doorStartMs:900, doorMs:1400,
+    zoomStartMs:2600, zoomMs:1800,
+    exitStartMs:4400, durationMs:5000,
 });
 const ease = t => { const p = Math.max(0, Math.min(1, t)); return p * p * (3 - 2 * p); };
 export function houseFrame(ms) {
