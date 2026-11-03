@@ -12,6 +12,14 @@ $awardPhotos = [
     ['image' => asset('images/journeyhero.webp'), 'alt' => 'Waterfront buildings and green spaces'],
     ['image' => asset('images/journey.jpg'), 'alt' => 'Coastal development and waterfront landscape'],
 ];
+// Temporary context sets by category; replace these with each award's official photos when available.
+$categoryPhotoSets = [
+    'Smart City' => [0, 1, 3], 'Digital Transformation' => [1, 2, 0],
+    'Sustainability' => [3, 4, 2], 'Innovation' => [2, 1, 0],
+    'Mobility' => [4, 3, 1], 'Environment' => [3, 4, 2],
+    'Governance' => [1, 2, 0], 'Community' => [3, 1, 4],
+];
+$awardPhotoSets = array_map(fn ($award) => $categoryPhotoSets[$award[2]], $awards);
 @endphp
 @section('content')
 
@@ -102,7 +110,16 @@ $awardPhotos = [
 
 <dialog class="aw-dialog" aria-labelledby="aw-dialog-title" aria-describedby="aw-dialog-description aw-dialog-notice">
   <button id="aw-close" type="button" aria-label="Close achievement details" autofocus>&times;</button>
-  <div class="aw-dialog-media"><img id="aw-dialog-image" alt=""><span class="aw-photo-note">City context image</span></div>
+  <div class="aw-dialog-media" role="region" aria-label="Achievement images" aria-roledescription="carousel" tabindex="0">
+    <img id="aw-dialog-image" alt="">
+    <span class="aw-photo-note">City context image</span>
+    <div class="aw-slider-controls" hidden>
+      <button class="aw-slide-arrow aw-slide-prev" type="button" aria-label="Previous image" aria-controls="aw-dialog-image">&#8249;</button>
+      <button class="aw-slide-arrow aw-slide-next" type="button" aria-label="Next image" aria-controls="aw-dialog-image">&#8250;</button>
+      <div class="aw-slide-dots" role="group" aria-label="Choose image"></div>
+    </div>
+    <span id="aw-slide-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+  </div>
   <div class="aw-dialog-copy">
     <span class="aw-kicker" id="aw-dialog-kicker">Sample achievement</span>
     <h2 id="aw-dialog-title"></h2>
@@ -112,7 +129,7 @@ $awardPhotos = [
     <p class="aw-dialog-notice" id="aw-dialog-notice">Illustrative content awaiting an official award record. This context photograph does not document the sample achievement.</p>
   </div>
 </dialog>
-<script type="application/json" id="aw-data">{!! json_encode(['awards'=>$awards,'descriptions'=>$descriptions,'photos'=>$awardPhotos],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
+<script type="application/json" id="aw-data">{!! json_encode(['awards'=>$awards,'descriptions'=>$descriptions,'photos'=>$awardPhotos,'awardPhotoSets'=>$awardPhotoSets],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 </main><script src="{{ asset('js/achievements.js?v=' . (filemtime(public_path('js/achievements.js')))) }}" defer></script>
 
 @endsection

@@ -51,15 +51,64 @@
 
     const dialog = root.querySelector('.aw-dialog');
     const closeButton = root.querySelector('#aw-close');
+    const media = root.querySelector('.aw-dialog-media');
+    const image = root.querySelector('#aw-dialog-image');
+    const sliderControls = root.querySelector('.aw-slider-controls');
+    const dots = root.querySelector('.aw-slide-dots');
+    let slides = [], slideIndex = 0;
+    function showSlide(index, animate = true) {
+        slideIndex = (index + slides.length) % slides.length;
+        const photo = slides[slideIndex];
+        image.src = photo.image;
+        image.alt = photo.alt;
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === slideIndex)));
+        root.querySelector('#aw-slide-status').textContent = `Image ${slideIndex + 1} of ${slides.length}: ${photo.alt}`;
+        image.getAnimations().forEach(animation => animation.cancel());
+        if (animate && !reduced.matches) image.animate([
+            { opacity: .35, transform: 'translateX(8px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+        ], { duration: 240, easing: 'ease-out' });
+    }
+    function setSlides(photos) {
+        slides = photos;
+        dots.replaceChildren();
+        slides.forEach((photo, index) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Show image ${index + 1} of ${slides.length}`);
+            dot.setAttribute('aria-controls', 'aw-dialog-image');
+            dot.addEventListener('click', () => showSlide(index));
+            dots.append(dot);
+        });
+        sliderControls.hidden = slides.length < 2;
+        showSlide(0, false);
+    }
+    root.querySelector('.aw-slide-prev').addEventListener('click', () => showSlide(slideIndex - 1));
+    root.querySelector('.aw-slide-next').addEventListener('click', () => showSlide(slideIndex + 1));
+    media.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || slides.length < 2) return;
+        event.preventDefault();
+        showSlide(slideIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    let touchStart;
+    media.addEventListener('touchstart', event => {
+        touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    }, { passive: true });
+    media.addEventListener('touchend', event => {
+        if (!touchStart || slides.length < 2) return;
+        const dx = event.changedTouches[0].clientX - touchStart.x;
+        const dy = event.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showSlide(slideIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    media.addEventListener('touchcancel', () => { touchStart = null; });
     let opener;
     let previousOverflow;
     function openDetails(button, gallery = false) {
         if (dialog.open) return;
         const index = Number(gallery ? button.dataset.awGallery : button.dataset.awDetail);
         const photo = data.photos[index % data.photos.length];
-        const image = root.querySelector('#aw-dialog-image');
-        image.src = photo.image;
-        image.alt = photo.alt;
+        setSlides(gallery ? [photo] : (data.awardPhotoSets[index] || [index % data.photos.length]).map(i => data.photos[i]));
         dialog.classList.toggle('aw-gallery-preview', gallery);
         root.querySelector('#aw-dialog-facts').hidden = gallery;
         root.querySelector('#aw-dialog-kicker').textContent = gallery ? 'Recognition gallery preview' : 'Sample achievement';

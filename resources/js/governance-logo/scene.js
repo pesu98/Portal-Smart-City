@@ -85,8 +85,8 @@ export async function startGovernanceLogo(dialog,finish) {
    const shellMat=new THREE.MeshPhysicalMaterial({color:'#d5efff',transparent:true,opacity:.2,roughness:.08,metalness:.15,clearcoat:1,depthWrite:false,side:THREE.BackSide});materials.add(shellMat);
    const shell=new THREE.Mesh(geometry,shellMat);shell.scale.set(1.018,1.018,1.12);shell.position.z=-.035;group.add(shell);
   }
-  let travel=10;
-  function resize(){const width=stage.clientWidth,height=stage.clientHeight;if(!width||!height)return;const aspect=width/height,halfHeight=Math.max(4.7,2.15/aspect);camera.top=halfHeight;camera.bottom=-halfHeight;camera.right=halfHeight*aspect;camera.left=-camera.right;camera.updateProjectionMatrix();travel=camera.right+3.5;renderer.setSize(width,height,false);}
+
+  function resize(){const width=stage.clientWidth,height=stage.clientHeight;if(!width||!height)return;const aspect=width/height,halfHeight=Math.max(4.7,2.15/aspect);camera.top=halfHeight;camera.bottom=-halfHeight;camera.right=halfHeight*aspect;camera.left=-camera.right;camera.updateProjectionMatrix();renderer.setSize(width,height,false);}
   observer=new ResizeObserver(resize);observer.observe(stage);resize();
   function tick(now){
    if(stopped)return;
@@ -94,10 +94,10 @@ export async function startGovernanceLogo(dialog,finish) {
    if(document.hidden){previous=0;frame=requestAnimationFrame(tick);return;}
    if(previous)elapsed+=Math.min(100,now-previous);previous=now;
    const state=logoFrame(elapsed);
-   pieces.forEach((piece,i)=>{
-    const direction=i===0?-1:1;
-    piece.position.set(direction*travel*state.split,.65-direction*.65*state.split,.1*state.reveal);
-    piece.rotation.set(.1*(1-state.reveal),-.32*(1-state.reveal)+.1+direction*.38*state.split,-direction*.055*state.split);
+   pieces.forEach(piece=>{
+    // Keep the coloured regions joined throughout the glass reveal and fade.
+    piece.position.set(0,.65,.1*state.reveal);
+    piece.rotation.set(.1*(1-state.reveal),-.32*(1-state.reveal)+.1,0);
     piece.scale.setScalar(.84+.16*state.reveal);
    });
    key.position.x=-3+state.reveal*5;
@@ -105,8 +105,8 @@ export async function startGovernanceLogo(dialog,finish) {
    stage.style.opacity=state.reveal;
    dialog.style.opacity=1-state.exit;
    dialog.querySelector('.governance-intro-copy').style.opacity=state.reveal;
-   dialog.dataset.phase=state.split>0?'opening':'assembled';
-   hero.dataset.governanceEntrance=state.split>0?'opening':'intro';
+   dialog.dataset.phase=state.exit>0?'fading':'assembled';
+   hero.dataset.governanceEntrance=state.exit>0?'fading':'intro';
    renderer.render(scene,camera);
    if(state.done){stop();finish('complete');return;}
    frame=requestAnimationFrame(tick);

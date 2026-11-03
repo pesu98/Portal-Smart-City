@@ -1436,6 +1436,27 @@ header#top {
     line-height: 1.6;
 }
 
+.initiative-card .initiative-explore {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 44px;
+    height: 44px;
+    margin: 12px auto 0 0;
+    color: var(--blue);
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.initiative-explore svg { transition: transform .2s ease; }
+.initiative-explore:hover svg { transform: translate(2px, -2px); }
+.initiative-explore:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .initiative-explore svg { transition: none; }
+    .initiative-explore:hover svg { transform: none; }
+}
+
 /* 5. Latest news */
 .news-section {
     background: linear-gradient(110deg, #e8f6ff, #f2faff);
@@ -2867,8 +2888,7 @@ header#top.is-scrolled .scroll-progress {
     box-shadow: none;
 }
 
-#top .navbar-nav .nav-link:hover:not(.dropdown-toggle)::after,
-#top .navbar-nav .dropdown-toggle.active:hover::before {
+#top .navbar-nav .nav-link:hover:not(.active):not(.dropdown-toggle)::after {
     background: transparent;
 }
 
@@ -2920,6 +2940,8 @@ header#top.is-scrolled .scroll-progress {
 .home-page .news-showcase.is-single { grid-template-columns: minmax(0, 1fr); }
 
 /* Ratings reuses the portal dropdown; longer level names wrap inside the menu. */
-.navbar-nav .ratings-menu {width:370px;max-width:calc(100vw - 40px)}
-.navbar-nav .ratings-menu .dropdown-item {display:flex;align-items:center;gap:12px;white-space:normal}
-.ratings-menu-status {margin-left:auto;flex:none;font-size:10px;border-radius:20px;padding:3px 7px;background:#e0f6eb;color:#176a47;font-weight:700}
+.navbar-nav .ratings-menu {width:350px;max-width:calc(100vw - 40px);padding:8px;border-radius:14px}
+.navbar-nav .ratings-menu .dropdown-item {display:flex;align-items:center;gap:8px;min-height:41px;white-space:normal;font-size:13px}
+.navbar-nav .ratings-menu .dropdown-item > span {min-width:0}
+.ratings-menu-status {margin-left:auto;flex:none;font-size:10px;line-height:1.2;border-radius:5px;padding:2px 6px;background:#168654;color:#fff;font-weight:700}
+.ratings-menu-status--target {background:#0968ee}

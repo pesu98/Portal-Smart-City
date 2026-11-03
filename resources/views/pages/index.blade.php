@@ -43,7 +43,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
             <h3>Partners</h3>
           </article>
         </div>
-        <a class="btn solid-button glass-button" href="#journey">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn solid-button glass-button" href="{{ route('about') }}#smart-city">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="city-slideshow reveal" role="region" aria-roledescription="carousel" aria-label="Smart city images">
         <div class="city-illustration" id="city-slides">
@@ -139,7 +139,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
               <div class="initiative-meta"><span>Smart Mobility</span><span class="status badge rounded-pill">Ongoing</span></div>
               <h3>ParkMax@MBIP Smart Parking</h3>
               <p>Making parking more convenient through digital parking payments, e-coupon purchases and balance management.</p>
-              <a href="{{ portal_url('parkmax.php') }}" class="stretched-link" aria-label="Explore ParkMax@MBIP Smart Parking">Explore initiative <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <a href="{{ portal_url('parkmax.php') }}" class="initiative-explore stretched-link" aria-label="Explore ParkMax@MBIP Smart Parking"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11" /></svg></a>
             </div>
           </article>
         </div>

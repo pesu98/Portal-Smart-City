@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="{{ asset('css/page-heroes.css?v=' . (filemtime(public_path('css/page-heroes.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/filters.css?v=' . (filemtime(public_path('css/filters.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/profile-login.css?v=' . filemtime(public_path('css/profile-login.css'))) }}">
+  <link rel="stylesheet" href="{{ asset('css/portal-dark.css?v=' . filemtime(public_path('css/portal-dark.css'))) }}">
+  <link rel="stylesheet" href="{{ asset('css/navbar-search.css?v=' . filemtime(public_path('css/navbar-search.css'))) }}">
 </head>
 
 <body>

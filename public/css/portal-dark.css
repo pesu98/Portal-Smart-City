@@ -1,0 +1,106 @@
+/* Shared dark surfaces. Loaded after page styles; light mode and imagery stay intact. */
+@media screen {
+html[data-bs-theme="dark"] {
+    --portal-bg: #0c1926;
+    --portal-surface: #152d40;
+    --portal-raised: #1d3a50;
+    --portal-border: #36536a;
+    --portal-ink: #e0edf8;
+    --portal-muted: #b0c6d9;
+    --portal-accent: #77deda;
+}
+
+/* Shared navigation, search, pagination and account dialog. */
+[data-bs-theme="dark"] :is(.navbar-search-panel, .profile-login-modal, .profile-login-card, .profile-login-close) {
+    background: var(--portal-surface); color: var(--portal-ink); border-color: var(--portal-border);
+}
+[data-bs-theme="dark"] :is(.profile-login-modal h2, .profile-login-card-copy strong) { color: var(--portal-ink); }
+[data-bs-theme="dark"] :is(.profile-login-modal > p, .profile-login-card-copy > span, .profile-login-system:disabled, .profile-login-system .profile-login-card-copy > span) { color: var(--portal-muted); }
+[data-bs-theme="dark"] :is(.profile-login-portal, .profile-login-portal:hover) { background: #18454c; color: var(--portal-ink); }
+[data-bs-theme="dark"] :is(.profile-login-badge, .profile-login-system .profile-login-icon) { background: var(--portal-raised); color: var(--portal-muted); }
+[data-bs-theme="dark"] #top .navbar-nav .dropdown-item.active { background: #205889; color: #fff; }
+[data-bs-theme="dark"] .portal-filter-option[aria-selected="true"] { background: #205889; color: #fff; }
+[data-bs-theme="dark"] main :is(input, select, textarea)::placeholder { color: #a4bdd0; opacity: 1; }
+
+/* Journey: timeline, roadmap and supporting cards. */
+[data-bs-theme="dark"] .journey-page { background: var(--portal-bg); color: var(--portal-ink); }
+[data-bs-theme="dark"] :is(.jy-card, .jy-road-visual) { background: var(--portal-surface); border-color: var(--portal-border); }
+[data-bs-theme="dark"] .jy-milestone.current .jy-card { background: linear-gradient(130deg, #152d40, #15434a); border-color: #16babe; }
+[data-bs-theme="dark"] .jy-milestone.is-scroll-focused .jy-card { border-color: #53d9de; }
+[data-bs-theme="dark"] .jy-phase.current { background: linear-gradient(130deg, #194a85, #08666d); color: #fff; }
+[data-bs-theme="dark"] :is(.jy-body p, .jy-note) { color: var(--portal-muted); }
+[data-bs-theme="dark"] .jy-phase.current p { color: #e0f3f9; }
+[data-bs-theme="dark"] :is(.jy-year, .jy-phase-year) { color: #89c7ff; }
+[data-bs-theme="dark"] .jy-phase.current .jy-phase-year { color: #fff; }
+[data-bs-theme="dark"] .jy-kicker { color: var(--portal-accent); }
+[data-bs-theme="dark"] .jy-number { background: var(--portal-raised); color: #9ed3ff; }
+[data-bs-theme="dark"] .jy-road-visual text { fill: var(--portal-muted); }
+[data-bs-theme="dark"] .jy-timeline::before { background: var(--portal-border); }
+[data-bs-theme="dark"] .jy-node { background: var(--portal-surface); }
+
+/* Initiative listing and ParkMax detail. Phone previews retain their app colours. */
+[data-bs-theme="dark"] :is(.initiatives-page, .parkmax-page) { background: var(--portal-bg); color: var(--portal-ink); --pm-ink: var(--portal-ink); }
+[data-bs-theme="dark"] :is(.il-filters, .il-feature-card, .il-card, .pm-card) { background: var(--portal-surface); border-color: var(--portal-border); }
+[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(even) { background: #153b41; }
+[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(odd) { background: #16354d; }
+[data-bs-theme="dark"] :is(.il-feature-copy p, .il-card p, .il-list-heading p, .pm-card p, .pm-section > p, .pm-details dt) { color: var(--portal-muted); }
+[data-bs-theme="dark"] :is(.il-eyebrow, .pm-kicker, .pm-related small) { color: var(--portal-accent); }
+[data-bs-theme="dark"] :is(.il-reset, .il-card-body > a, .pm-card > a) { color: #8ccaff; }
+[data-bs-theme="dark"] :is(.pm-details > div, .il-empty) { border-color: var(--portal-border); }
+[data-bs-theme="dark"] .il-status button { background: var(--portal-surface); color: var(--portal-ink); border-color: var(--portal-border); }
+[data-bs-theme="dark"] .il-status button[aria-pressed="true"] { background: #245e90; border-color: #78beee; color: #fff; }
+[data-bs-theme="dark"] .pm-tags span { background: #203e5c; color: #b6daff; }
+[data-bs-theme="dark"] .pm-tags span:nth-child(2) { background: #16464a; color: #8ce5de; }
+
+/* Gallery, articles and domain detail panels. */
+[data-bs-theme="dark"] .gallery-grid { background: transparent; }
+[data-bs-theme="dark"] :is(.gallery-filters label, .gallery-search, .gallery-year) { background: var(--portal-surface); border-color: var(--portal-border); }
+[data-bs-theme="dark"] :is(.gallery-year select, .gallery-search input) { color: var(--portal-ink); }
+[data-bs-theme="dark"] :is(.gallery-library-note, .gallery-bottom p) { color: var(--portal-muted); }
+[data-bs-theme="dark"] .news-browse-heading > span { color: #8ccaff; }
+[data-bs-theme="dark"] :is(.news-domain-tag, .il-tags .il-domain-badge, .domain-dashboard .indicator-category) {
+    background: color-mix(in srgb, var(--domain-accent) 24%, #152d40);
+    color: color-mix(in srgb, var(--domain-accent) 30%, white);
+    border-color: color-mix(in srgb, var(--domain-accent) 55%, #36536a);
+    box-shadow: none;
+}
+[data-bs-theme="dark"] .domain-dashboard { --theme-surface: var(--portal-surface); --theme-soft: #102c40; }
+[data-bs-theme="dark"] .domain-dashboard :is(.domain-initiative-link, .domain-initiative-more summary) { color: #9bd3ff; }
+[data-bs-theme="dark"] .domain-dashboard .indicator-progress { background: var(--portal-border); }
+[data-bs-theme="dark"] .domain-dashboard .indicator-status { background: #203f5d; color: #a6d5ff; }
+[data-bs-theme="dark"] .its-kicker { color: #b4a7ff; }
+[data-bs-theme="dark"] .its-hero .its-kicker { color: #7bf0df; }
+[data-bs-theme="dark"] :is(.its-target strong, .its-related span) { color: #b8c8ff; }
+[data-bs-theme="dark"] .its-target progress { background: var(--portal-border); }
+[data-bs-theme="dark"] .its-target progress::-webkit-progress-bar { background: var(--portal-border); }
+
+/* Dashboard: keep chart colours, replace the remaining white panel/track fills. */
+[data-bs-theme="dark"] .db-card { background: var(--db-surface); border-color: var(--db-border); color: var(--db-ink); }
+[data-bs-theme="dark"] .db-overall { background: radial-gradient(ellipse at 18% 50%, #2ba7b326, transparent 60%), linear-gradient(120deg, #12344b, #153d45); }
+[data-bs-theme="dark"] .db-kpis .db-card:last-child { background: var(--db-surface); }
+[data-bs-theme="dark"] :is(.db-kpis span, .db-gauge span, .db-donut span, .db-note) { color: var(--db-muted); }
+[data-bs-theme="dark"] .db-bar-track { background: #2b485d; }
+[data-bs-theme="dark"] #db-indicator-bars { background-image: repeating-linear-gradient(to top, transparent 0, transparent 43px, #36536a 44px, #36536a 45px); }
+[data-bs-theme="dark"] .db-trend .db-point-label { fill: #b8e5ff; }
+[data-bs-theme="dark"] .db-trend .db-milestone-latest .db-point-label { fill: #fff; }
+[data-bs-theme="dark"] #db-domain-bars .db-bar-row > strong { color: color-mix(in srgb, var(--domain-accent) 32%, white); }
+[data-bs-theme="dark"] .db-bar-row > strong { color: color-mix(in srgb, var(--domain-accent, #1975cc) 32%, white); }
+[data-bs-theme="dark"] #db-domain-bars .db-domain-delta { color: #8de2c5; }
+[data-bs-theme="dark"] :is(.db-bar-label > i, .db-pulse-node i, .db-pulse-node:hover i, .db-pulse-node[aria-pressed="true"] i) { background: var(--db-surface); color: color-mix(in srgb, var(--domain-accent) 32%, white); }
+[data-bs-theme="dark"] .db-project-status > small { color: color-mix(in srgb, var(--project-color) 35%, white); }
+[data-bs-theme="dark"] :is(.db-scope, .db-updated) { background: #174348; color: #9ce9de; }
+[data-bs-theme="dark"] .db-kicker { color: var(--portal-accent); }
+
+/* About, awards and rating details: preserve logos, map tiles and photo overlays. */
+[data-bs-theme="dark"] :is(.about-map-label, .about-map-open, .about-map-domains a) { background: var(--portal-surface); color: var(--portal-ink); }
+[data-bs-theme="dark"] .about-map-label small { color: var(--portal-muted); }
+[data-bs-theme="dark"] :is(.about-map-open:hover, .about-map-domains a:hover) { background: var(--portal-raised); color: #fff; }
+[data-bs-theme="dark"] :is(.about-kicker, .about-link, .ag-label, .ag-partner-details summary) { color: var(--portal-accent); }
+[data-bs-theme="dark"] .ag-overview figcaption { background: #152d40ed; color: var(--portal-ink); }
+[data-bs-theme="dark"] .ag-icon { background: #174453; color: #86e2e6; }
+[data-bs-theme="dark"] .ag-node.ag-path-active summary > i { background: #185b65; color: #aff5ef; }
+[data-bs-theme="dark"] .aw-timeline strong { color: #92cbff; }
+[data-bs-theme="dark"] .aw-timeline li:last-child strong { color: #ecd38c; }
+[data-bs-theme="dark"] .rating-check.is-done { color: #80dfb7; border-color: #80dfb7; }
+[data-bs-theme="dark"] .rating-code { background: #1c415b; }
+}

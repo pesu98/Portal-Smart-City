@@ -55,7 +55,14 @@
     </section>
     <section class="section-pad" id="progress" aria-labelledby="progress-title">
         <div class="container">
-            <div class="section-heading"><span class="eyebrow">Overall progress@if($rating['sample']) &middot; Sample data@endif</span><h2 id="progress-title">Level {{ $level }} at a glance</h2></div>
+            <div class="section-heading">
+                <span class="eyebrow">Overall progress
+                    @if($rating['sample'])
+                        &middot; Sample data
+                    @endif
+                </span>
+                <h2 id="progress-title">Level {{ $level }} at a glance</h2>
+            </div>
             <div class="rating-progress-grid">
                 <article class="rating-card rating-progress-card rating-progress-ring">@include('partials.ratings.ring', ['value' => $summary['progress'], 'label' => 'Completion'])<h3>{{ $rating['sample'] ? 'Sample assessment completion' : 'Assessment completion' }}</h3><p>Weighted across {{ implode(', ', array_column($assessment['criteria'], 'id')) }}</p></article>
                 @foreach([
@@ -66,9 +73,6 @@
                 <article class="rating-card rating-progress-card"><div class="rating-total"><strong>{{ $completed }}</strong><span>of {{ $total }}</span></div><h3>{{ $label }}</h3><progress class="rating-progress" max="{{ $total }}" value="{{ $completed }}" aria-label="{{ $label }}{{ $rating['sample'] ? ' (sample)' : '' }}">{{ $completed }} of {{ $total }}</progress><p>{{ $detail }}</p></article>
                 @endforeach
             </div>
-            @if(isset($levels[$level + 1]))
-            <div class="rating-next"><div><span class="eyebrow">Continue the journey</span><h2>Next: Level {{ $level + 1 }} – {{ $levels[$level + 1]['title'] }}</h2><p>Explore the next rating level. Detailed requirements are forthcoming.</p></div><a class="solid-button" href="{{ route('ratings.show', ['level' => $level + 1]) }}">View Level {{ $level + 1 }} <span aria-hidden="true">→</span></a></div>
-            @endif
         </div>
     </section>
     @else

@@ -9,44 +9,6 @@
       document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), {
           passive: true
       });
-      // Bootstrap loads after this script; initialize hover once it is ready.
-      document.addEventListener('DOMContentLoaded', () => {
-          if (!window.bootstrap?.Dropdown) return;
-          const hoverNavigation = window.matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
-          const dropdownToggles = [...document.querySelectorAll('#media-menu, #about-menu, #ratings-menu')];
-          document.querySelectorAll('#primary-navigation .navbar-nav > .nav-item').forEach(navItem => {
-              navItem.addEventListener('mouseenter', () => {
-                  if (!hoverNavigation.matches) return;
-                  dropdownToggles.forEach(toggle => {
-                      if (!navItem.contains(toggle)) bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
-                  });
-              });
-          });
-          document.querySelectorAll('#media-menu, #about-menu, #ratings-menu').forEach(toggle => {
-              const item = toggle.closest('.dropdown');
-              const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
-              let closeTimer;
-              item.addEventListener('mouseenter', () => {
-                  if (!hoverNavigation.matches) return;
-                  document.documentElement.classList.remove('keyboard-navigation');
-                  clearTimeout(closeTimer);
-                  dropdown.show();
-              });
-              item.addEventListener('mouseleave', () => {
-                  if (!hoverNavigation.matches) return;
-                  closeTimer = setTimeout(() => {
-                      const keyboardFocus = document.documentElement.classList.contains('keyboard-navigation') && item.contains(document.activeElement);
-                      if (!item.matches(':hover') && !keyboardFocus) dropdown.hide();
-                  }, 150);
-              });
-              item.addEventListener('focusout', () => {
-                  if (!hoverNavigation.matches) return;
-                  setTimeout(() => {
-                      if (!item.matches(':hover') && !item.contains(document.activeElement)) dropdown.hide();
-                  }, 0);
-              });
-          });
-      });
       const themeToggle = document.querySelector('#theme-toggle');
       if (themeToggle) {
           const syncThemeButton = () => {
@@ -62,6 +24,17 @@
                   localStorage.setItem('portal-theme', theme);
               } catch (_) {}
               syncThemeButton();
+          });
+          // Back/Forward cache and other tabs must follow the latest saved theme.
+          const restoreTheme = () => {
+              try {
+                  document.documentElement.dataset.bsTheme = localStorage.getItem('portal-theme') === 'dark' ? 'dark' : 'light';
+              } catch (_) {}
+              syncThemeButton();
+          };
+          window.addEventListener('pageshow', restoreTheme);
+          window.addEventListener('storage', event => {
+              if (event.key === 'portal-theme' || event.key === null) restoreTheme();
           });
           syncThemeButton();
       }
@@ -138,9 +111,16 @@
           });
           const rebuild = () => {
               const slides = [...newsTrack.children];
-              const step = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(newsTrack).gap);
               const max = Math.max(0, newsTrack.scrollWidth - newsTrack.clientWidth);
-              positions = [...new Set(slides.map((_, i) => Math.min(Math.round(i * step), max)))];
+              const firstLeft = slides[0]?.getBoundingClientRect().left ?? 0;
+              positions = [];
+              slides.forEach(slide => {
+                  let position = Math.max(0, Math.min(slide.getBoundingClientRect().left - firstLeft, max));
+                  // Fractional card widths can produce two stops at the same visual page.
+                  if (max - position <= 2) position = max;
+                  if (!positions.length || position - positions[positions.length - 1] > 2) positions.push(position);
+              });
+              document.querySelector('.news-carousel-controls').hidden = positions.length <= 1;
               dotGroup.replaceChildren();
               positions.forEach((_, i) => {
                   const dot = document.createElement('button');
@@ -262,8 +242,6 @@
           updateArrows();
       }
       const portalSearch = document.querySelector('#portal-search');
-      const navbarSearch = document.querySelector('#navbar-search');
-      navbarSearch?.addEventListener('shown.bs.collapse', () => portalSearch?.querySelector('input').focus());
       if (portalSearch) {
           portalSearch.addEventListener('submit', event => {
               event.preventDefault();
@@ -347,6 +325,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <script src="{{ asset('js/navigation-dropdowns.js?v=' . (filemtime(public_path('js/navigation-dropdowns.js')))) }}" defer></script>
+<script src="{{ asset('js/navbar-search.js?v=' . filemtime(public_path('js/navbar-search.js'))) }}" defer></script>
 <script src="{{ asset('js/page-heroes.js?v=' . (filemtime(public_path('js/page-heroes.js')))) }}" defer></script>
 <script src="{{ asset('js/filters.js?v=' . (filemtime(public_path('js/filters.js')))) }}" defer></script>
 <script src="{{ asset('js/filter-dropdowns.js?v=' . (filemtime(public_path('js/filter-dropdowns.js')))) }}" defer></script>

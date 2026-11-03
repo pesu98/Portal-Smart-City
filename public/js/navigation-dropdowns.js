@@ -1,12 +1,25 @@
 (() => {
-    if (!window.bootstrap?.Dropdown) return;
     const hover = matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
     const links = [...document.querySelectorAll('#primary-navigation .navbar-nav > .nav-item > .nav-link')];
+    // Active indicates the current page, never the dropdown last clicked.
     const currentPageLinks = new Set(links.filter(link => link.classList.contains('active')));
     const updateHighlight = () => {
-        const openMenu = links.find(link => link.classList.contains('show'));
-        links.forEach(link => link.classList.toggle('active', openMenu ? link === openMenu : currentPageLinks.has(link)));
+        links.forEach(link => link.classList.toggle('active', currentPageLinks.has(link)));
     };
+    window.addEventListener('pageshow', () => {
+        links.filter(link => link.classList.contains('show')).forEach(link => {
+            window.bootstrap?.Dropdown.getOrCreateInstance(link).hide();
+        });
+        updateHighlight();
+    });
+    window.addEventListener('popstate', updateHighlight);
+    if (!window.bootstrap?.Dropdown) return;
+    links.forEach(link => link.parentElement.addEventListener('pointerenter', () => {
+        if (!hover.matches) return;
+        links.filter(other => other !== link && other.classList.contains('show')).forEach(other => {
+            bootstrap.Dropdown.getOrCreateInstance(other).hide();
+        });
+    }));
     document.querySelectorAll('#media-menu, #about-menu, #ratings-menu').forEach(trigger => {
         const item = trigger.closest('.dropdown');
         const dropdown = bootstrap.Dropdown.getOrCreateInstance(trigger);
@@ -35,10 +48,6 @@
         });
         // A click after hovering keeps the menu open; subsequent clicks toggle it.
         trigger.addEventListener('click', event => {
-            // Remember the selected menu when its dropdown closes.
-            currentPageLinks.clear();
-            currentPageLinks.add(trigger);
-            links.forEach(link => link.classList.toggle('active', link === trigger));
             if (!openedByHover) return;
             event.preventDefault();
             event.stopPropagation();
