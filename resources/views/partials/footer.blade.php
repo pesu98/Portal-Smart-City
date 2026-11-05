@@ -16,7 +16,9 @@
               <ul class="footer-links">
                   <li><a href="{{ portal_url('index.php') }}">Home</a></li>
                   <li><a href="{{ portal_url('domains.php') }}">Domains</a></li>
+                  @if(config('portal.dashboard_enabled'))
                   <li><a href="{{ portal_url('dashboard.php') }}">Dashboard</a></li>
+                  @endif
                   <li><a href="{{ portal_url('initiatives.php') }}">Initiatives</a></li>
                   <li><a href="{{ portal_url('news.php') }}">News</a></li>
                   <li><a href="{{ portal_url('gallery.php') }}">Gallery</a></li>

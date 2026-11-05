@@ -1,6 +1,6 @@
 @php($submitted = collect($criterion['evidence'])->where('submitted', true)->count())
-<article class="rating-card rating-criterion" aria-labelledby="criterion-{{ $criterion['id'] }}">
-    <div class="rating-criterion-title"><span class="rating-code">{{ $criterion['id'] }}</span><h3 id="criterion-{{ $criterion['id'] }}">{{ $criterion['title'] }}</h3><div class="rating-weight"><strong>{{ $criterion['weight'] }}%</strong><small>Weight</small></div></div>
+<article class="rating-card rating-criterion" aria-labelledby="level-{{ $level }}-criterion-{{ $criterion['id'] }}">
+    <div class="rating-criterion-title"><span class="rating-code">{{ $criterion['id'] }}</span><h3 id="level-{{ $level }}-criterion-{{ $criterion['id'] }}">{{ $criterion['title'] }}</h3><div class="rating-weight"><strong>{{ $criterion['weight'] }}%</strong><small>Weight</small></div></div>
     <div class="rating-between"><span class="rating-badge {{ $criterion['progress'] === 100 ? 'is-achieved' : 'is-progress' }}">{{ $criterion['progress'] === 100 ? 'Completed' : 'In Progress' }}</span><strong>{{ $criterion['progress'] }}%</strong></div>
     <p class="rating-target"><strong>Target</strong> {{ $criterion['target'] }}</p>
     <progress class="rating-progress" max="100" value="{{ $criterion['progress'] }}" aria-label="{{ $criterion['id'] }} {{ $rating['sample'] ? 'sample ' : '' }}completion">{{ $criterion['progress'] }}%</progress>

@@ -11,6 +11,8 @@ class PortalController extends Controller
 {
     public function show(string $page): View
     {
+        abort_if($page === 'dashboard' && ! config('portal.dashboard_enabled'), 404);
+
         $data = $page === 'index'
             ? ['latestNews' => News::orderByDesc('news_date')->orderByDesc('id')->limit(4)->get()]
             : [];
@@ -20,6 +22,8 @@ class PortalController extends Controller
 
     public function legacy(Request $request, string $page): RedirectResponse
     {
+        abort_if($page === 'dashboard' && ! config('portal.dashboard_enabled'), 404);
+
         $url = route($page === 'index' ? 'home' : $page);
         if ($request->getQueryString()) $url .= '?'.$request->getQueryString();
         return redirect()->to($url);
