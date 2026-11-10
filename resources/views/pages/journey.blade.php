@@ -15,7 +15,6 @@ $milestones=[
  ['2023–2026','wave-square','Implementation, Coordination and Monitoring','Initiatives are delivered, coordinated and monitored across the city.'],
  ['2026–2030','flag','Review, Outcome Assessment and Improvement','Results are reviewed and improvements are planned for the next stage.'],
 ];
-$phases=[['2021–2022','Mobilisation and Blueprint Preparation','Getting the programme ready and preparing the blueprint.'],['2022–2023','Smart City Planning and Programme Design','Planning the smart city and designing its programmes.'],['2023–2026','Implementation, Coordination and Monitoring','Delivering initiatives while coordinating and monitoring progress.'],['2026–2030','Review, Outcome Assessment and Improvement','Reviewing outcomes and improving for the years ahead.']];
 @endphp
 @section('content')
 
@@ -28,9 +27,6 @@ $phases=[['2021–2022','Mobilisation and Blueprint Preparation','Getting the pr
 foreach($milestones as $index=>[$year,$icon,$title,$description]): $state=$index===8?'current':($index===9?'upcoming':'completed');
 @endphp<li class="jy-milestone {!! $state !!}"><span class="jy-node" aria-hidden="true"></span><article class="jy-card" data-jy-reveal><div class="jy-card-top"><span class="jy-year"><i class="fa-solid fa-{!! $icon !!} jy-icon" aria-hidden="true"></i>{!! $year !!}</span><span class="jy-status {!! $state !!}">{!! $state==='current'?'Current phase':ucfirst($state) !!}</span></div><h3>{!! $title !!}</h3><p>{!! $description !!}</p></article></li>@endforeach
 </ol></section>
-<section class="jy-section"><header class="jy-section-heading" data-jy-reveal><span class="jy-kicker">Roadmap</span><h2>Johor Smart City Blueprint Roadmap<br>2022–2030</h2><p>Four phases guiding the blueprint from preparation to review.</p></header><div class="jy-phase-grid">@php
-foreach($phases as $index=>[$year,$title,$description]): $state=$index===2?'current':($index===3?'upcoming':'completed');
-@endphp<article class="jy-card jy-phase {!! $state !!}" data-jy-reveal><div class="jy-card-top"><span class="jy-number">{!! $index+1 !!}</span><span class="jy-status {!! $state !!}">{!! $state==='current'?'Current phase':ucfirst($state) !!}</span></div><strong class="jy-phase-year">{!! $year !!}</strong><h3>{!! $title !!}</h3><p>{!! $description !!}</p></article>@endforeach</div></section>
 <section class="jy-section"><header class="jy-section-heading" data-jy-reveal><span class="jy-kicker">Key milestones</span><h2>Journey highlights</h2></header><div class="jy-highlight-grid">@foreach([['mobile-screen-button','Digital transformation','Services moving online for easier access.'],['bolt','Smart City initiatives launched','Initiatives introduced across the seven domains.'],['people-group','Strategic collaborations','Partnerships that strengthen delivery.'],['leaf','Sustainability progress','Steps towards a greener, more resilient city.']] as [$icon,$title,$description])<article class="jy-card" data-jy-reveal><i class="fa-solid fa-{!! $icon !!} jy-icon" aria-hidden="true"></i><h3>{!! $title !!}</h3><p>{!! $description !!}</p></article>@endforeach</div></section>
 </div></main><script src="{{ asset('js/journey.js?v=' . (filemtime(public_path('js/journey.js')))) }}" defer></script>
 

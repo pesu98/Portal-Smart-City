@@ -492,7 +492,7 @@
 
 @media(min-width:992px) and (prefers-reduced-motion:no-preference) {
     .about-motion .about-story {
-        height: 200svh
+        height: calc(100svh + var(--about-story-runway, 100svh))
     }
 
     .about-motion .about-story-stage {

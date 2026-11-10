@@ -39,7 +39,7 @@
 }
 
 /* Compact store download cards, scoped to the ParkMax initiative. */
-.pm-store-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:680px; margin-top:24px; }
+.pm-store-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; width:100%; margin-top:24px; }
 .pm-store-card { display:flex; align-items:center; gap:18px; min-height:116px; padding:22px 24px; border:1px solid #244e70; border-radius:18px; background:linear-gradient(120deg,#102d4a,#123c50); color:#fff; text-decoration:none; box-shadow:0 8px 22px #0b314513; transition:transform .2s,box-shadow .2s,border-color .2s; }
 .pm-store-logo { width:42px; height:44px; flex-shrink:0; }
 .pm-store-copy { display:flex; flex-direction:column; min-width:0; gap:3px; }
@@ -51,5 +51,5 @@
 .pm-store-card:focus-visible { outline:3px solid #009da9; outline-offset:5px; }
 [data-bs-theme="dark"] .pm-store-card { border-color:#365d77; background:linear-gradient(120deg,#112a40,#123c48); }
 [data-bs-theme="dark"] .pm-store-card:hover { border-color:#78dfdb; }
-@media(max-width:575px) { .pm-store-grid { grid-template-columns:1fr; max-width:360px; } .pm-store-card { min-height:106px; padding:20px 22px; } }
+@media(max-width:575px) { .pm-store-grid { grid-template-columns:1fr; } .pm-store-card { min-height:106px; padding:20px 22px; } }
 @media(prefers-reduced-motion:reduce) { .pm-store-card { transition:none; } .pm-store-card:hover { transform:none; } }

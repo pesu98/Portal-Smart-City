@@ -20,7 +20,7 @@ $pageStyles = ['css/about-governance.css'];
     <div><span class="ag-label">Governance overview</span>
       <h2 id="overview-title">A shared direction.<br><em>Coordinated action.</em></h2>
       <p>The Unit Bandar Pintar (Smart City Unit) of Majlis Bandaraya Iskandar Puteri guides smart city planning and development under the supervision of the Mayor.</p>
-      <p>The unit coordinates, facilitates, implements and monitors initiatives with departments and partners. Its work connects technology with urban needs to support better public services and quality of life.</p>
+      <p>Working with council departments and partners, it connects technology with urban needs to improve public services and quality of life.</p>
       <a class="ag-source" href="https://www.mbip.gov.my/pengurusan/jabatan-bahagian-unit?id=38">Read MBIP’s Smart City Unit profile ↗</a>
     </div>
     <figure><img src="{{ asset('images/mbip.jpeg') }}" alt="Majlis Bandaraya Iskandar Puteri" loading="lazy">
@@ -71,14 +71,11 @@ $pageStyles = ['css/about-governance.css'];
     <div class="ag-roles">
       @foreach(
         [
-          ['fa-compass', 'Strategic planning', 'Guide smart city development in line with relevant state and local plans.'],
-          ['fa-network-wired', 'Digital infrastructure', 'Facilitate digital infrastructure and technology-enabled services.'],
-          ['fa-laptop', 'Digital transformation', 'Support the digitalisation of council operations and public services.'],
+          ['fa-compass', 'Strategic planning & governance', 'Guide development in line with state and local plans, support smart city policies and assist relevant governance committees.'],
+          ['fa-network-wired', 'Digital infrastructure & transformation', 'Facilitate digital infrastructure and support the digitalisation of council operations and public services.'],
           ['fa-chart-line', 'Data & analytics', 'Develop data resources and analytics to support informed planning and decisions.'],
-          ['fa-handshake', 'Coordination & collaboration', 'Coordinate projects across council departments, government agencies, private organisations and other stakeholders.'],
-          ['fa-list-check', 'Smart city monitoring', 'Coordinate and monitor initiatives and their implementation progress.'],
+          ['fa-handshake', 'Coordination & monitoring', 'Coordinate projects with departments, agencies and external stakeholders, and monitor implementation progress.'],
           ['fa-lightbulb', 'Innovation & technology', 'Study and evaluate technologies and innovative solutions suited to urban challenges.'],
-          ['fa-landmark', 'Policies & governance', 'Support smart city policies, planning and the work of relevant governance committees.'],
           ['fa-display', 'Urban operations', 'Plan and manage IPCCC operations to support city monitoring and operational coordination.']
         ] as [$icon, $title, $description]
       )
@@ -88,29 +85,7 @@ $pageStyles = ['css/about-governance.css'];
         </article>
       @endforeach
     </div>
-  </section>
-  <section class="container ag-section ag-initiative-section" aria-labelledby="initiatives-title">
-    <div class="ag-heading"><span class="ag-label">Initiatives in focus</span>
-      <h2 id="initiatives-title">Connecting governance with practical solutions</h2>
-      <p>These examples appear in MBIP's Smart City Unit profile. They illustrate the scope of its work; their inclusion does not confirm current availability or implementation status.</p>
-    </div>
-    <div class="ag-initiatives">
-      @foreach([
-        ['fa-display', 'Iskandar Puteri Command and Control Centre (IPCCC)', 'City monitoring and operational coordination, bringing information together to support urban management.'],
-        ['fa-mobile-screen-button', 'Super Apps for Greater JB', 'A shared access point for digital services from local authorities and agencies across Greater JB.'],
-        ['fa-square-parking', 'Smart Parking', 'Digital parking payments as an example of technology-enabled public services.'],
-        ['fa-bullhorn', 'Smart Digital Display', 'Digital displays for municipal information, traffic updates and public announcements.'],
-        ['fa-database', 'Open Data Policy', 'Planned guidance for local authority data management, aligned with national and state policies.'],
-        ['fa-recycle', 'Smart Deep Collection System (SDCS)', 'A proposed use of connected collection equipment and sensors to support waste monitoring.'],
-      ] as [$icon, $title, $description])
-        <article class="ag-card">
-          <span class="ag-icon"><i class="fa-solid {{ $icon }}" aria-hidden="true"></i></span>
-          <h3>{{ $title }}</h3>
-          <p>{{ $description }}</p>
-        </article>
-      @endforeach
-    </div>
-    <a class="ag-source" href="https://www.mbip.gov.my/pengurusan/jabatan-bahagian-unit?id=38">View the initiative descriptions in MBIP's official unit profile ↗</a>
+    <a class="ag-source" href="{{ route('initiatives') }}">See all smart city initiatives <span aria-hidden="true">&rarr;</span></a>
   </section>
   <section class="ag-tint ag-section" aria-labelledby="partners-title">
     <div class="container">

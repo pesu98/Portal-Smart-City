@@ -68,7 +68,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
     <div class="container journey-layout">
       <div class="journey-copy reveal"><span class="eyebrow">Johor's path forward</span>
         <h2 id="journey-title">Johor Smart City Blueprint Roadmap 2022–2030</h2>
-        <p>The roadmap guides smart city development across four phases, from blueprint preparation and planning to implementation, monitoring and continuous improvement.</p><a class="btn solid-button glass-button" href="https://www.mbip.gov.my/en/iskandar-puteri-mampan/smart-city">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <p>The roadmap guides smart city development across four phases, from blueprint preparation and planning to implementation, monitoring and continuous improvement.</p><a class="btn solid-button glass-button" href="https://jpbd.johor.gov.my/?page_id=672">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <ol class="timeline reveal" aria-label="Johor Smart City Blueprint roadmap phases">
         <li><span class="phase-year">2021–2022</span><span class="timeline-dot"></span><strong>Phase 1</strong><small>Mobilisation and blueprint preparation</small></li>

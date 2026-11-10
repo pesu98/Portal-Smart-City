@@ -127,7 +127,7 @@
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = 0;
-    revealHold = false;
+    if (reduce.matches) revealHold = false;
     section.classList.toggle('is-scroll-animated', !reduce.matches);
     section.style.setProperty('--story-top', `${Math.min(header?.offsetHeight || 80, innerHeight * .25)}px`);
     schedule();

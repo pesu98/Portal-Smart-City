@@ -24,6 +24,15 @@
     window.scrollTo({ top: position, behavior: 'instant' });
     schedule();
   }
+  function releaseCompactView() {
+    compactHoldY = null;
+    const rect = story.getBoundingClientRect();
+    // Remove unused sticky space without changing the current picture position.
+    // The next native scroll can now carry the completed section upwards.
+    if (rect.top <= 1 && rect.bottom >= stage.offsetHeight) {
+      story.style.setProperty('--about-story-runway', Math.max(0, Math.ceil(-rect.top)) + 'px');
+    }
+  }
   function holdStoryEntry() {
     entryHeld = true;
     storyStep = 0;
@@ -61,6 +70,7 @@
       return;
     }
     if (rect.top > 1) {
+      story.style.removeProperty('--about-story-runway');
       storyStep = 0;
       entryHeld = false;
       compactHoldY = null;
@@ -127,7 +137,7 @@
     // settles, consume this gesture's momentum until a fresh downward scroll.
     if (compactHoldY !== null) {
       if (newGesture && glide >= .999) {
-        compactHoldY = null;
+        releaseCompactView();
       } else {
         event.preventDefault();
       }
@@ -164,7 +174,7 @@
     const photoHeld = storyStep === 1 && rect.top <= 1 && rect.bottom >= stage.offsetHeight;
     if (!entryHeld && !photoHeld && compactHoldY === null) return;
     if (compactHoldY !== null && glide >= .999 && !event.repeat) {
-      compactHoldY = null;
+      releaseCompactView();
       return;
     }
     event.preventDefault();
@@ -186,7 +196,7 @@
       if (direction < 0) compactHoldY = null;
       // Also stop at the section for keyboard, scrollbar and anchor scrolling.
       if (direction > 0 && compactHoldY !== null) {
-        if (newGesture && glide >= .999) compactHoldY = null;
+        if (newGesture && glide >= .999) releaseCompactView();
         else window.scrollTo({ top: compactHoldY, behavior: 'instant' });
       } else if (direction > 0 && storyStep === 0 && story.getBoundingClientRect().top <= 0) {
         if (entryHeld && newGesture) {
