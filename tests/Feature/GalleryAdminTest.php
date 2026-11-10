@@ -138,7 +138,7 @@ class GalleryAdminTest extends TestCase
 
     public function test_upload_batch_limit_and_count(): void {
         $this->admin(); $album=$this->album();
-        $files=[]; for($i=0;$i<11;$i++) $files[]=UploadedFile::fake()->image("photo{$i}.jpg");
+        $files=[]; for($i=0;$i<6;$i++) $files[]=UploadedFile::fake()->image("photo{$i}.jpg");
         $this->post(route('admin.gallery.images.store',$album),['images'=>$files])->assertSessionHasErrors('images');
         $files=[]; for($i=0;$i<4;$i++) $files[]=UploadedFile::fake()->image("photo{$i}.jpg")->size(10240);
         $this->post(route('admin.gallery.images.store',$album),['images'=>$files])->assertSessionHasErrors('images');
@@ -230,5 +230,63 @@ class GalleryAdminTest extends TestCase
         $this->call('GET','http://localhost/smart-iskandar-puteri/public/gallery',[],[],[],[
             'SCRIPT_NAME'=>'/smart-iskandar-puteri/public/index.php','SCRIPT_FILENAME'=>public_path('index.php'),'PHP_SELF'=>'/smart-iskandar-puteri/public/index.php',
         ])->assertOk()->assertSee('http://localhost/smart-iskandar-puteri/public/storage/gallery/images/photo.jpg',false);
+    }
+
+    public function test_album_limit_counts_existing_images_and_rejects_the_whole_batch(): void {
+        $this->admin(); $album=$this->album();
+        for ($i=0; $i<4; $i++) $this->photo($album, "existing{$i}.jpg", $i+1);
+        $before=Storage::disk('public')->allFiles('gallery');
+        $params=['album'=>$album,'flow'=>'add'];
+        $this->get(route('admin.gallery.images.index',$params))->assertOk()
+            ->assertViewHas('remainingSlots',1)->assertSee('data-gallery-remaining="1"',false);
+        $this->from(route('admin.gallery.images.index',$params))->post(route('admin.gallery.images.store',$params),[
+            'images'=>[UploadedFile::fake()->image('one.jpg'),UploadedFile::fake()->image('two.jpg')],
+        ])->assertRedirect(route('admin.gallery.images.index',$params))->assertSessionHasErrors('images');
+        $this->assertSame(4,$album->images()->count());
+        $this->assertSame($before,Storage::disk('public')->allFiles('gallery'));
+    }
+
+    public function test_five_images_are_allowed_but_a_sixth_is_blocked_and_cover_is_separate(): void {
+        $this->admin(); $album=$this->album(['cover_image'=>'gallery/covers/cover.jpg']);
+        Storage::disk('public')->put($album->cover_image,'cover');
+        $files=[]; for($i=0;$i<5;$i++) $files[]=UploadedFile::fake()->image("photo{$i}.jpg");
+        $this->post(route('admin.gallery.images.store',$album),['images'=>$files])->assertSessionHasNoErrors();
+        $this->assertSame(5,$album->images()->count());
+        $before=Storage::disk('public')->allFiles('gallery');
+        $this->post(route('admin.gallery.images.store',$album),['images'=>[UploadedFile::fake()->image('sixth.jpg')]])->assertSessionHasErrors('images');
+        $this->assertSame(5,$album->images()->count());
+        $this->assertSame($before,Storage::disk('public')->allFiles('gallery'));
+        $response=$this->get(route('admin.gallery.images.index',$album))->assertOk()->assertViewHas('remainingSlots',0)->assertSee('Album limit reached');
+        $dom=new \DOMDocument(); @$dom->loadHTML($response->getContent()); $xpath=new \DOMXPath($dom);
+        $this->assertSame(1,$xpath->query('//input[@id="gallery-files" and @disabled]')->length);
+        $this->assertSame(2,$xpath->query('//button[@data-gallery-browse="gallery-files" and @disabled]')->length);
+        Storage::disk('public')->assertExists($album->cover_image);
+        $other=$this->album(['title'=>'Other']);
+        $this->post(route('admin.gallery.images.store',$other),['images'=>[UploadedFile::fake()->image('other.jpg')]])->assertSessionHasNoErrors();
+        $this->assertSame(1,$other->images()->count());
+    }
+
+    public function test_deleting_a_photo_frees_one_slot(): void {
+        $this->admin(); $album=$this->album();
+        for ($i=0; $i<5; $i++) $this->photo($album, "photo{$i}.jpg", $i+1);
+        $image=$album->images()->firstOrFail();
+        $this->delete(route('admin.gallery.images.destroy',$album),['selected'=>[$image->id]])->assertSessionHasNoErrors();
+        $this->get(route('admin.gallery.images.index',$album))->assertOk()->assertViewHas('remainingSlots',1);
+        $this->post(route('admin.gallery.images.store',$album),['images'=>[UploadedFile::fake()->image('replacement.jpg')]])->assertSessionHasNoErrors();
+        $this->assertSame(5,$album->images()->count());
+    }
+
+    public function test_older_albums_over_limit_keep_images_and_can_still_edit_and_delete(): void {
+        $this->admin(); $album=$this->album();
+        for ($i=0; $i<6; $i++) $this->photo($album, "legacy{$i}.jpg", $i+1);
+        $this->get(route('admin.gallery.images.index',$album))->assertOk()->assertViewHas('remainingSlots',0);
+        $image=$album->images()->firstOrFail();
+        $this->put(route('admin.gallery.images.update',$album),['images'=>[['id'=>$image->id,'caption'=>'Updated','sort_order'=>8]]])->assertSessionHasNoErrors();
+        $this->post(route('admin.gallery.images.store',$album),['images'=>[UploadedFile::fake()->image('extra.jpg')]])->assertSessionHasErrors('images');
+        $this->assertSame(6,$album->images()->count());
+        $this->assertSame('Updated',$image->fresh()->caption);
+        $this->delete(route('admin.gallery.images.destroy',$album),['selected'=>[$image->id]])->assertSessionHasNoErrors();
+        $this->assertSame(5,$album->images()->count());
+        $this->get(route('admin.gallery.images.index',$album))->assertOk()->assertViewHas('remainingSlots',0);
     }
 }

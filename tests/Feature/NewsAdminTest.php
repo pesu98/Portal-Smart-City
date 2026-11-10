@@ -125,7 +125,7 @@ class NewsAdminTest extends TestCase
         ]))->assertSessionHasNoErrors()->assertRedirect(route('admin.news.index'));
         $news = News::firstOrFail();
         $this->assertSame('mobility', $news->domain);
-        $this->get(route('admin.news.edit', $news))->assertSee('value="mobility" selected', false)->assertDontSee('External URL')->assertDontSee('for="source"', false);
+        $this->get(route('admin.news.edit', $news))->assertSee('value="mobility" selected', false)->assertSee('External News')->assertSee('External URL');
         $this->get(route('admin.news.index'))->assertSee('Smart Mobility');
         $response = $this->get(route('news'))->assertOk();
         $this->assertSame(3, substr_count($response->getContent(), 'aria-label="Domain: Smart Mobility"'));

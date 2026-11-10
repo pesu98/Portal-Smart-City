@@ -14,6 +14,7 @@
     zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('is-dragging'); });
     zone.addEventListener('drop', e => {
       e.preventDefault(); zone.classList.remove('is-dragging');
+      if (input.disabled) return;
       if (!input.multiple && e.dataTransfer.files.length !== 1) { showError(input.form, 'Please select one cover image.'); return; }
       input.files = e.dataTransfer.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -26,7 +27,7 @@
   function validate(files) {
     if (files.some(f => !['image/jpeg', 'image/png', 'image/webp'].includes(f.type))) return 'Use JPG, PNG or WebP images.';
     if (files.some(f => f.size > 10 * 1024 * 1024)) return 'Each image must not exceed 10 MB.';
-    if (files.length > 10) return 'Select up to 10 images per batch.';
+
     if (files.reduce((sum,f) => sum + f.size, 0) > 30 * 1024 * 1024) return 'Select up to 30 MB in one batch.';
     return '';
   }
@@ -57,10 +58,15 @@
     const input = upload.querySelector('#gallery-files');
     const grid = upload.querySelector('[data-gallery-pending]');
     const actions = upload.querySelector('[data-gallery-upload-actions]');
+    const remaining = Number(upload.dataset.galleryRemaining);
+    const limit = Number(upload.dataset.galleryLimit);
+    const validateUpload = files => files.length > remaining
+      ? 'Each album can contain up to ' + limit + ' images. ' + (remaining ? 'You can add ' + remaining + ' more image(s).' : 'Delete an existing image before uploading another.')
+      : validate(files);
     let urls = [];
     function render() {
       urls.forEach(url => URL.revokeObjectURL(url)); urls = []; grid.replaceChildren();
-      const files = [...input.files]; const error = validate(files); showError(upload, error);
+      const files = [...input.files]; const error = validateUpload(files); showError(upload, error);
       if (error) input.value = '';
       actions.hidden = !!error || !files.length;
       if (actions.hidden) return;
@@ -75,6 +81,11 @@
       });
     }
     input.addEventListener('change', render);
+    upload.addEventListener('submit', event => {
+      const files = [...input.files];
+      const error = validateUpload(files) || (!files.length ? 'Choose at least one image to upload.' : '');
+      if (error) { event.preventDefault(); showError(upload, error); }
+    });
     upload.querySelector('[data-gallery-upload-clear]').addEventListener('click', () => { input.value = ''; render(); });
     window.addEventListener('pagehide', () => urls.forEach(url => URL.revokeObjectURL(url)));
   }

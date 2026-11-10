@@ -10,6 +10,28 @@
             @csrf
             @if($news->exists) @method('PUT') @endif
             <div class="admin-field">
+                <label for="news_type">News Type <span class="admin-required">*</span></label>
+                <select id="news_type" name="news_type" required aria-describedby="news-type-help">
+                    <option value="internal" @selected(old('news_type', $news->news_type ?? 'internal') === 'internal')>Portal News</option>
+                    <option value="external" @selected(old('news_type', $news->news_type) === 'external')>External News</option>
+                </select>
+                <p class="admin-help" id="news-type-help">Portal news opens a full article here. External news opens the original publisher's website.</p>
+                @error('news_type')<p class="admin-field-error">{{ $message }}</p>@enderror
+            </div>
+            <div data-external-news-fields>
+                <div class="admin-field">
+                    <label for="source_name">Source / Publisher <span class="admin-required">*</span></label>
+                    <input id="source_name" name="source_name" type="text" maxlength="100" value="{{ old('source_name', $news->source_name) }}" placeholder="e.g. Berita Harian or The Star" aria-describedby="source_name-error" @error('source_name') aria-invalid="true" @enderror>
+                    @error('source_name')<p class="admin-field-error" id="source_name-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="admin-field">
+                    <label for="external_url">External URL <span class="admin-required">*</span></label>
+                    <input id="external_url" name="external_url" type="url" maxlength="2048" value="{{ old('external_url', $news->external_url) }}" placeholder="https://..." aria-describedby="external-url-help @error('external_url') external_url-error @enderror" @error('external_url') aria-invalid="true" @enderror>
+                    <p class="admin-help" id="external-url-help">Required for external news only. Link directly to the original article.</p>
+                    @error('external_url')<p class="admin-field-error" id="external_url-error">{{ $message }}</p>@enderror
+                </div>
+            </div>
+            <div class="admin-field">
                 <div class="admin-label-row"><label for="title">News Title <span class="admin-required">*</span></label><span id="title-counter" class="admin-muted">{{ mb_strlen(old('title', $news->title ?? '')) }} / 120</span></div>
                 <input id="title" name="title" type="text" maxlength="120" required value="{{ old('title', $news->title) }}" placeholder="Enter the news headline" @class(['is-invalid'=>$errors->has('title')]) aria-describedby="title-counter @error('title') title-error @enderror" @error('title') aria-invalid="true" @enderror>
                 @error('title')<p class="admin-field-error" id="title-error"><x-admin.icon name="alert" />{{ $message }}</p>@enderror
@@ -53,10 +75,10 @@
                 @error('short_description')<p class="admin-field-error" id="short_description-error">{{ $message }}</p>@enderror
             </div>
             <div class="admin-field">
-                <label for="content">Full News Content <span class="admin-required">*</span></label>
-                <textarea id="content" name="content" rows="14" maxlength="200000" required placeholder="Write the full news article here" @class(['is-invalid'=>$errors->has('content')]) aria-describedby="content-help @error('content') content-error @enderror" @error('content') aria-invalid="true" @enderror>{{ old('content', $news->content) }}</textarea>
+                <label for="content">Full News Content <span class="admin-required" data-content-required>*</span></label>
+                <textarea id="content" name="content" rows="14" maxlength="200000" placeholder="Write the full news article here" @class(['is-invalid'=>$errors->has('content')]) aria-describedby="content-help @error('content') content-error @enderror" @error('content') aria-invalid="true" @enderror>{{ old('content', $news->content) }}</textarea>
                 @error('content')<p class="admin-field-error" id="content-error">{{ $message }}</p>@enderror
-                <p class="admin-help" id="content-help">Use blank lines between paragraphs. For a section heading, start a new line with ## followed by the heading. HTML is not required.</p>
+                <p class="admin-help" id="content-help">Required for portal news; optional for external news. Use blank lines between paragraphs. For a section heading, start a new line with ## followed by the heading. HTML is not required.</p>
             </div>
             <div class="admin-form-actions"><button class="admin-button" type="submit"><x-admin.icon name="check" />{{ $news->exists ? 'Save Changes' : 'Save News' }}</button><button class="admin-button is-soft" type="submit" formaction="{{ route('admin.news.preview', $news->exists ? $news : []) }}" formtarget="_blank"><x-admin.icon name="eye" />Preview</button><a class="admin-cancel" href="{{ route('admin.news.index') }}">Cancel</a></div>
         </form>
@@ -64,7 +86,7 @@
     <aside class="admin-info-stack" aria-label="Publishing guidance">
         <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="check" /></span>Publishing Tips</h2><ul class="admin-tips"><li><x-admin.icon name="check" />Use a short, clear headline that summarises the news.</li><li><x-admin.icon name="check" />Set the date to when the news was announced.</li><li><x-admin.icon name="check" />Use Preview to check how it looks before saving.</li><li><x-admin.icon name="check" />Saving publishes your news immediately on the public portal.</li></ul></section>
         <section class="admin-card admin-info-card"><h2><span class="admin-info-icon is-blue"><x-admin.icon name="image" /></span>Recommended Image Size</h2><strong class="admin-image-size">1200 × 630 px</strong><p>Landscape, 16:9 or similar. JPG, PNG or WebP, up to 10 MB. Keep key content away from the edges.</p></section>
-        <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="link" /></span>Portal News</h2><p>Your article opens directly on this portal. Preview opens the full article in a new tab without publishing it.</p></section>
+        <section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="link" /></span>Portal News</h2><p>Choose Portal News for your own article, or External News for coverage by another publisher. Preview checks your unsaved details without publishing them.</p></section>
     </aside>
 </div>
 @endsection

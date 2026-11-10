@@ -11,14 +11,17 @@ class PublicNewsController extends Controller
     {
         $allNews = News::orderByDesc('news_date')->orderByDesc('id')->get()->map(fn (News $news) => [
             $news->title, $news->short_description, $news->news_date->toDateString(), $news->news_date->format('j M Y'),
-            'News', $news->image_url, $news->title, route('news.show', $news), $news->domain,
+            'News', $news->image_url, $news->title, $news->article_url, $news->domain,
+            $news->is_external ? $news->source_name : null,
         ])->all();
 
         return view('pages.news', compact('allNews'));
     }
 
-    public function show(News $news): View
+    public function show(News $news): View|\Illuminate\Http\RedirectResponse
     {
+        if ($news->has_external_link) return redirect()->away($news->external_url);
+
         $relatedNews = News::where('id', '!=', $news->id)
             ->when($news->domain, fn ($query) => $query->orderByRaw('CASE WHEN domain = ? THEN 0 ELSE 1 END', [$news->domain]))
             ->orderByDesc('news_date')->orderByDesc('id')->limit(3)->get();

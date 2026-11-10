@@ -6,8 +6,9 @@
     </div>
     <div class="news-content">
         <h3 class="news-title">
-            <a class="home-news-link" href="{{ route('news.show', $story) }}">{{ $story->title }}</a>
+            <a class="home-news-link" href="{{ $story->article_url }}">{{ $story->title }}</a>
         </h3>
+        @if($story->is_external)<small class="news-source">Source: {{ $story->source_name }} &nearr;</small>@endif
         <div class="news-bottom"><x-news-domain-tag :domain="$story->domain" /><i class="fa-solid fa-arrow-right news-open-arrow" aria-hidden="true"></i></div>
     </div>
 </article>

@@ -8,6 +8,17 @@
   }));
   const form = document.querySelector('[data-news-form]');
   if (!form) return;
+  const type = form.querySelector('#news_type');
+  const externalFields = form.querySelector('[data-external-news-fields]');
+  function updateNewsType() {
+    const external = type.value === 'external';
+    externalFields.hidden = !external;
+    ['source_name', 'external_url'].forEach(id => { form.querySelector('#' + id).required = external; });
+    form.querySelector('#content').required = !external;
+    form.querySelector('[data-content-required]').hidden = external;
+  }
+  type.addEventListener('change', updateNewsType);
+  updateNewsType();
   const title = form.querySelector('#title');
   const count = form.querySelector('#title-counter');
   const input = form.querySelector('#image');

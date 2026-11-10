@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class GalleryAlbum extends Model
 {
+    public const MAX_IMAGES = 5;
+
     protected $attributes = ['status' => 'draft'];
     public function getCoverUrlAttribute(): string
     {

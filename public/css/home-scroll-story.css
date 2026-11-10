@@ -98,7 +98,8 @@
 }
 
 .city-scroll-story.is-scroll-animated {
-    height: 300svh;
+    /* A short reveal runway instead of two extra screens of pinned scrolling. */
+    height: calc(100svh - var(--story-top, 80px) + var(--story-runway, 180px));
 }
 
 .is-scroll-animated .city-story-stage {

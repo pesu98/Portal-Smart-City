@@ -25,13 +25,14 @@ $stories = array_slice($allNews, 0, 5);
         @if(empty($stories))<p role="status">No news has been published yet. Please check back soon.</p>@endif
         <div class="news-recent-layout" @if(empty($stories)) hidden @endif>
             <div class="news-feature" aria-label="Featured news" aria-roledescription="carousel">
-                @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain])
+                @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                     <article class="news-feature-slide" id="news-feature-{!! $index !!}" aria-label="{!! $index + 1 !!} of {!! count($stories) !!}" aria-roledescription="slide" {!! $index ? 'hidden' : '' !!}>
                         <div class="news-feature-image"><img src="{{ $image }}" alt="{{ $alt }}" {!! $index ? 'loading="lazy"' : 'fetchpriority="high"' !!}><time datetime="{!! $date !!}">{!! $label !!}</time><span>{!! $category !!}</span></div>
                         <div class="news-feature-copy">
                             <x-news-domain-tag :domain="$domain" />
+                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif
                             <h3>{!! htmlspecialchars($title) !!}</h3>
-                            @if($description)<p>{{ $description }}</p>@endif @if($articleUrl)<a class="news-button" href="{{ $articleUrl }}">View News <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
+                            @if($description)<p>{{ $description }}</p>@endif @if($articleUrl)<a class="news-button" href="{{ $articleUrl }}">{{ $sourceName ? 'View Source' : 'View News' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
                         </div>
                     </article>
                 @endforeach
@@ -41,10 +42,11 @@ $stories = array_slice($allNews, 0, 5);
                 <span id="news-feature-status" role="status" aria-live="polite" class="visually-hidden"></span>
             </div>
             <div class="news-side-list">
-                @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain])
+                @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                     <a class="news-side-item" data-story="{!! $index !!}" @if($articleUrl) href="{{ $articleUrl }}" @endif {!! $index < 1 || $index > 3 ? 'hidden' : '' !!}><img src="{{ $image }}" alt="" loading="lazy">
                         <div><time datetime="{!! $date !!}">{!! $label !!}</time>
                             <x-news-domain-tag :domain="$domain" />
+                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif
                             <h3>{!! htmlspecialchars($title) !!}</h3>
                         </div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
@@ -62,13 +64,14 @@ $stories = array_slice($allNews, 0, 5);
             <label class="news-year-select"><span>Year</span><select id="news-year" aria-controls="news-grid"><option value="all">All Years</option>@foreach($years as $year)<option value="{!! $year !!}">{!! $year !!}</option>@endforeach</select></label>
         </div>
         <div class="news-browse-grid" id="news-grid">
-            @foreach($allNews as [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain])
+            @foreach($allNews as [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                 <article class="news-tile" data-year="{!! substr($date, 0, 4) !!}" data-keywords="{!! htmlspecialchars($title . ' ' . $description . ' ' . $category . ' ' . (\App\Models\News::DOMAINS[$domain] ?? ''), ENT_QUOTES, 'UTF-8') !!}">
                     <a @if($articleUrl) href="{{ $articleUrl }}" @endif aria-label="{!! htmlspecialchars($title, ENT_QUOTES, 'UTF-8') !!}"><img src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
-                        <div class="news-tile-top"><div class="news-tile-meta"><time datetime="{!! $date !!}">{!! $label !!}</time><x-news-domain-tag :domain="$domain" /></div><i class="fa-solid fa-link" aria-hidden="true"></i></div>
+                        <div class="news-tile-top"><div class="news-tile-meta"><time datetime="{!! $date !!}">{!! $label !!}</time><x-news-domain-tag :domain="$domain" />
+                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif</div><i class="fa-solid fa-link" aria-hidden="true"></i></div>
                         <h3>{!! htmlspecialchars($title) !!}</h3>
                         @if($description)<p class="news-tile-description">{{ $description }}</p>@endif
-                        <span class="news-tile-read-more">Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <span class="news-tile-read-more">{{ $sourceName ? 'Read at Source' : 'Read More' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </a>
                 </article>
             @endforeach

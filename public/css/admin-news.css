@@ -18,3 +18,8 @@
 .admin-field textarea.is-invalid{border-color:#ff6975;background:#fff8f8}
 
 .admin-field select.is-invalid{border-color:#ff6975;background:#fff8f8}
+
+.admin-news-title-copy { min-width: 0; max-width: 310px; }
+.admin-news-title-copy > a { font-weight: 600; line-height: 1.5; }
+.admin-news-title-copy > a:hover { color: #0967bf; }
+.admin-news-title-copy > small { display: block; margin-top: 5px; overflow-wrap: anywhere; }

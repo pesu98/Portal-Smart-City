@@ -31,6 +31,6 @@
 </section>
 <div class="admin-form-actions gallery-form-footer"><button class="admin-button" name="next" value="images" type="submit">Next<span aria-hidden="true">&rarr;</span></button><a class="admin-cancel" href="{{ route('admin.gallery.index') }}">Cancel</a></div>
 </form>
-<aside class="admin-info-stack"><section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="alert" /></span>Album Guidelines</h2><div class="gallery-guideline"><h3>Cover image size</h3><p>Use <strong>1200 &times; 800 px</strong> (3:2 landscape). JPG, PNG or WebP, up to 10 MB. Keep key subjects near the centre.</p></div><div class="gallery-guideline"><h3>How sorting works</h3><p>Albums are listed by album date, newest first. You can still arrange photos inside each album under Manage Images.</p></div></section></aside>
+<aside class="admin-info-stack"><section class="admin-card admin-info-card"><h2><span class="admin-info-icon"><x-admin.icon name="alert" /></span>Album Guidelines</h2><div class="gallery-guideline"><h3>Cover image size</h3><p>Use <strong>1200 &times; 800 px</strong> (3:2 landscape). JPG, PNG or WebP, up to 10 MB. Keep key subjects near the centre. Each album can hold up to {{ \App\Models\GalleryAlbum::MAX_IMAGES }} photos in addition to its cover.</p></div><div class="gallery-guideline"><h3>How sorting works</h3><p>Albums are listed by album date, newest first. You can still arrange photos inside each album under Manage Images.</p></div></section></aside>
 </div>
 @endsection

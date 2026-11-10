@@ -36,19 +36,25 @@ $articleImage = $isPreview ? $previewImage : $news->image_url;
         </header>
         @if($articleImage)<figure class="news-article-figure"><img class="news-article-image" src="{{ $articleImage }}" alt="{{ $news->title }}" fetchpriority="high"></figure>@endif
         <div class="news-article-body">
+            @if($news->is_external)
+                <p>Source: {{ $news->source_name }}</p>
+                @if($news->has_external_link)<p><a class="news-button" href="{{ $news->external_url }}">Read original article &nearr;</a></p>
+                @else<p>The original article link is currently unavailable.</p>@endif
+            @else
             @forelse($news->content_blocks as $block)
                 @if($block['type'] === 'heading')<h2>{{ $block['text'] }}</h2>
                 @else<p class="news-article-paragraph">{{ $block['text'] }}</p>@endif
             @empty
                 <p>The full article is not yet available on this portal.</p>
             @endforelse
+            @endif
             <a class="news-article-back" href="{{ route('news') }}"><span aria-hidden="true">&larr;</span> Back to News</a>
         </div>
         @if(!$isPreview)
         @if($previousNews || $nextNews)
         <nav class="news-article-neighbours" aria-label="Article navigation">
-            @if($previousNews)<a href="{{ route('news.show', $previousNews) }}"><span>&larr; Previous Article</span><strong>{{ $previousNews->title }}</strong></a>@endif
-            @if($nextNews)<a class="news-article-next" href="{{ route('news.show', $nextNews) }}"><span>Next Article &rarr;</span><strong>{{ $nextNews->title }}</strong></a>@endif
+            @if($previousNews)<a href="{{ $previousNews->article_url }}"><span>&larr; Previous Article</span><strong>{{ $previousNews->title }}</strong></a>@endif
+            @if($nextNews)<a class="news-article-next" href="{{ $nextNews->article_url }}"><span>Next Article &rarr;</span><strong>{{ $nextNews->title }}</strong></a>@endif
         </nav>
         @endif
         @if($relatedNews->isNotEmpty())
@@ -56,11 +62,12 @@ $articleImage = $isPreview ? $previewImage : $news->image_url;
             <div class="news-related-heading"><h2 id="related-news-heading">Related News</h2><a href="{{ route('news') }}">View all news &rarr;</a></div>
             <div class="news-related-grid">
                 @foreach($relatedNews as $related)
-                <a class="news-related-card" href="{{ route('news.show', $related) }}">
+                <a class="news-related-card" href="{{ $related->article_url }}">
                     <img src="{{ $related->image_url }}" alt="" loading="lazy">
                     <div class="news-related-copy"><x-news-domain-tag :domain="$related->domain" /><time datetime="{{ $related->news_date->toDateString() }}">{{ $related->news_date->format('j M Y') }}</time><h3>{{ $related->title }}</h3>
                     @if($related->short_description)<p>{{ $related->short_description }}</p>@endif
-                    <span class="news-related-more">Read More &rarr;</span></div>
+                    @if($related->is_external)<small class="news-source">Source: {{ $related->source_name }}</small>@endif
+                    <span class="news-related-more">{{ $related->is_external ? 'Read at Source' : 'Read More' }} &rarr;</span></div>
                 </a>
                 @endforeach
             </div>

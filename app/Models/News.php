@@ -60,8 +60,29 @@ class News extends Model
 
     protected $table = 'news';
 
+    protected $attributes = ['news_type' => 'internal'];
+
+    public function getIsExternalAttribute(): bool
+    {
+        return $this->news_type === 'external';
+    }
+
+    public function getHasExternalLinkAttribute(): bool
+    {
+        return $this->is_external && is_string($this->external_url)
+            && \Illuminate\Support\Str::isUrl($this->external_url, ['http', 'https']);
+    }
+
+    public function getArticleUrlAttribute(): string
+    {
+        return $this->has_external_link ? $this->external_url : route('news.show', $this);
+    }
+
     protected $fillable = [
         'title',
+        'news_type',
+        'source_name',
+        'external_url',
         'short_description',
         'content',
         'domain',

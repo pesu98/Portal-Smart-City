@@ -10,6 +10,45 @@
   let target = 0, current = 0, frame = 0, previousTime = 0, initialized = false;
   let wordProgress = 0, wordTarget = 0, lastScroll = scrollY;
   let cardsProgress = 0, cardsTarget = 0;
+  let revealHold = false, lastRevealInput = 0, touchY = null, freshTouch = false;
+
+  function advanceStory(event, direction, freshGesture = null) {
+    if (reduce.matches || !event.cancelable || direction === 0) return;
+    if (direction < 0) { revealHold = false; return; }
+    const rect = section.getBoundingClientRect();
+    const top = parseFloat(section.style.getPropertyValue('--story-top')) || 0;
+    const pinned = rect.top <= top + 1 && rect.bottom >= top + stage.offsetHeight - 1;
+    if (!pinned) { revealHold = false; return; }
+    const now = performance.now();
+    if (!revealHold && wordProgress === 1 && cardsProgress < 1) {
+      // This gesture reveals the statistics without also moving the stage away.
+      cardsTarget = 1;
+      revealHold = true;
+      if (!frame) frame = requestAnimationFrame(animate);
+    } else if (revealHold && cardsProgress === 1 && (freshGesture === true || (freshGesture === null && now - lastRevealInput > 180))) {
+      // A new gesture after the reveal releases the pin. Ignore the tail of the
+      // previous trackpad/touch gesture so the finished cards remain on screen.
+      revealHold = false;
+      releaseCompletedStage();
+      return;
+    }
+    if (revealHold) {
+      event.preventDefault();
+      lastRevealInput = now;
+    }
+  }
+
+  function releaseCompletedStage() {
+    if (revealHold || cardsProgress !== 1 || cardsTarget !== 1) return;
+    const rect = section.getBoundingClientRect();
+    const top = parseFloat(section.style.getPropertyValue('--story-top')) || 0;
+    // End the sticky range exactly where the cards finish. The stage stays in
+    // place now, then moves normally with the very next scroll (no scroll jump).
+    if (rect.top <= top && rect.bottom >= top + stage.offsetHeight) {
+      const used = Math.max(0, Math.ceil(top - rect.top));
+      section.style.setProperty('--story-runway', used + 'px');
+    }
+  }
 
   function paint(progress) {
     const zoom = ease(wordProgress);
@@ -39,6 +78,7 @@
       ? Math.min(cardsTarget, cardsProgress + cardStep)
       : Math.max(cardsTarget, cardsProgress - cardStep);
     paint(current);
+    releaseCompletedStage();
     if (current !== target || wordProgress !== wordTarget || cardsProgress !== cardsTarget) frame = requestAnimationFrame(animate);
     else previousTime = 0;
   }
@@ -61,9 +101,14 @@
       wordTarget = 0;
       cardsTarget = 0;
     }
-    if (direction > 0 && wordProgress === 1 && wordTarget === 1) cardsTarget = 1;
+    if (direction > 0 && wordProgress === 1 && wordTarget === 1) {
+      cardsTarget = 1;
+      if (cardsProgress < 1 && rect.top <= top && rect.bottom >= top + stage.offsetHeight) revealHold = true;
+    }
     if (direction < 0 && target <= .22) cardsTarget = 0;
     if (rect.top >= innerHeight) {
+      revealHold = false;
+      section.style.removeProperty('--story-runway');
       wordProgress = wordTarget = cardsProgress = cardsTarget = 0;
     }
     if (rect.bottom <= top) {
@@ -82,11 +127,32 @@
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = 0;
+    revealHold = false;
     section.classList.toggle('is-scroll-animated', !reduce.matches);
     section.style.setProperty('--story-top', `${Math.min(header?.offsetHeight || 80, innerHeight * .25)}px`);
-    initialized = false;
     schedule();
   }
+  addEventListener('wheel', event => {
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    advanceStory(event, Math.sign(event.deltaY));
+  }, { passive: false });
+  addEventListener('touchstart', event => {
+    touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    freshTouch = true;
+  }, { passive: true });
+  addEventListener('touchmove', event => {
+    if (touchY === null || event.touches.length !== 1) return;
+    const y = event.touches[0].clientY;
+    advanceStory(event, Math.sign(touchY - y), freshTouch);
+    freshTouch = false;
+    touchY = y;
+  }, { passive: false });
+  addEventListener('touchend', () => { touchY = null; }, { passive: true });
+  addEventListener('keydown', event => {
+    if (event.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+    if (['ArrowDown', 'PageDown', ' '].includes(event.key) && !event.shiftKey) advanceStory(event, 1, !event.repeat);
+    if (['ArrowUp', 'PageUp', 'Home', 'End', 'Escape'].includes(event.key) || (event.key === ' ' && event.shiftKey)) revealHold = false;
+  });
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', setup, { passive: true });
   addEventListener('pageshow', setup);

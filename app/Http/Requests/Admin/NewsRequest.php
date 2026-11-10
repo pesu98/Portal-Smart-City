@@ -16,12 +16,15 @@ class NewsRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'news_type' => ['required', Rule::in(['internal', 'external'])],
+            'source_name' => ['required_if:news_type,external', 'nullable', 'string', 'max:100'],
+            'external_url' => ['required_if:news_type,external', 'nullable', 'url:http,https', 'max:2048'],
             'title' => ['required', 'string', 'max:120'],
             'domain' => ['required', 'string', Rule::in(array_keys(News::DOMAINS))],
             'news_date' => ['required', 'date_format:Y-m-d'],
             'image' => [$this->routeIs('admin.news.store') ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'short_description' => ['nullable', 'string', 'max:2000'],
-            'content' => ['required', 'string', 'max:200000'],
+            'content' => ['required_if:news_type,internal', 'nullable', 'string', 'max:200000'],
         ];
     }
 
@@ -38,7 +41,18 @@ class NewsRequest extends FormRequest
             'image.image' => 'Please upload a valid image.',
             'image.mimes' => 'Use a JPG, PNG or WebP image.',
             'image.max' => 'The image must not exceed 10 MB.',
-            'content.required' => 'Please enter the full news content.',
+            'content.required_if' => 'Please enter the full news content for portal news.',
+            'source_name.required_if' => 'Please enter the external publisher or source name.',
+            'external_url.required_if' => 'Please enter the original article URL.',
+            'external_url.url' => 'Please enter a valid http:// or https:// article URL.',
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (!$this->has('news_type')) $this->merge(['news_type' => 'internal']);
+        if ($this->input('news_type') === 'internal') {
+            $this->merge(['source_name' => null, 'external_url' => null]);
+        }
     }
 }
