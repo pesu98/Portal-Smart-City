@@ -32,6 +32,16 @@ return [
 
     'connections' => [
 
+        // Isolated, private workbook staging. Never the portal's default connection.
+        'workbook_staging' => [
+            'driver' => 'sqlite',
+            'database' => storage_path('app/private/workbook/staging.sqlite'),
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+            'busy_timeout' => 5000,
+            'transaction_mode' => 'IMMEDIATE',
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

@@ -20,10 +20,11 @@
     <nav class="rating-selector" id="level-progression" aria-label="Choose a rating level">
         <div class="container rating-level-cards">
             @foreach($levels as $number => $item)
-            <a class="rating-level-card{{ $number === $selectedLevel ? ' is-current' : '' }}" id="rating-tab-{{ $number }}" href="{{ route('ratings.index', ['level' => $number]) }}" data-rating-select="{{ $number }}" data-rating-title="{{ $item['title'] }}" aria-controls="rating-panel-{{ $number }}" @if($number === $selectedLevel) aria-current="page" @endif>
+            <a class="rating-level-card{{ $number === $selectedLevel ? ' is-current' : '' }}" id="rating-tab-{{ $number }}" href="{{ route($ratingsRoute ?? 'ratings.index', ['level' => $number]) }}" data-rating-select="{{ $number }}" data-rating-title="{{ $item['title'] }}" aria-controls="rating-panel-{{ $number }}" @if($number === $selectedLevel) aria-current="page" @endif>
                 <span class="rating-step-number" aria-hidden="true">{{ $number }}</span>
                 <span class="rating-level-card-copy"><strong><span class="visually-hidden">Level {{ $number }}: </span>{{ $item['short_title'] }}</strong>
-                    <span class="rating-badge {{ $number === 1 ? 'is-achieved' : ($number === 2 ? 'is-target' : 'is-neutral') }}">{{ $number === 2 ? 'Target 2026' : $item['status'] }}</span>
+                    <span class="rating-badge {{ $number === 1 && !($workbookMode ?? false) ? 'is-achieved' : ($number === 2 ? 'is-target' : 'is-neutral') }}">{{ $number === 2 ? 'Target 2026' : $item['status'] }}</span>
+                    @if(isset($panels[$number]['workbookAssessment']))<small>{{ $panels[$number]['workbookAssessment']['required'] }} required indicators</small>@endif
                     @if($panels[$number]['summary'])<small>{{ $panels[$number]['summary']['indicators_total'] }} required indicators</small>@endif
                 </span>
             </a>
@@ -32,7 +33,11 @@
     </nav>
     @foreach($panels as $number => $panel)
     <div class="rating-level-panel" id="rating-panel-{{ $number }}" data-rating-panel="{{ $number }}" aria-labelledby="rating-tab-{{ $number }}" @if($number !== $selectedLevel) hidden @endif>
-        @include('partials.ratings.panel', $panel)
+        @if(isset($panel['workbookAssessment']))
+            @include('partials.workbook.rating-panel', $panel)
+        @else
+            @include('partials.ratings.panel', $panel)
+        @endif
     </div>
     @endforeach
     <p class="visually-hidden" id="rating-selection-status" role="status" aria-live="polite"></p>

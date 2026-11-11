@@ -54,5 +54,5 @@
         </div>
     </section>
     @else
-    <section class="container section-pad"><div class="rating-card rating-coming-soon"><span class="eyebrow">Level {{ $level }}</span><h2>Assessment details forthcoming</h2><p>This level will use the same criteria, evidence and indicator layout once its assessment data is confirmed.</p><a class="solid-button" href="{{ route('ratings.index', ['level' => 1]) }}" data-rating-select="1">View Level 1 <span aria-hidden="true">→</span></a><a class="outline-button" href="{{ route('domains') }}">Explore domains</a></div></section>
+    <section class="container section-pad"><div class="rating-card rating-coming-soon"><span class="eyebrow">Level {{ $level }}</span><h2>Assessment details forthcoming</h2><p>This level will use the same criteria, evidence and indicator layout once its assessment data is confirmed.</p><a class="solid-button" href="{{ route($ratingsRoute ?? 'ratings.index', ['level' => 1]) }}" data-rating-select="1">View Level 1 <span aria-hidden="true">→</span></a><a class="outline-button" href="{{ route('domains') }}">Explore domains</a></div></section>
     @endif
