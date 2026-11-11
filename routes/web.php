@@ -1,14 +1,15 @@
 <?php
 
-use App\Http\Controllers\PortalController;
-use App\Http\Controllers\RatingController;
-use App\Http\Controllers\PublicNewsController;
-use App\Http\Controllers\PublicGalleryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryImageController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\SessionController;
-use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\PortalController;
+use App\Http\Controllers\PublicGalleryController;
+use App\Http\Controllers\PublicNewsController;
+use App\Http\Controllers\RatingController;
+use App\Http\Controllers\WorkbookPreviewController;
 use App\Http\Middleware\EnsureAdminSessionIsActive;
 use Illuminate\Support\Facades\Route;
 
@@ -32,7 +33,8 @@ Route::get('/', [PortalController::class, 'show'])->defaults('page', 'index')->n
 Route::get('/index.php', [PortalController::class, 'legacy'])->defaults('page', 'index');
 Route::get('/initiatives', [PortalController::class, 'show'])->defaults('page', 'initiatives')->name('initiatives');
 Route::get('/initiatives.php', [PortalController::class, 'legacy'])->defaults('page', 'initiatives');
-Route::get('/intelligent-traffic-light', [PortalController::class, 'show'])->defaults('page', 'intelligent-traffic-light')->name('intelligent-traffic-light');
+Route::get('/intelligent-traffic-light', [\App\Http\Controllers\WorkbookIndicatorController::class, 'trafficLight'])->name('intelligent-traffic-light');
+Route::get('/indicators/{number}', [\App\Http\Controllers\WorkbookIndicatorController::class, 'show'])->whereNumber('number')->name('indicators.show');
 Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');
 Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
 Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
@@ -62,6 +64,9 @@ Route::get('/domain-indicators.php', [PortalController::class, 'domain']);
 Route::get('/admin/login', [SessionController::class, 'create'])->middleware(EnsureAdminSessionIsActive::class)->name('login');
 Route::post('/admin/login', [SessionController::class, 'store'])->middleware('throttle:10,1')->name('admin.login.store');
 Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::class, 'auth'])->group(function () {
+    Route::get('/workbook/indicators/{domain}', [WorkbookPreviewController::class, 'indicators'])->name('workbook.indicators');
+    Route::get('/workbook/indicator/{number}', [WorkbookPreviewController::class, 'detail'])->whereNumber('number')->name('workbook.indicator');
+    Route::get('/workbook/ratings', [WorkbookPreviewController::class, 'ratings'])->name('workbook.ratings');
     Route::get('/session', [SessionController::class, 'status'])->name('session.status');
     Route::post('/session/activity', [SessionController::class, 'status'])->middleware('throttle:30,1')->name('session.activity');
     Route::get('/', [DashboardController::class, 'index'])->name('home');

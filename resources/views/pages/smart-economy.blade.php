@@ -36,8 +36,8 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
           </div>
           <p>Supporting a vibrant, innovative and inclusive economy through digital services, entrepreneurship and a skilled workforce in Iskandar Puteri.</p>
           <div class="governance-summary">
-            <div class="governance-stat"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>4</strong> Indicators</span></div>
-            <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>3</strong> Categories</span></div>
+            <div class="governance-stat"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['records']->count() : 4 }}</strong> {{ isset($workbookList) ? 'Indicators' : 'Indicators' }}</span></div>
+            <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['categories']->count() : 3 }}</strong> {{ isset($workbookList) ? 'ISO Categories' : 'Categories' }}</span></div>
           </div>
           <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
@@ -46,6 +46,9 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
     </div>
   </div>
   <div class="container">
+    @if(isset($workbookList))
+      @include('partials.workbook.indicator-list')
+    @else
     <section class="governance-explorer" aria-labelledby="indicators-title">
       <div class="governance-results">
         <div class="governance-results-heading">
@@ -91,6 +94,7 @@ $initiatives = [['E-Perolehan 2.0', 'fa-file-contract', 'Digital procurement for
         </div>
       </div>
     </section>
+    @endif
 
     <section class="governance-related" id="related-governance" aria-labelledby="related-title">
       <div class="section-heading"><span class="eyebrow">From planning to action</span>

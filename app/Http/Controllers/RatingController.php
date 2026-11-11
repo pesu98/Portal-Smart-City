@@ -10,18 +10,36 @@ class RatingController extends Controller
 {
     public function index(Request $request): View
     {
+        return view('pages.ratings.show', $this->pageData($request));
+    }
+
+    public function pageData(Request $request, bool $preview = false): array
+    {
         $levels = config('ratings.levels');
         $query = $request->query();
         $selected = array_key_exists('level', $query) ? $query['level'] : '1';
         abort_unless(is_string($selected) && in_array($selected, ['1', '2', '3', '4'], true), 404);
         $selectedLevel = (int) $selected;
         $panels = [];
+        $workbookMode = $preview || config('workbook.sources.ratings') === 'workbook';
+        $ratingsRoute = $preview ? 'admin.workbook.ratings' : 'ratings.index';
         foreach ($levels as $level => $rating) {
+            if ($workbookMode && $level === config('workbook.assessment.level')) {
+                $records = app(\App\Services\Workbook\IndicatorList::class)->assessmentQuery($preview)->orderBy('number')->get();
+                $levels[$level]['status'] = 'Data pending';
+                $rating = $levels[$level];
+                $panels[$level] = compact('level', 'rating') + [
+                    'assessment' => null, 'summary' => null,
+                    'workbookAssessment' => ['records' => $records, 'preview' => $preview,
+                        'year' => config('workbook.assessment.year'), 'required' => count(config('workbook.assessment.numbers'))],
+                ];
+                continue;
+            }
             $assessment = config('ratings.assessments.'.$level);
             $panels[$level] = compact('level', 'rating', 'assessment') + ['summary' => $this->summarize($assessment)];
         }
 
-        return view('pages.ratings.show', compact('levels', 'selectedLevel', 'panels'));
+        return compact('levels', 'selectedLevel', 'panels', 'ratingsRoute', 'preview', 'workbookMode');
     }
 
     public function show(int $level): RedirectResponse

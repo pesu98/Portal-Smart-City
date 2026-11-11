@@ -60,8 +60,8 @@ $initiatives = [
           </div>
           <p>Enhancing connectivity and accessibility through intelligent transportation, sustainable mobility solutions and digital services for a more efficient and connected Iskandar Puteri.</p>
           <div class="governance-summary">
-            <div class="governance-stat"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>9</strong> Proposed Indicators</span></div>
-            <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>4</strong> Categories</span></div>
+            <div class="governance-stat"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['records']->count() : 9 }}</strong> {{ isset($workbookList) ? 'Indicators' : 'Proposed Indicators' }}</span></div>
+            <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['categories']->count() : 4 }}</strong> {{ isset($workbookList) ? 'ISO Categories' : 'Categories' }}</span></div>
             <div class="governance-stat"><i class="fa-solid fa-flag" aria-hidden="true"></i><span><strong>4</strong> Related Initiatives</span></div>
           </div>
           <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
@@ -76,6 +76,9 @@ $initiatives = [
     <small class="mobility-car-credit">Bas Muafakat Johor</small>
   </div>
   <div class="container">
+    @if(isset($workbookList))
+      @include('partials.workbook.indicator-list')
+    @else
     <section class="governance-explorer" aria-labelledby="indicators-title">
       <div class="governance-results">
         <div class="governance-results-heading">
@@ -126,6 +129,7 @@ $initiatives = [
         </div>
       </div>
     </section>
+    @endif
 
     <section class="governance-related" id="related-governance" aria-labelledby="related-title">
       <div class="section-heading"><span class="eyebrow">From planning to action</span>
@@ -213,7 +217,7 @@ $initiatives = [
         card.hidden = !matches;
         if (matches) count++;
       });
-      document.querySelector('#indicator-count').textContent = `Showing ${count} of ${cards.length} proposed indicators`;
+      document.querySelector('#indicator-count').textContent = `Showing ${count} of ${cards.length} ${document.querySelector('[data-workbook-list]') ? 'indicators' : 'proposed indicators'}`;
       document.querySelector('#indicator-empty').hidden = count > 0;
     }
     search.addEventListener('input', filter);
