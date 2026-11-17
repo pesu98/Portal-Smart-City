@@ -26,12 +26,12 @@
 }
 
 .its-page h2 {
-    font-size: clamp(22px, 2.1vw, 29px);
+    font-size: clamp(20.68px, 1.974vw, 27.26px);
     margin: 0 0 23px;
 }
 
 .its-page h3 {
-    font-size: 16px;
+    font-size: 15.04px;
     line-height: 1.5;
     margin: 0 0 7px;
 }
@@ -113,7 +113,7 @@
 
 .its-hero h1 {
     color: white;
-    font-size: clamp(34px, 3.8vw, 52px);
+    font-size: clamp(31.96px, 3.572vw, 48.88px);
     line-height: 1.12;
     margin: 14px 0;
 }
@@ -201,6 +201,26 @@
     margin-top: -48px;
 }
 
+/* Workbook values retain source precision, including long reported percentages. */
+.its-page[data-workbook-detail] .its-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.its-page[data-workbook-detail] :is(.its-card, .its-details dd) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.its-page[data-workbook-detail] aside + .its-kpis {
+    margin-top: 24px;
+}
+@media (max-width: 767px) {
+    .its-page[data-workbook-detail] .its-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .its-page[data-workbook-detail] .its-kpis .its-value {
+        font-size: clamp(20.68px, 5.64vw, 30.08px);
+    }
+}
+
 .its-kpis .its-card:nth-child(3) {
     background: linear-gradient(130deg, var(--its-surface), #eeebff);
 }
@@ -218,7 +238,7 @@
 }
 
 .its-value {
-    font-size: 36px;
+    font-size: 33.84px;
     font-weight: 800;
     letter-spacing: -.04em;
     margin: 16px 0 3px;
@@ -257,13 +277,13 @@
 }
 
 .its-row h2 {
-    font-size: 18px;
+    font-size: 16.92px;
     margin: 0;
 }
 
 .its-target strong {
     color: #7760d6;
-    font-size: 20px;
+    font-size: 18.8px;
 }
 
 .its-target progress {
@@ -480,7 +500,7 @@
 }
 
 .its-gauge strong {
-    font-size: 40px;
+    font-size: 37.6px;
     font-weight: 800;
     letter-spacing: -.04em;
 }
@@ -520,7 +540,7 @@
     place-items: center;
     background: linear-gradient(115deg, #7360d5, #08abb4);
     color: white;
-    font-size: 42px;
+    font-size: 39.48px;
 }
 
 .its-initiative:nth-child(2) .its-tile {
@@ -755,7 +775,7 @@
     }
 
     .its-hero h1 {
-        font-size: 36px;
+        font-size: 33.84px;
     }
 
     .its-hero h1 br {

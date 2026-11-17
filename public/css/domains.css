@@ -19,7 +19,7 @@
 
 .domains-hero h1 {
     margin: 0 0 14px;
-    font-size: clamp(36px, 4.8vw, 60px);
+    font-size: clamp(33.84px, 4.512vw, 56.4px);
     line-height: 1.08;
     letter-spacing: -.035em;
 }
@@ -30,7 +30,7 @@
 
 .domains-hero-copy>p:not(.hero-eyebrow) {
     max-width: 560px;
-    font-size: 16px;
+    font-size: 15.04px;
     line-height: 1.65;
     margin-bottom: 24px;
 }
@@ -53,7 +53,7 @@
 }
 
 .domains-intro h2 {
-    font-size: clamp(25px, 3vw, 34px);
+    font-size: clamp(23.5px, 2.82vw, 31.96px);
 }
 
 .domains-intro .eyebrow {
@@ -217,7 +217,7 @@
 
 .domain-card h3 {
     margin: 0 0 10px;
-    font-size: 19px;
+    font-size: 17.86px;
     color: #0b4e87;
 }
 

@@ -1,5 +1,38 @@
 # MBIP workbook import — Phase C staging
 
+## Current public release ? 12 November 2026
+
+The owner explicitly approved public publication. The active `.env` flags are now `INDICATORS_SOURCE=workbook`, `INDICATOR_DETAILS_SOURCE=workbook`, and `RATINGS_SOURCE=workbook`; configuration cache was cleared. Public visitors can use `/ratings`, domain indicator lists and `/indicators/{number}` without admin login.
+
+Published: **Level 1 / 2025 indicators 1?8 and 10** (9 records), 47 eligible initiative associations, 43 unique initiative records, and 11 supporting blocks. The source dataset still retains all 10 indicators, 51 associations and 46 unique candidates; nothing was deleted.
+
+The owner chose to **keep indicator 9 unpublished** until its 92-versus-34 numerator conflict is resolved. Its public detail returns 404 and its record is omitted from public lists/Ratings. Required Level 1 indicators remain 10; available published measurements are 9. No completion or achievement score is inferred.
+
+For indicator 1, the owner specifically approved publishing the measurement while hiding unresolved OSC association **1.1**. `config/workbook.php` records an exception scoped to that association, indicator number, evaluation year and rating level only. This is not a mapping resolution. Association 1.1 stays unpublished and is excluded at query time; other unresolved associations still block their indicator. High-priority holds cannot be waived by this exception. All internal notes/issues remain private.
+
+Publication uses `php artisan indicators:publish --dry-run` followed by `php artisan indicators:publish` only after approval for the selected assessment. It retains verification holds and publishes eligible child rows in a transaction. Repeating it is idempotent. Do not use it as automatic approval for a future workbook. Publication does not mark URLs verified, clear issues, edit measurements or generate translations.
+
+Created for publication:
+- `app/Services/Workbook/PublishAssessment.php`
+- `app/Console/Commands/PublishWorkbookIndicators.php`
+
+Updated for publication:
+- `.env` ? three source switches only; no credentials changed.
+- `config/workbook.php` ? owner-approved association exception.
+- `app/Models/Workbook/Indicator.php` ? narrowly scoped exception while preserving High holds.
+- `app/Services/Workbook/IndicatorDetail.php` ? explicitly excludes unresolved public associations.
+- Workbook publication/import tests and this guide.
+
+Private recovery/audit artifacts:
+- `storage/app/private/workbook/before-publication-20261112-093756.sqlite` ? consistent SQLite backup before publication.
+- `storage/app/private/workbook/publication-81ba7ca9-8a4f-477b-a06e-49e7c3061a81.json` ? published IDs, withheld records and previous publication flags.
+- `storage/app/private/workbook/source-flags-before-publication.json` ? previous values of the three switches only.
+
+To hide the workbook release immediately, restore the three source switches to `dummy` and run `php artisan config:clear`. This preserves the published data and returns the original dummy presentation. For a database rollback, stop application writes and restore the private pre-publication SQLite backup only after checking for later edits; do not run a portal-wide migration rollback. Keep the database outside `public/`, include it in deployment/backups, and do not rely on Git to carry this ignored data file to another server. Re-import currently refuses published datasets to prevent overwriting live data; an updated workbook must be staged/reviewed separately before an approved replacement workflow.
+
+The earlier phase reports below describe their state at the time (unpublished). This release section supersedes those publication/source-flag statements.
+
+
 ## Scope and state
 
 Branch: `audit/workbook-indicators-2025`.
@@ -112,7 +145,7 @@ Created:
 
 ## Approval boundary
 
-Phase C does not publish anything. Phase D's Indicators list has now been approved and connected for private review, scoped to Level 1, evaluation year 2025, indicator numbers 1–10. Indicator Details and Ratings still require their next module approvals. Publishing records also requires explicit approval; connecting a module does not itself approve publication.
+Phase C does not publish anything. Phase D's Indicators list has now been approved and connected for private review, scoped to Level 1, evaluation year 2025, indicator numbers 1–10. Indicator Details and Ratings were subsequently approved and are now connected for private review too. Publishing records also requires explicit approval; connecting a module does not itself approve publication.
 
 ## Phase D — Indicators list review
 
@@ -124,9 +157,9 @@ Use the domain links in the private preview to review all seven domains. The sam
 
 Primary-domain counts are Governance 2, Economy 1, Living 2, People 0, Mobility 2, Environment 1, Infrastructure 2. The preview includes unpublished records and generic verification labels, but never internal notes or issue details. Review those separately in the private Markdown report. Indicator 9 remains blocked from public exposure by the existing High-issue gate.
 
-The public `INDICATORS_SOURCE` default remains `dummy`. Setting it to `workbook` connects the public lists to **published** records only; it does not publish anything. Until publication is separately approved, this would produce public empty states. Keep the default during review. `INDICATOR_DETAILS_SOURCE` and `RATINGS_SOURCE` are still reserved for their later adapters; those pages retain existing content. No new migration or package is required for this list step.
+The public `INDICATORS_SOURCE` default remains `dummy`. Setting it to `workbook` connects the public lists to **published** records only; it does not publish anything. Until publication is separately approved, this would produce public empty states. Keep the default during review. `INDICATOR_DETAILS_SOURCE` and `RATINGS_SOURCE` now have their own adapters, described below; their public defaults also remain `dummy`. No new migration or package is required for this list step.
 
-The list uses existing cards, search, ISO-category dropdown, breakpoints and dark styles. It displays calculated and separately reported measurements without invented achievement/target/progress labels. Coverage indicator 10 is shown as a direct percentage. Source English names and Malay descriptions are preserved; nullable translations are used only when present. No automatic translation is performed. Workbook cards do not link to the existing dummy traffic-light detail; real detail links await the next approved module.
+The list uses existing cards, search, ISO-category dropdown, breakpoints and dark styles. It displays calculated and separately reported measurements without invented achievement/target/progress labels. Coverage indicator 10 is shown as a direct percentage. Source English names and Malay descriptions are preserved; nullable translations are used only when present. No automatic translation is performed. Workbook cards link to the real detail in private preview, and on public lists when `INDICATOR_DETAILS_SOURCE=workbook`. They never link real workbook records to the dummy traffic-light detail.
 
 Files added for this step:
 
@@ -145,7 +178,66 @@ No CSS files, database records, News/Gallery, session handlers or public navigat
 
 Validation: all 17 workbook tests passed (201 assertions). Local Chrome checked all ten rendered percentages against the verified workbook values, search/category/reset behaviour, light/dark appearance and no horizontal overflow at 1440, 768 and 390 pixels. No runtime JavaScript errors occurred in that check. Browser checks used locally rendered views and cached Bootstrap assets with external font/icon requests disabled; authentication was covered by Laravel HTTP tests. QA output is ignored under `storage/app/private/video-inspection/workbook-*`.
 
-## Verification performed
+## Phase D ? Indicator Details and Ratings (completed)
+
+Approved scope: both modules, for the existing Level 1 / 2025 assessment with indicators 1?10. No records were published and no migration or dependency was added.
+
+After signing in as admin, review:
+
+- `/admin/workbook/ratings` ? all four level tabs, with the workbook Level 1 panel.
+- `/admin/workbook/ratings?level=2` ? direct level selection; Levels 2?4 retain their forthcoming content.
+- `/admin/workbook/indicator/1` through `/admin/workbook/indicator/10` ? actual indicator detail pages.
+- `/admin/workbook/indicators/governance#indicators-title` ? existing list preview, now linked to details and Ratings.
+
+Use the same host/base path as your local portal. All preview routes use the existing authenticated admin group, no-store responses and noindex headers. Preview is determined by the protected route, never by a public query-string parameter.
+
+Indicator Details displays the original indicator name/meaning, ISO reference and category, source department, primary/secondary domains, numerator/denominator with units, calculated and reported percentages, linked initiative associations and supporting tables. Indicator 10 displays 100% coverage; the population is context, not its divisor. Tables preserve cached cell values and blank-column positions; a note explains stored fractional percentages. Internal notes, issue details, formula text and provenance are excluded. Source Malay descriptions and names are retained with explicit language fallback; no machine translation was added.
+
+The 51 association rows retain their original source IDs and roles rather than collapsing them into 46 displayed rows. Platform names remain text. A URL becomes clickable only when its canonical initiative has `url_verified=true` and it is a valid HTTP(S) URL without credentials. Public detail additionally requires the indicator to pass the publication gate; initiatives, association rows and supporting blocks must each be published/current to appear. High-priority issue 9 remains blocked. Unresolved OSC mapping still blocks indicator 1 publication.
+
+Ratings reuses its hero, level cards, keyboard/History API behaviour, criteria headings, domain colours and dark styling. Workbook mode shows 10 required indicators and only eligible records. It does **not** reuse sample 88%, 9/12, criterion weights, achievement badges, evidence totals or progress bars. Overall completion, assessment decision and missing K1?K3 evidence show **Data pending**. This workbook has no assessment decision field; the old editorial/sample Achieved badge is not used as proof. Levels 2?4 receive no invented indicators, targets or scores. Dummy Ratings stays intact behind its flag.
+
+Public flags remain unchanged:
+
+```dotenv
+INDICATORS_SOURCE=dummy
+INDICATOR_DETAILS_SOURCE=dummy
+RATINGS_SOURCE=dummy
+```
+
+After separate publication approval, each can be changed to `workbook`; run `php artisan config:clear` after changing cached configuration. Enabling a flag is not publishing: without published records, lists/Ratings show empty states and detail routes return 404. `/indicators/{number}` is the new public detail route. `/intelligent-traffic-light` keeps the original sample page in dummy mode and redirects to `/indicators/9` in workbook-detail mode, subject to the same publication gate. Roll back the presentation by restoring the three flags to `dummy`; the original data/templates remain. Database import rollback/re-import instructions above are unchanged.
+
+Files created for this step:
+
+- `app/Services/Workbook/IndicatorDetail.php`
+- `app/Http/Controllers/WorkbookIndicatorController.php`
+- `resources/views/pages/indicators/workbook.blade.php`
+- `resources/views/partials/workbook/rating-panel.blade.php`
+- `tests/Feature/WorkbookDetailsRatingsTest.php`
+
+Files updated for this step:
+
+- `app/Services/Workbook/IndicatorList.php` ? shared configured assessment scope.
+- `app/Http/Controllers/RatingController.php` and `WorkbookPreviewController.php` ? workbook panel/data and previews.
+- `config/workbook.php` ? explicit assessment level/year/numbers and independent source flags.
+- `routes/web.php` ? public detail, legacy traffic-light behaviour and private detail/Ratings previews.
+- `resources/views/pages/ratings/show.blade.php` and `resources/views/partials/ratings/panel.blade.php` ? workbook panel selection and correct preview tab links.
+- `resources/views/partials/workbook/indicator-list.blade.php` ? real detail and Ratings preview links.
+- `public/css/indicator-detail.css` ? scoped workbook precision/text wrapping fix on mobile.
+- `public/css/ratings.css` ? workbook summary spacing using the current metrics styles.
+- This guide.
+
+Validation completed:
+
+- 24 workbook tests passed, 307 assertions: import, visibility gates, private authentication, source flags, detail rendering, blank/zero table cells, safe URLs, all four level routes and invalid-level 404s.
+- 15 existing External News, Gallery publication and portal/admin login tests passed, 176 assertions. Those modules were not edited.
+- Local Chrome checked 1440/768/390 px layouts, all 10 rendered percentages, all 51 association rows, Ratings keyboard selection, refresh, Back/Forward, no-JavaScript links, light/dark views and reduced motion. No runtime JavaScript errors or horizontal page overflow remained. One overflow caused by the exact reported value 91.235% was fixed without rounding away source precision.
+- Read-only comparison of rendered details with the reviewed JSON checked all names, descriptions, source departments, ISO references, denominators, association IDs and supporting-table titles. Staging still contains 46 unique initiative candidates and zero published indicators, initiatives, association rows or supporting blocks.
+- Browser checks used locally rendered Blade output and cached Bootstrap; external font/icon requests were disabled. Authentication/publication behaviour was checked through Laravel HTTP tests.
+
+Outstanding approval/data work: publication remains pending; resolve the existing 11 source issues and OSC 1.1 cross-reference mapping in the private report. In particular, indicator 9's 92-versus-34 conflict must be cleared before publication. Supply confirmed assessment targets/statuses, K1?K3 evidence and an assessment decision before replacing Data pending with achievement/progress. The workbook title discrepancy remains documented; the stored level is the owner's confirmed Level 1.
+
+## Verification performed (Phase C)
 
 - 11 workbook import tests passed, 126 assertions, using an independent in-memory staging database.
 - These cover decimal results, text ID identity (`1.1` versus `1.10`), validation failures, no-op re-import, snapshot rollback, changed-source updates, year separation, preserved reviews, safe candidate URLs and High-issue publication gates.
@@ -154,3 +246,25 @@ Validation: all 17 workbook tests passed (201 assertions). Local Chrome checked 
 - Two existing Ratings tests also passed, preserving Level 1's current sample summary and the future-level empty states.
 - Independent Python/openpyxl/SQLite read-only comparison verified every imported indicator field, calculated and reported percentage, all 51 original association records, canonical references, source issue text/links and all supporting table cells/notes against the source workbook. Foreign-key checks passed; published count is zero.
 - Re-importing the final reviewed JSON reused batch 2 without creating new data. The rollback command was also exercised on staging batch 1 before the final import.
+
+## Delivered by cards and operating status
+
+Indicator detail cards show the original system name and overview, a local SVG icon,
+and an operating-status badge. Agency, calculation role and source-record metadata
+remain stored but are not displayed on these compact cards. Verified platform links
+retain their existing publication and URL checks.
+
+The workbook does not provide operating status. Unconfirmed systems display
+`Status not confirmed`; publication, numerator role and a working URL do not imply
+`Active` or indicator achievement. Owner-confirmed statuses can be entered in
+`config/workbook.php` under `initiative_operating_statuses`, grouped by rating level,
+evaluation year and canonical initiative source ID. Accepted values are `active`
+and `inactive`. Aliases share their canonical system's status; missing or invalid
+values remain unconfirmed. On 2026-11-13, the owner requested that all 46 current canonical systems be marked Active. These explicit status overrides are an owner instruction, not independently verified workbook data; future IDs remain unconfirmed. Publication holds are unchanged. Run `php artisan config:clear`
+if configuration is cached after an approved status update.
+
+## Hybrid master catalogue and Ratings review
+
+See [workbook-hybrid.md](workbook-hybrid.md) for static master configuration, the
+independent Initiatives source flag, private review notes, verification and update
+commands. The import, publication and rollback guards above remain unchanged.

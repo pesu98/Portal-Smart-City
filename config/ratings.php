@@ -4,9 +4,9 @@
 return [
     'levels' => [
         1 => ['title' => 'Smart City Early Adopter', 'short_title' => 'Early Adopter', 'status' => 'Achieved', 'description' => 'The first level recognises the foundations of a smart city: a master plan, a dedicated unit, an initial dashboard and baseline indicator compliance.', 'sample' => true],
-        2 => ['title' => 'Developing Smart City', 'short_title' => 'Developing Smart City', 'status' => 'Details forthcoming', 'description' => 'Explore the next stage in the Smart City Rating Programme. Assessment criteria, evidence requirements and indicator details will be added once confirmed.', 'sample' => false],
-        3 => ['title' => 'Leading Smart City', 'short_title' => 'Leading Smart City', 'status' => 'Details forthcoming', 'description' => 'Assessment criteria, evidence requirements and indicator details for this level will be added once confirmed.', 'sample' => false],
-        4 => ['title' => 'Visionary Smart City', 'short_title' => 'Visionary Smart City', 'status' => 'Details forthcoming', 'description' => 'Assessment criteria, evidence requirements and indicator details for this level will be added once confirmed.', 'sample' => false],
+        2 => ['title' => 'Developing Smart City', 'short_title' => 'Developing Smart City', 'status' => 'Assessment pending', 'description' => 'Explore the reference requirements for this rating level. MBIP assessment results remain pending confirmation.', 'sample' => false],
+        3 => ['title' => 'Leading Smart City', 'short_title' => 'Leading Smart City', 'status' => 'Assessment pending', 'description' => 'Explore the reference requirements for this rating level. MBIP assessment results remain pending confirmation.', 'sample' => false],
+        4 => ['title' => 'Visionary Smart City', 'short_title' => 'Visionary Smart City', 'status' => 'Assessment pending', 'description' => 'Explore the reference requirements for this rating level. MBIP assessment results remain pending confirmation.', 'sample' => false],
     ],
     'assessments' => [
         1 => [

@@ -18,7 +18,7 @@
 .gallery-admin-image-count{position:absolute;bottom:14px;right:14px;display:flex;align-items:center;gap:6px;background:#0c2d63df;color:#fff;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700}
 .gallery-admin-image-count svg{width:14px;height:14px}
 .gallery-admin-album-copy{padding:22px;display:flex;flex-direction:column;flex:1}
-.gallery-admin-album h2{font-size:17px;line-height:1.4;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0 0 10px}
+.gallery-admin-album h2{font-size:15.98px;line-height:1.4;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0 0 10px}
 .gallery-admin-album-copy>p{color:#546c90;font-size:13px;line-height:1.65;margin:0 0 12px;overflow-wrap:anywhere;flex:1}
 .gallery-admin-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#526c90;padding:12px 0;border-block:1px solid #edf2f7;margin-bottom:14px}
 .gallery-admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -30,7 +30,7 @@
 .gallery-form-section{padding:32px 34px;border-bottom:1px solid #edf2f7}
 .gallery-section-heading{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .gallery-section-heading>span{background:linear-gradient(135deg,#0663c9,#0aafb0);color:white;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;font-weight:700}
-.gallery-section-heading h2{font-size:19px;margin:0 0 2px}
+.gallery-section-heading h2{font-size:17.86px;margin:0 0 2px}
 .gallery-section-heading p{margin:0;color:#617799;font-size:12px}
 .gallery-album-form .admin-field textarea{font:inherit;width:100%;padding:14px 16px;border:1px solid #dce7f3;border-radius:12px;resize:vertical;color:#12325c;background:white;min-height:110px}
 .gallery-album-form .admin-field textarea:focus{outline:2px solid #0cb6bb44;border-color:#14b6bb}
@@ -53,7 +53,7 @@
 .gallery-album-label svg{width:15px;height:15px;flex-shrink:0}
 .gallery-unsaved{padding:14px 20px;background:#fff7db;border:1px solid #f7dfa1;border-radius:12px;color:#886000;margin-bottom:22px;font-size:13px}
 .gallery-multi-drop{padding:34px;min-height:245px}
-.gallery-multi-drop h2{font-size:20px;margin:12px 0 4px}
+.gallery-multi-drop h2{font-size:18.8px;margin:12px 0 4px}
 .gallery-multi-drop p{font-size:13px;color:#5c7394;margin:0 0 16px}
 .gallery-upload-icon{width:58px;height:58px;border-radius:18px;background:linear-gradient(130deg,#1c64dc,#0ab3b4);color:#fff;display:grid;place-items:center}
 .gallery-upload-icon svg{width:30px;height:30px}
@@ -67,7 +67,7 @@
 .gallery-stats{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:22px;margin:24px 0}
 .gallery-stats>.admin-card{display:flex;align-items:center;gap:16px;padding:22px}
 .gallery-stats small{display:block;font-size:10px;font-weight:700;color:#627b9a;letter-spacing:.05em}
-.gallery-stats strong{display:block;font-size:22px;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.4;overflow-wrap:anywhere}
+.gallery-stats strong{display:block;font-size:20.68px;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.4;overflow-wrap:anywhere}
 .gallery-stats .admin-info-icon{margin:0;flex-shrink:0}
 .gallery-image-toolbar{display:flex;align-items:center;gap:14px;padding:16px 22px;font-size:12px;color:#536c90;margin-bottom:16px;flex-wrap:wrap}
 .gallery-image-toolbar>div{display:flex;gap:12px;margin-left:auto;flex-wrap:wrap}
@@ -90,11 +90,11 @@
 .gallery-managed-grid+.admin-empty{margin-top:20px}
 [hidden]{display:none!important}
 @media(max-width:1250px){.gallery-admin-albums{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-managed-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery-form-section{padding:26px}.gallery-form-footer{padding:22px}.admin-header .admin-account>.admin-button{font-size:12px;padding:10px}}
-@media(max-width:1000px){.gallery-managed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-stats{gap:14px}.gallery-stats>.admin-card{padding:18px;gap:10px}.gallery-stats strong{font-size:17px}.gallery-admin-list-meta{flex-direction:column;gap:6px}}
+@media(max-width:1000px){.gallery-managed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-stats{gap:14px}.gallery-stats>.admin-card{padding:18px;gap:10px}.gallery-stats strong{font-size:15.98px}.gallery-admin-list-meta{flex-direction:column;gap:6px}}
 @media(max-width:767px){.admin-header{flex-wrap:wrap;gap:14px}.admin-account{flex-wrap:wrap}.gallery-stats{grid-template-columns:1fr}.gallery-stats>.admin-card{padding:18px}.gallery-multi-drop{padding:24px 16px}.gallery-form-section{padding:24px 20px}.gallery-form-footer{padding:20px}.gallery-image-toolbar{padding:16px}.gallery-image-toolbar>div{margin-left:0}.gallery-admin-filters{padding:20px}.gallery-admin-album-copy{padding:18px}.gallery-admin-albums{gap:16px}}
 @media(max-width:480px){.gallery-admin-albums,.gallery-managed-grid{grid-template-columns:1fr}.gallery-managed-photo{height:210px}.gallery-admin-cover{height:200px}.gallery-form-footer .admin-button{width:100%}.gallery-album-label{font-size:11px}.gallery-image-toolbar>div{gap:8px}.gallery-admin-filters>.admin-field{flex-basis:100%}}
 /* Inline album steps live inside the form card, not a separate panel. */
-.gallery-flow-steps { display:flex; align-items:center; gap:20px; width:100%; max-width:560px; margin:0 0 32px; padding:0; color:#7c90aa; font-size:16px; font-weight:600; }
+.gallery-flow-steps { display:flex; align-items:center; gap:20px; width:100%; max-width:560px; margin:0 0 32px; padding:0; color:#7c90aa; font-size:15.04px; font-weight:600; }
 .gallery-flow-steps > a, .gallery-flow-steps > span:not(.gallery-flow-progress) { display:flex; align-items:center; gap:12px; white-space:nowrap; }
 .gallery-flow-steps > a > span, .gallery-flow-steps > span:not(.gallery-flow-progress) > span { display:grid; place-items:center; flex-shrink:0; width:38px; height:38px; border-radius:50%; background:#e8eef6; color:#7890ad; }
 .gallery-flow-steps .is-current, .gallery-flow-steps .is-done { color:var(--admin-navy); }

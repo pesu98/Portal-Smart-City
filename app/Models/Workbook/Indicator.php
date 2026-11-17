@@ -19,7 +19,24 @@ class Indicator extends Model
 
     protected function casts(): array
     {
-        return ['is_published' => 'boolean', 'in_current_source' => 'boolean'];
+        return ['is_published' => 'boolean', 'in_current_source' => 'boolean', 'is_percentage' => 'boolean'];
+    }
+
+    public function measurementValue(): ?string
+    {
+        return $this->calculated_value ?? $this->calculated_percent;
+    }
+
+    public function measurementIsPercentage(): bool
+    {
+        return $this->is_percentage ?? true;
+    }
+
+    public function measurementLabel(bool $reported = false): ?string
+    {
+        $value = $reported ? ($this->reported_value ?? $this->reported_percent) : $this->measurementValue();
+        if ($value === null) { return null; }
+        return $value.($this->measurementIsPercentage() ? '%' : ' '.$this->result_unit_ms);
     }
 
     protected static function booted(): void
@@ -42,7 +59,25 @@ class Indicator extends Model
     {
         return $this->exists && $this->in_current_source && $this->verification_status !== 'data_pending'
             && ! $this->hasOpenHighIssue()
-            && ! DB::connection($this->getConnectionName())->table('indicator_initiative')->where('indicator_id', $this->id)->where('in_current_source', true)->where('mapping_status', 'unresolved')->exists();
+            && static::query()->whereKey($this->id)->withoutBlockingAssociations()->exists();
+    }
+
+    public function scopeWithoutBlockingAssociations($query)
+    {
+        return $query->whereNotExists(function ($sub) {
+            $sub->selectRaw('1')->from('indicator_initiative')->whereColumn('indicator_id', 'indicators.id')
+                ->where('in_current_source', true)->where('mapping_status', 'unresolved');
+            foreach (config('workbook.withheld_association_exceptions', []) as $exception) {
+                $sub->whereNot(function ($allowed) use ($exception) {
+                    $allowed->where('source_id', $exception['source_id'])
+                        ->where('indicators.number', $exception['number'])
+                        ->where('indicators.evaluation_year', $exception['year'])
+                        ->whereIn('indicators.rating_level_id', function ($levels) use ($exception) {
+                            $levels->select('id')->from('rating_levels')->where('number', $exception['level']);
+                        });
+                });
+            }
+        });
     }
 
     public function scopePublished($query)
@@ -53,9 +88,6 @@ class Indicator extends Model
                 $sub->selectRaw('1')->from('data_issue_indicator')
                     ->join('data_issues', 'data_issues.id', '=', 'data_issue_indicator.data_issue_id')
                     ->whereColumn('indicator_id', 'indicators.id')->where('priority', 'high')->where('status', 'open');
-            })->whereNotExists(function ($sub) {
-                $sub->selectRaw('1')->from('indicator_initiative')->whereColumn('indicator_id', 'indicators.id')
-                    ->where('in_current_source', true)->where('mapping_status', 'unresolved');
-            });
+            })->withoutBlockingAssociations();
     }
 }

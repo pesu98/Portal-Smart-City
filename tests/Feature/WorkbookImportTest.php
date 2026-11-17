@@ -16,6 +16,8 @@ class WorkbookImportTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['workbook.withheld_association_exceptions' => []]);
+        config(['workbook.sources' => ['indicators' => 'dummy', 'indicator_details' => 'dummy', 'ratings' => 'dummy']]);
         config(['database.connections.workbook_staging.database' => ':memory:']);
         DB::purge('workbook_staging');
         $this->artisan('migrate', ['--database' => 'workbook_staging', '--path' => 'database/migrations/workbook_staging', '--force' => true])->assertSuccessful();

@@ -36,6 +36,9 @@ Route::get('/initiatives.php', [PortalController::class, 'legacy'])->defaults('p
 Route::get('/intelligent-traffic-light', [\App\Http\Controllers\WorkbookIndicatorController::class, 'trafficLight'])->name('intelligent-traffic-light');
 Route::get('/indicators/{number}', [\App\Http\Controllers\WorkbookIndicatorController::class, 'show'])->whereNumber('number')->name('indicators.show');
 Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');
+Route::get('/preview', function () {
+    return view('pages.intelligent-traffic-light');
+});
 Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
 Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
 Route::get('/news', [PublicNewsController::class, 'index'])->name('news');

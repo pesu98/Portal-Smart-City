@@ -261,7 +261,7 @@
 }
 
 .domain-theme .indicator-domain-hero h1 {
-    font-size: clamp(32px, 3.8vw, 50px);
+    font-size: clamp(30.08px, 3.572vw, 47px);
     line-height: 1.12;
     letter-spacing: -.035em;
 }

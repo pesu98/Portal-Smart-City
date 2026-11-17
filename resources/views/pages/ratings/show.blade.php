@@ -24,8 +24,7 @@
                 <span class="rating-step-number" aria-hidden="true">{{ $number }}</span>
                 <span class="rating-level-card-copy"><strong><span class="visually-hidden">Level {{ $number }}: </span>{{ $item['short_title'] }}</strong>
                     <span class="rating-badge {{ $number === 1 && !($workbookMode ?? false) ? 'is-achieved' : ($number === 2 ? 'is-target' : 'is-neutral') }}">{{ $number === 2 ? 'Target 2026' : $item['status'] }}</span>
-                    @if(isset($panels[$number]['workbookAssessment']))<small>{{ $panels[$number]['workbookAssessment']['required'] }} required indicators</small>@endif
-                    @if($panels[$number]['summary'])<small>{{ $panels[$number]['summary']['indicators_total'] }} required indicators</small>@endif
+                    <small>{{ $panels[$number]['requirements']['indicators'] }} required indicators</small>
                 </span>
             </a>
             @endforeach

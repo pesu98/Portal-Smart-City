@@ -19,7 +19,13 @@ class PortalController extends Controller
             : [];
 
         if (config('workbook.sources.indicators') === 'workbook' && str_starts_with($page, 'smart-')) {
-            $data['workbookList'] = app(IndicatorList::class)->forDomain(substr($page, 6));
+            $selectedLevel = request()->query('level', '1');
+            abort_unless(is_string($selectedLevel) && in_array($selectedLevel, ['1', '2'], true), 404);
+            $data['workbookList'] = app(IndicatorList::class)->forDomain(substr($page, 6), false, (int) $selectedLevel);
+        }
+
+        if ($page === 'initiatives' && config('workbook.sources.initiatives') === 'workbook') {
+            $data['workbookInitiatives'] = app(\App\Services\Workbook\InitiativeList::class)->records();
         }
 
         return view('pages.'.$page, $data);

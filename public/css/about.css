@@ -16,7 +16,7 @@
 }
 
 .about-page h2 {
-    font-size: clamp(30px, 3.8vw, 58px)
+    font-size: clamp(28.2px, 3.572vw, 54.52px)
 }
 
 .about-page em {
@@ -25,7 +25,7 @@
 }
 
 .about-page p {
-    font-size: clamp(15px, 1.15vw, 17px);
+    font-size: clamp(15px, 1.081vw, 15.98px);
     line-height: 1.8;
     color: var(--about-muted)
 }
@@ -83,7 +83,7 @@
 }
 
 .about-hero h1 {
-    font-size: clamp(40px, 5.2vw, 78px);
+    font-size: clamp(37.6px, 4.888vw, 73.32px);
     max-width: 1000px
 }
 
@@ -242,7 +242,7 @@
 }
 
 .about-glance-card .about-glance-value {
-    font-size: clamp(32px, 3vw, 44px);
+    font-size: clamp(30.08px, 2.82vw, 41.36px);
     font-weight: 800;
     letter-spacing: -.035em;
     line-height: 1.2;
@@ -254,7 +254,7 @@
 }
 
 .about-glance-card h3 {
-    font-size: 18px;
+    font-size: 16.92px;
     font-weight: 700;
     line-height: 1.4;
     color: var(--about-ink);
@@ -387,7 +387,7 @@
 }
 
 .about-vision blockquote {
-    font-size: clamp(19px, 1.9vw, 27px);
+    font-size: clamp(17.86px, 1.786vw, 25.38px);
     font-weight: 600;
     line-height: 1.45;
     border-left: 3px solid #09afbf;
@@ -422,7 +422,7 @@
 }
 
 .about-objectives h3 {
-    font-size: 18px;
+    font-size: 16.92px;
     font-weight: 700
 }
 
@@ -477,7 +477,7 @@
 }
 
 .about-framework-flow h3 {
-    font-size: 18px;
+    font-size: 16.92px;
     margin: 12px 0
 }
 
@@ -744,11 +744,11 @@
 }
 
 .about-vision-content h2 {
-    font-size: clamp(30px, 3.4vw, 52px)
+    font-size: clamp(28.2px, 3.196vw, 48.88px)
 }
 
 .about-vision-content blockquote {
-    font-size: clamp(19px, 1.6vw, 24px)
+    font-size: clamp(17.86px, 1.504vw, 22.56px)
 }
 
 .about-objectives {
@@ -785,7 +785,7 @@
 }
 
 .about-objectives h3 {
-    font-size: 19px;
+    font-size: 17.86px;
     margin: 0 0 10px;
     color: var(--about-ink)
 }
@@ -830,7 +830,7 @@
     }
 
     .about-objectives h3 {
-        font-size: 18px
+        font-size: 16.92px
     }
 }
 
@@ -878,7 +878,7 @@
 }
 
 .about-domain-card h3 {
-    font-size: 20px;
+    font-size: 18.8px;
     font-weight: 700;
     line-height: 1.35;
     color: var(--about-ink);

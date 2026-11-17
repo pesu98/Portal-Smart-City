@@ -48,7 +48,7 @@ section.portal-page-hero {
     letter-spacing: .18em;
 }
 .home-page .hero h1 {
-    font-size: clamp(40px, 5.2vw, 78px);
+    font-size: clamp(37.6px, 4.888vw, 73.32px);
     font-weight: 800;
     letter-spacing: -.045em;
     line-height: 1.08;
@@ -58,7 +58,7 @@ section.portal-page-hero {
 .home-page .hero-description {
     max-width: 670px;
     color: #e2eff7;
-    font-size: clamp(15px, 1.15vw, 17px);
+    font-size: clamp(15px, 1.081vw, 15.98px);
     line-height: 1.8;
     margin-bottom: 0;
 }
@@ -139,7 +139,7 @@ main .portal-page-hero > .container { position: relative; z-index: 1; }
 main .portal-page-hero :is(.hero-content,.domains-hero-copy,.il-hero-copy,.db-hero-copy,.jy-hero-copy,.aw-hero-copy) { width: 100%; max-width: 1000px; }
 main .portal-page-hero h1 {
     font-family: Inter, sans-serif;
-    font-size: clamp(40px, 5.2vw, 78px);
+    font-size: clamp(37.6px, 4.888vw, 73.32px);
     font-weight: 800;
     line-height: 1.08;
     letter-spacing: -.045em;
@@ -151,7 +151,7 @@ main .portal-page-hero h1 {
 main .portal-page-hero h1 :is(em,span) { color: #65e3e8; font-style: normal; }
 main section.portal-page-hero.portal-page-hero p {
     font-family: Inter, sans-serif;
-    font-size: clamp(15px, 1.15vw, 17px);
+    font-size: clamp(15px, 1.081vw, 15.98px);
     line-height: 1.8;
     font-weight: 400;
     letter-spacing: normal;

@@ -32,15 +32,8 @@
             </div>
         </div>
     </section>
+    @include('partials.ratings.requirements')
     @if($assessment)
-    <section class="section-pad rating-criteria-section" id="level-{{ $level }}-criteria" aria-labelledby="level-{{ $level }}-criteria-title">
-        <div class="container">
-            <div class="section-heading"><span class="eyebrow">Assessment criteria</span><h2 id="level-{{ $level }}-criteria-title">What Level {{ $level }} requires</h2><p>{{ $summary['criteria_total'] }} criteria connect planning, coordination and delivery. Each includes a weight, a target and supporting evidence.</p></div>
-            <div class="rating-criteria-grid">@foreach($assessment['criteria'] as $criterion)@include('partials.ratings.criterion')@endforeach</div>
-            <div class="rating-evidence-summary" id="level-{{ $level }}-evidence"><div><strong>Evidence requirements</strong><p>{{ $summary['evidence_submitted'] }} of {{ $summary['evidence_total'] }} items submitted{{ $rating['sample'] ? ' in this sample' : '' }}; {{ $summary['evidence_total'] - $summary['evidence_submitted'] }} pending. The checklist appears within each criterion above.</p></div>@if($rating['sample'])<span class="rating-badge is-pending">Sample data</span>@endif</div>
-            @if($rating['sample'])<p class="rating-note">Criteria, weights, targets and evidence checklists follow the design reference and await confirmation against the programme guidelines. Evidence files are not published here.</p>@endif
-        </div>
-    </section>
     <section class="section-pad rating-grid-bg" id="level-{{ $level }}-indicators" aria-labelledby="level-{{ $level }}-indicators-title">
         <div class="container">
             <div class="rating-section-heading"><div class="section-heading"><span class="eyebrow">K4 · Required indicators</span><h2 id="level-{{ $level }}-indicators-title">Indicators for Level {{ $level }}</h2><p>{{ $summary['indicators_achieved'] }} of {{ $summary['indicators_total'] }} required indicators achieved{{ $rating['sample'] ? ' in the sample assessment' : '' }}.</p></div><div class="rating-statuses"><span class="rating-badge is-achieved">Achieved · {{ $summary['indicators_achieved'] }}</span><span class="rating-badge is-progress">In Progress · {{ $summary['indicators_in_progress'] }}</span><span class="rating-badge is-pending">Pending · {{ $summary['indicators_pending'] }}</span></div></div>
@@ -54,5 +47,5 @@
         </div>
     </section>
     @else
-    <section class="container section-pad"><div class="rating-card rating-coming-soon"><span class="eyebrow">Level {{ $level }}</span><h2>Assessment details forthcoming</h2><p>This level will use the same criteria, evidence and indicator layout once its assessment data is confirmed.</p><a class="solid-button" href="{{ route($ratingsRoute ?? 'ratings.index', ['level' => 1]) }}" data-rating-select="1">View Level 1 <span aria-hidden="true">→</span></a><a class="outline-button" href="{{ route('domains') }}">Explore domains</a></div></section>
+    <section class="container section-pad"><div class="rating-card rating-coming-soon"><span class="eyebrow">Level {{ $level }}</span><h2>MBIP assessment results pending</h2><p>The reference requirements above do not establish an MBIP score. Confirmed assessment results and supporting MBIP submissions are not yet available for this level.</p><a class="solid-button" href="{{ route($ratingsRoute ?? 'ratings.index', ['level' => 1]) }}" data-rating-select="1">View Level 1 <span aria-hidden="true">→</span></a><a class="outline-button" href="{{ route('domains') }}">Explore domains</a></div></section>
     @endif

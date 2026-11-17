@@ -3,24 +3,9 @@
 $pageTitle = 'Smart City Initiatives | Smart Iskandar Puteri';
 $activePage = 'initiatives';
 $pageStyles = ['css/domain-themes.css', 'css/initiatives.css'];
-$initiatives = [
-    ['Iskandar Puteri Command and Control Centre', 'governance', 'display', 'Centralised monitoring supporting coordinated city operations and municipal services.'],
-    ['One Map MBIP', 'governance', 'map', 'Digital mapping to support connected city information and planning.'],
-    ['E-Perolehan 2.0', 'economy', 'file-contract', 'Digital procurement supporting connected public services.'],
-    ['Iskandar Robotics and Drone Zone', 'people', 'robot', 'Practical learning in robotics, drones, coding and digital skills.'],
-    ['Johor Sustainability Education', 'people', 'graduation-cap', 'Environmental awareness, recycling and low-carbon lifestyle education.'],
-    ['ParkMax@MBIP Smart Parking', 'mobility', 'square-parking', 'Pay parking, buy e-coupons and check your balance conveniently through a mobile app.'],
-    ['EV Charging Infrastructure', 'mobility', 'charging-station', 'Charging facilities supporting electric mobility and access to charging services.'],
-    ['Illuminated Bicycle Lanes', 'mobility', 'bicycle', 'Cycling-route lighting to improve visibility and support safer cycling.'],
-    ['Smart Green Spaces (IPAC)', 'environment', 'leaf', 'Smarter management of green spaces and urban sustainability.'],
-    ['Oil2Wang Project', 'environment', 'droplet', 'Used cooking oil collection supporting sustainable waste management.'],
-    ['One Inventory MBIP', 'infrastructure', 'cubes', 'Digital municipal asset information for more efficient infrastructure management.'],
-    ['Smart Building Platform', 'living', 'building', 'Solar energy, utility monitoring, rainwater collection and lighting sensors.'],
-    ['Intelligent Traffic Light System', 'infrastructure', 'traffic-light', 'Intelligent traffic signals supporting coordinated urban traffic operations.'],
-    ['Sunway Grid Recycling Centre', 'environment', 'recycle', 'An accessible facility supporting community recycling activities.'],
-    ['Food Security Community Garden', 'environment', 'seedling', 'Community gardening supporting urban agriculture and local food production.'],
-    ['Smart Street Lighting (LED)', 'infrastructure', 'lightbulb', 'Smart lighting incorporating sensors and timers.'],
-];
+$initiatives = config('initiative_samples');
+$workbookMode = isset($workbookInitiatives);
+$featuredSystem = $workbookMode ? $workbookInitiatives->firstWhere('parkmax', true) : null;
 $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'living' => 'Smart Living', 'people' => 'Smart People', 'mobility' => 'Smart Mobility', 'environment' => 'Smart Environment', 'infrastructure' => 'Smart Infrastructure'];
 @endphp
 @section('content')
@@ -38,37 +23,42 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
         <form class="il-filters" hidden>
             <div class="il-filter-grid"><label>Keyword<input id="initiative-keyword" type="search" placeholder="e.g. parking, drone, map"></label><label>Domain<select id="initiative-domain">
                         <option value="all">All Domains</option>@foreach($domains as $key => $name)<option value="{!! $key !!}">{!! $name !!}</option>@endforeach
-                    </select></label><label>Year<select id="initiative-year">
+                    </select></label><label>{{ $workbookMode ? 'Evaluation year' : 'Year' }}<select id="initiative-year">
                         <option value="all">All Years</option>
-                        <option value="2024">2024</option>
+                        @if($workbookMode)<option value="{{ config('workbook.assessment.year') }}">{{ config('workbook.assessment.year') }}</option>@else<option value="2024">2024</option>@endif
                         <option value="unknown">Year not specified</option>
                     </select></label></div>
             <div class="il-filter-bottom">
-                <label class="il-status-select">Status<select id="initiative-status">@foreach(['all'=>'All Statuses','ongoing'=>'Ongoing','completed'=>'Completed','planning'=>'Planning','featured'=>'Featured'] as $key=>$label)<option value="{!! $key !!}">{!! $label !!}</option>@endforeach</select></label><button class="il-reset" type="button">Reset filters</button>
+                <label class="il-status-select">Status<select id="initiative-status">@foreach(($workbookMode ? ['all'=>'All Statuses','active'=>'Active','inactive'=>'Inactive','unconfirmed'=>'Status not confirmed','featured'=>'Featured'] : ['all'=>'All Statuses','ongoing'=>'Ongoing','completed'=>'Completed','planning'=>'Planning','featured'=>'Featured']) as $key=>$label)<option value="{!! $key !!}">{!! $label !!}</option>@endforeach</select></label><button class="il-reset" type="button">Reset filters</button>
             </div>
         </form>
+        @if(!$workbookMode || $featuredSystem)
         <section class="il-featured" aria-labelledby="featured-initiative"><span class="il-eyebrow">Featured initiative</span>
             <div class="il-feature-card">
                 <div class="il-art mobility"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></div>
                 <div class="il-feature-copy">
-                    <div class="il-tags"><span class="il-domain-badge domain-mobility">Smart Mobility</span><span>Ongoing</span><span class="il-feature-tag">Featured</span></div>
-                    <h2 id="featured-initiative">ParkMax@MBIP Smart Parking</h2>
-                    <p>A digital smart parking solution that makes parking payment, e-coupon purchase and balance checking easier, faster and more convenient for users in Iskandar Puteri.</p><a class="il-button" href="{{ portal_url('parkmax.php') }}">View Details →</a>
+                    <div class="il-tags"><span class="il-domain-badge domain-mobility">Smart Mobility</span><span>{{ $workbookMode ? ucfirst($featuredSystem['status']) : 'Ongoing' }}</span><span class="il-feature-tag">Featured</span></div>
+                    <h2 id="featured-initiative">{{ $workbookMode ? $featuredSystem['name'] : 'ParkMax@MBIP Smart Parking' }}</h2>
+                    <p>{{ $workbookMode ? $featuredSystem['description'] : 'A digital smart parking solution that makes parking payment, e-coupon purchase and balance checking easier, faster and more convenient for users in Iskandar Puteri.' }}</p><a class="il-button" href="{{ portal_url('parkmax.php') }}">View Details →</a>
                 </div>
             </div>
         </section>
+        @endif
         <section class="il-all" id="all-initiatives" aria-labelledby="all-title">
             <div class="il-list-heading">
                 <div>
                     <h2 id="all-title">All Initiatives</h2>
-                    <p id="initiative-count" role="status" aria-live="polite">{!! count($initiatives) !!} initiatives</p>
+                    <p id="initiative-count" role="status" aria-live="polite">{{ $workbookMode ? $workbookInitiatives->count() : count($initiatives) }} initiatives</p>
                 </div><label class="il-sort" hidden>Sort by<select id="initiative-sort">
                         <option value="default">Recommended</option>
-                        <option value="newest">Newest known launch</option>
+                        <option value="newest">{{ $workbookMode ? 'Evaluation year' : 'Newest known launch' }}</option>
                         <option value="name">Name A–Z</option>
                     </select></label>
             </div>
             <div class="il-grid">
+                @if($workbookMode)
+                    @include('partials.workbook.initiative-cards')
+                @else
                 @php
 foreach ($initiatives as $index => [$name, $domain, $icon, $description]): $parkmax = $index === 5;
 @endphp
@@ -81,6 +71,7 @@ foreach ($initiatives as $index => [$name, $domain, $icon, $description]): $park
                         </div>
                     </article>
                 @endforeach
+                @endif
             </div>
             <div class="il-empty" hidden>
                 <h3>No initiatives found</h3>
