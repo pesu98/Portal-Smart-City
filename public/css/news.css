@@ -150,6 +150,10 @@
     position: absolute;
     left: 14px;
     top: 16px;
+}
+
+.news-feature-image time,
+.news-feature-source .news-source-tag {
     font-size: 12px;
     color: white;
     background: #0756509c;
@@ -291,7 +295,8 @@
     min-width: 0
 }
 
-.news-side-item time {
+.news-side-item time,
+.news-side-item .news-source-tag {
     font-size: 11px;
     color: var(--news-muted)
 }
@@ -714,7 +719,15 @@
 [data-bs-theme="dark"] .news-side-item:hover {
     background: #20495b
 }
-.news-tile-meta{min-width:0}
+.news-tile-meta{min-width:0;flex:1}
+
+/* External publisher stays at the right end of the date row. */
+.news-date-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.news-date-row time{flex-shrink:0}
+.news-source-tag{display:inline-block;margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}
+.news-date-row .news-source-tag{margin-left:auto}
+.news-side-item>div{flex:1;width:100%}
+.news-feature-source{position:absolute;top:16px;right:14px;max-width:calc(100% - 150px)}
 
 /* Keep the existing image-card layout; add an excerpt and internal read-more label. */
 .news-tile h3{margin-top:auto;padding-bottom:12px}

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\PublicNewsController;
+use App\Http\Controllers\InitiativesController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\WorkbookPreviewController;
 use App\Http\Middleware\EnsureAdminSessionIsActive;
@@ -33,6 +34,7 @@ Route::get('/', [PortalController::class, 'show'])->defaults('page', 'index')->n
 Route::get('/index.php', [PortalController::class, 'legacy'])->defaults('page', 'index');
 Route::get('/initiatives', [PortalController::class, 'show'])->defaults('page', 'initiatives')->name('initiatives');
 Route::get('/initiatives.php', [PortalController::class, 'legacy'])->defaults('page', 'initiatives');
+Route::get('/inisiatif/{slug}', [InitiativesController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('initiatives.show');
 Route::get('/intelligent-traffic-light', [\App\Http\Controllers\WorkbookIndicatorController::class, 'trafficLight'])->name('intelligent-traffic-light');
 Route::get('/indicators/{number}', [\App\Http\Controllers\WorkbookIndicatorController::class, 'show'])->whereNumber('number')->name('indicators.show');
 Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');

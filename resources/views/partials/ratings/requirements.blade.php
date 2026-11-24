@@ -45,7 +45,7 @@
                         <p class="rating-note">MBIP submission, validation and criterion score: not confirmed by this reference.</p>
                     </div>
                 </details>
-                @if($code === 'K4' && isset($workbookAssessment))
+                @if($level > 2 && $code === 'K4' && isset($workbookAssessment))
                 <div class="rating-requirement-records"><strong>MBIP {{ $workbookAssessment['year'] }} measurements</strong><p>{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} indicator measurements {{ $workbookAssessment['preview'] ? 'available for review' : 'published' }}. Availability does not establish compliance.</p><a href="#level-{{ $level }}-indicators">View measurements <span aria-hidden="true">↓</span></a></div>
                 @endif
             </article>

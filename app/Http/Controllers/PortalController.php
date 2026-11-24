@@ -24,8 +24,16 @@ class PortalController extends Controller
             $data['workbookList'] = app(IndicatorList::class)->forDomain(substr($page, 6), false, (int) $selectedLevel);
         }
 
-        if ($page === 'initiatives' && config('workbook.sources.initiatives') === 'workbook') {
+        if ($page === 'initiatives' && config('initiative_catalog.source') === 'workbook'
+            && config('workbook.sources.initiatives') === 'workbook') {
             $data['workbookInitiatives'] = app(\App\Services\Workbook\InitiativeList::class)->records();
+        }
+
+        if ($page === 'initiatives' && config('initiative_catalog.source') === 'scip') {
+            $data['scipMode'] = true;
+            $data['scipInitiatives'] = app(\App\Services\InitiativeCatalog::class)->all();
+            $data['scipCategories'] = app(\App\Services\InitiativeCatalog::class)->categories();
+            $data['initiativeSummary'] = app(\App\Services\InitiativeCatalog::class)->summary();
         }
 
         return view('pages.'.$page, $data);

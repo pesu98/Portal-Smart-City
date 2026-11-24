@@ -21,14 +21,26 @@
       </div>
       <aside class="rating-card rating-hero-summary" id="level-{{ $level }}-progress" aria-labelledby="level-{{ $level }}-progress-title">
         <div class="rating-summary-heading"><h3 id="level-{{ $level }}-progress-title">Level {{ $level }} at a glance</h3></div>
-        <div class="rating-hero-metrics"><dl>
-          <div><dt>Required indicators</dt><dd>{{ $workbookAssessment['required'] }}</dd></div>
-          <div><dt>{{ $workbookAssessment['preview'] ? 'Workbook records available for review' : 'Published measurements available' }}</dt><dd>{{ $workbookAssessment['measuredCount'] }}</dd></div>
-          <div><dt>Evaluation year</dt><dd>{{ $workbookAssessment['year'] }}</dd></div>
-          <div><dt>Indicators with measured values</dt><dd>{{ $workbookAssessment['measuredCount'] }} <span>of {{ $workbookAssessment['required'] }}</span></dd></div>
-        </dl></div>
+        <div class="rating-hero-metrics">
+          @if($level === 1)
+            @php($measurementCoverage = $workbookAssessment['required'] > 0 ? round($workbookAssessment['measuredCount'] / $workbookAssessment['required'] * 100) : 0)
+            <div class="rating-coverage-chart" role="img" aria-label="{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have published measurements for {{ $workbookAssessment['year'] }}">
+              <div class="rating-coverage-chart-heading"><span>Measurement availability</span><strong>{{ $workbookAssessment['year'] }}</strong></div>
+              <div class="rating-coverage-bar" aria-hidden="true"><span style="width: {{ $measurementCoverage }}%"></span></div>
+              <div class="rating-coverage-chart-labels"><span><i class="is-available"></i>Published measurements <strong>{{ $workbookAssessment['measuredCount'] }}</strong></span><span><i class="is-pending"></i>Not published <strong>{{ max(0, $workbookAssessment['required'] - $workbookAssessment['measuredCount']) }}</strong></span></div>
+              <p class="rating-note">{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have published measurements. Availability does not establish achievement.</p>
+            </div>
+          @else
+            <dl>
+              <div><dt>Required indicators</dt><dd>{{ $workbookAssessment['required'] }}</dd></div>
+              <div><dt>{{ $workbookAssessment['preview'] ? 'Workbook records available for review' : 'Published measurements available' }}</dt><dd>{{ $workbookAssessment['measuredCount'] }}</dd></div>
+              <div><dt>Evaluation year</dt><dd>{{ $workbookAssessment['year'] }}</dd></div>
+              <div><dt>Indicators with measured values</dt><dd>{{ $workbookAssessment['measuredCount'] }} <span>of {{ $workbookAssessment['required'] }}</span></dd></div>
+            </dl>
+          @endif
+        </div>
         <a class="outline-button" href="#level-{{ $level }}-indicators">View indicators <span aria-hidden="true">&darr;</span></a>
-        <p class="rating-note">These are workbook measurements. The overall completion percentage and assessment decision are not supplied; availability does not mean achievement.</p>
+        @if($level !== 1)<p class="rating-note">These are workbook measurements. The overall completion percentage and assessment decision are not supplied; availability does not mean achievement.</p>@endif
       </aside>
     </div>
   </div>

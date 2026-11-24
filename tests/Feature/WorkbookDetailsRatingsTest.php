@@ -61,7 +61,7 @@ class WorkbookDetailsRatingsTest extends TestCase
 
     public function test_initiatives_group_only_explicit_canonical_links_and_respect_publication_and_domain(): void
     {
-        config(['workbook.sources.initiatives' => 'workbook']);
+        config(['initiative_catalog.source' => 'workbook', 'workbook.sources.initiatives' => 'workbook']);
         $db = DB::connection('workbook_staging');
         $db->table('indicators')->whereIn('id', [1, 2, 9])->update(['is_published' => true]);
         $db->table('initiatives')->update(['is_published' => true, 'domain' => 'mobility']);
@@ -80,7 +80,7 @@ class WorkbookDetailsRatingsTest extends TestCase
         $db->table('initiatives')->update(['is_published' => false]);
         $this->assertCount(0, $service->records());
         $this->get('/initiatives')->assertOk()->assertDontSee('Sistem ujian');
-        config(['workbook.sources.initiatives' => 'dummy']);
+        config(['initiative_catalog.source' => 'dummy', 'workbook.sources.initiatives' => 'dummy']);
         $this->get('/initiatives')->assertOk()->assertSee('Iskandar Robotics and Drone Zone');
     }
 
