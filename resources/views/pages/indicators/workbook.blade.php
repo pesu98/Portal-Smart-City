@@ -46,50 +46,57 @@
       <aside class="its-card its-section" aria-label="Private workbook preview"><h2>Private workbook preview</h2><p>Unpublished records are included for administrator review. This preview does not publish data. Internal review notes and issues remain in the private review report.</p><a class="outline-button" href="{{ $ratingsUrl }}">Review Level {{ $level }}</a></aside>
     @endif
     <section class="its-kpis" aria-label="Workbook measurements">
+      @php
+        $measurementMeta = $reportedLabel === null
+          ? ($level === 2 ? 'Tiada nilai dilapor' : 'Reported value not supplied')
+          : ($reportedLabel === $measuredLabel ? 'Calculated / Reported' : 'Reported: '.$reportedLabel);
+      @endphp
       @foreach([
-        ['chart-column', $pending ? 'Data pending' : $measuredLabel, $direct ? 'Coverage' : 'Calculated measurement'],
-        ['file-lines', $reportedLabel ?? ($level === 2 ? 'Tiada nilai dilapor' : 'Data pending'), 'Reported measurement'],
-        ['calendar-days', $indicator->evaluation_year, 'Evaluation year'],
-        ['layer-group', $level, 'Rating level'],
-      ] as [$icon, $value, $label])
-        <article class="its-card"><i class="fa-solid fa-{{ $icon }} its-icon" aria-hidden="true"></i><div class="its-value">{{ $value }}</div><h2>{{ $label }}</h2></article>
+        ['chart-column', $pending ? 'Data pending' : $measuredLabel, $direct ? 'Coverage' : 'Measurement', $measurementMeta],
+        ['calendar-days', $indicator->evaluation_year, 'Evaluation year', null],
+        ['layer-group', $level, 'Rating level', null],
+      ] as [$icon, $value, $label, $meta])
+        <article class="its-card"><i class="fa-solid fa-{{ $icon }} its-icon" aria-hidden="true"></i><div class="its-value">{{ $value }}</div><h2>{{ $label }}</h2>@if($meta)<p class="wb-kpi-meta">{{ $meta }}</p>@endif</article>
       @endforeach
     </section>
     @if((int) $indicator->number === 1)
       @include('partials.workbook.indicator-one-content')
     @else
     <p class="its-note">@if($level === 2)Hasil ialah ukuran dengan unit asal workbook, bukan skor pencapaian atau kemajuan.@else These percentages are measurements, not achievement or completion scores. Targets, achievement status and assessment progress are not supplied by this workbook.@endif</p>
-    <section class="its-section its-card" aria-labelledby="description-title">
-      <h2 id="description-title">About this indicator</h2>
-      <p lang="{{ !$preferMalay && $indicator->meaning_en ? 'en' : 'ms' }}">{{ $read('meaning') ?: 'Data pending' }}</p>
-      <p class="its-note">Original Malay source text is retained wherever an English translation is unavailable. No automatic translation is used.</p>
-    </section>
-    <div class="its-measure-grid its-section">
-      <section class="its-card" aria-labelledby="measurement-title"><h2 id="measurement-title"><i class="fa-solid fa-calculator" aria-hidden="true"></i>How it is measured</h2><dl class="its-details">
+    <div class="wb-reading-layout wb-general-layout its-section">
+      <section class="its-card wb-general-measurement" aria-labelledby="wb-measurement-overview"><h2 id="wb-measurement-overview"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Measurement overview</h2>
+        <div class="wb-meter-heading"><span>{{ $direct ? 'Coverage' : 'Calculated measurement' }}</span><strong>{{ $pending ? '?' : $measuredLabel }}</strong></div>
+        @if($percentage)<div class="wb-meter" aria-hidden="true"><span style="--wb-measure:{{ $ringValue }}"></span></div>@endif
+        <dl class="wb-missing-targets"><div><dt>Baseline</dt><dd>Not supplied</dd></div><div><dt>Target</dt><dd>Not supplied</dd></div></dl>
+        <p class="its-note">Measurement only; not a target achievement score.</p>
+      </section>
+
+      <section class="its-card wb-one-information wb-general-about" aria-labelledby="description-title">
+        <h2 id="description-title"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>About this indicator</h2>
+        <p class="wb-overview-text" lang="{{ !$preferMalay && $indicator->meaning_en ? 'en' : 'ms' }}">{{ $read('meaning') ?: 'Data pending' }}</p>
+        <p class="its-note">Original Malay source text is retained wherever an English translation is unavailable. No automatic translation is used.</p>
+      </section>
+
+      <section class="its-card wb-general-how" aria-labelledby="measurement-title"><h2 id="measurement-title"><i class="fa-solid fa-calculator" aria-hidden="true"></i>How it is measured</h2><dl class="its-details">
         <div><dt>{{ $direct ? 'Coverage (percentage)' : 'Numerator' }}</dt><dd data-numerator>{{ $direct ? ($pending ? 'Data pending' : $indicator->calculated_percent.'%') : ($indicator->numerator ?? 'Data pending') }}<br>{{ $read('numerator_unit') }}</dd></div>
         <div><dt>{{ $direct ? 'Population context (not a divisor)' : 'Denominator' }}</dt><dd data-denominator>{{ $indicator->denominator ?? 'Data pending' }}<br>{{ $read('denominator_unit') }}</dd></div>
         <div><dt>Calculation</dt><dd>@if($level === 2){{ $indicator->calculation_type === 'source_zero' ? '0 jam dan 0 insiden; hasil 0 jam dikekalkan seperti workbook.' : ($direct ? 'Liputan langsung: 1 mewakili 100%. Keluasan bukan pembahagi.' : '(Numerator ÷ denominator) × '.$indicator->result_multiplier.', dibundarkan kepada dua tempat perpuluhan.') }}@else{{ $direct ? 'Direct coverage percentage. The worksheet stores a fraction: 1 represents 100%. Population is contextual and is not used as a divisor.' : '(Numerator ÷ denominator) × 100, rounded to two decimal places.' }}@endif</dd></div>
         <div><dt>Verification</dt><dd>{{ $pending ? 'Data pending' : ($review ? 'Under verification' : ($indicator->verification_status === 'not_reported' ? 'Tiada nilai dilapor; hasil dikira digunakan.' : 'Arithmetic matches the reported value; this does not confirm achievement.')) }}</dd></div>
       </dl></section>
-      <section class="its-card" aria-labelledby="source-title"><h2 id="source-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Source and classification</h2><dl class="its-details">
+
+      <section class="its-card wb-general-source" aria-labelledby="source-title"><h2 id="source-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Source and classification</h2><dl class="its-details">
         <div><dt>ISO reference</dt><dd>{{ $read('iso_reference') ?: 'Data pending' }}</dd></div>
         <div><dt>Source department / agency</dt><dd>{{ $read('source_department') ?: 'Data pending' }}</dd></div>
         <div><dt>Primary domain</dt><dd>{{ $domainTitle }}</dd></div>
         <div><dt>Secondary domains</dt><dd>{{ $secondaryDomains->isEmpty() ? 'None listed' : $secondaryDomains->map(fn ($domain) => 'Smart '.ucfirst($domain))->implode(', ') }}</dd></div>
         <div><dt>Evaluation year</dt><dd>{{ $indicator->evaluation_year }}</dd></div>
       </dl></section>
-    </div>
-    <div class="wb-insights its-section">
-      <section class="its-card" aria-labelledby="wb-measurement-overview"><h2 id="wb-measurement-overview"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Measurement overview</h2>
-        <div class="wb-meter-heading"><span>{{ $direct ? 'Coverage' : 'Calculated measurement' }}</span><strong>{{ $pending ? '?' : $measuredLabel }}</strong></div>
-        @if($percentage)<div class="wb-meter" aria-hidden="true"><span style="--wb-measure:{{ $ringValue }}"></span></div>@endif
-        <dl class="wb-missing-targets"><div><dt>Baseline</dt><dd>Not supplied</dd></div><div><dt>Target</dt><dd>Not supplied</dd></div></dl>
-        <p class="its-note">Measurement only; not a target achievement score.</p>
-      </section>
-      <section class="its-card" aria-labelledby="wb-standards"><h2 id="wb-standards"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Standards reference</h2>
+
+      <section class="its-card wb-general-standards" aria-labelledby="wb-standards"><h2 id="wb-standards"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Standards reference</h2>
         <dl class="its-details"><div><dt>ISO reference</dt><dd>{{ $read('iso_reference') ?: 'Data pending' }}</dd></div><div><dt>Indicator ID</dt><dd>IND-{{ str_pad($indicator->number, 2, '0', STR_PAD_LEFT) }}</dd></div><div><dt>Category</dt><dd>ISO {{ $indicator->iso_category }}</dd></div></dl>
       </section>
-      <section class="its-card" aria-labelledby="wb-related"><h2 id="wb-related"><i class="fa-solid fa-link" aria-hidden="true"></i>Related indicators</h2>
+
+      <section class="its-card wb-general-related" aria-labelledby="wb-related"><h2 id="wb-related"><i class="fa-solid fa-link" aria-hidden="true"></i>Related indicators</h2>
         <ul class="wb-related-list">
           @forelse($related as $item)
             <li><a href="{{ route($detailRoute, ['number' => $item->number, 'lang' => $preferMalay ? 'bm' : 'en']) }}"><span>IND-{{ str_pad($item->number, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $preferMalay && $item->name_ms ? $item->name_ms : $item->name_en }}</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
@@ -100,17 +107,27 @@
       </section>
     </div>
     @endif
-    <section class="its-section its-card wb-initiatives" aria-labelledby="linked-initiatives-title">
+    @if((int) $indicator->number !== 1)
+    <section class="its-card wb-one-delivered its-section" aria-labelledby="linked-initiatives-title">
       <header><h2 id="linked-initiatives-title"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>Delivered by</h2>
       <p>Systems and services linked to this indicator.</p></header>
-      <div class="wb-initiative-list">
+      <div class="wb-one-delivered-list">
       @forelse($initiatives as $initiative)
         <article class="wb-initiative-row" data-initiative-id="{{ $initiative['source_id'] }}" data-system-theme="{{ $initiative['colour_theme'] }}">
           <span class="wb-system-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h4m-4 4h10"/></svg></span>
           <div class="wb-system-body">
-            <div class="wb-system-heading"><h3 lang="ms">{{ $initiative['name_ms'] }}</h3><span class="wb-operating-status is-{{ $initiative['operating_status'] }}">{{ ['active' => 'Active', 'inactive' => 'Inactive', 'unconfirmed' => 'Status not confirmed'][$initiative['operating_status']] }}</span></div>
+            <div class="wb-system-heading">
+              <h3 lang="ms">{{ $initiative['name_ms'] }}</h3>
+              <div class="wb-system-actions">
+                <span class="wb-operating-status is-{{ $initiative['operating_status'] }}">{{ ['active' => 'Active', 'inactive' => 'Inactive', 'unconfirmed' => 'Status not confirmed'][$initiative['operating_status']] }}</span>
+                @if($initiative['url'])
+                  <a class="wb-system-open" href="{{ $initiative['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ $initiative['name_ms'] }} platform"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                @else
+                  <span class="wb-system-open is-unavailable" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                @endif
+              </div>
+            </div>
             @if($initiative['description_ms'])<p class="wb-system-overview" lang="ms">{{ $initiative['description_ms'] }}</p>@endif
-            @if($initiative['url'])<a class="wb-system-link" href="{{ $initiative['url'] }}" target="_blank" rel="noopener noreferrer">View platform <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
           </div>
         </article>
       @empty
@@ -119,10 +136,7 @@
       </div>
       <p class="its-note">Operating status is shown only when confirmed; inclusion does not by itself establish indicator achievement.</p>
     </section>
-    <nav class="its-section" aria-label="Indicator navigation">
-      <a class="outline-button" href="{{ $backUrl }}#indicators-title">← Back to {{ $domainTitle }}</a>
-      <a class="outline-button" href="{{ $ratingsUrl }}">View Level {{ $level }} ratings</a>
-    </nav>
+    @endif
   </div>
 </main>
 @endsection

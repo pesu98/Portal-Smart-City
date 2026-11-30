@@ -12,7 +12,7 @@
         <div class="rating-hero-label"><span class="rating-level-mark" aria-hidden="true">{{ $level }}</span><span class="eyebrow">Level {{ $level }} · {{ $workbookAssessment['year'] }}</span></div>
         <h2 id="level-{{ $level }}-rating-title">{{ $level === 1 ? 'Smart City' : 'Bandar Pintar' }}<br><span>{{ $level === 1 ? 'Early Adopter' : 'Membangun' }}</span></h2>
         <p class="rating-introduction">{{ $rating['description'] }}</p>
-        <p class="rating-note">@if($level === 1)This Level 1 assessment covers indicators 1–10. The workbook provides measurements, not an assessment decision.@elseLevel 2 merangkumi Indikator 1–35. Indikator 1–10 menggunakan rekod Level 1 yang sama. Ukuran workbook bukan keputusan pencapaian.@endif</p>
+        <p class="rating-note">@if($level === 1)This Level 1 assessment covers indicators 1–10. Level completion is portal-owner confirmed; measurement availability is shown separately.@elseLevel 2 displays indicators 11–35 only. Indicators 1–10 remain listed under Level 1. Level completion is portal-owner confirmed; measurement availability is shown separately.@endif</p>
         <nav class="rating-page-links" aria-label="On this page"><div>
           <a href="#level-{{ $level }}-criteria">Criteria &amp; evidence</a>
           <a href="#level-{{ $level }}-indicators">Indicators</a>
@@ -39,8 +39,15 @@
             </dl>
           @endif
         </div>
+        @if($workbookAssessment['confirmedProgress'] !== null)
+          <div class="rating-confirmed-progress" role="group" aria-label="Level {{ $level }} completion: {{ $workbookAssessment['confirmedProgress'] }} percent, {{ $rating['status'] }}">
+            <div><span>Level completion</span><strong>{{ $workbookAssessment['confirmedProgress'] }}%</strong></div>
+            <div class="rating-confirmed-progress-track" aria-hidden="true"><span style="width: {{ $workbookAssessment['confirmedProgress'] }}%"></span></div>
+            <span class="rating-badge is-achieved">{{ $rating['status'] }}</span>
+          </div>
+        @endif
         <a class="outline-button" href="#level-{{ $level }}-indicators">View indicators <span aria-hidden="true">&darr;</span></a>
-        @if($level !== 1)<p class="rating-note">These are workbook measurements. The overall completion percentage and assessment decision are not supplied; availability does not mean achievement.</p>@endif
+        @if($level !== 1)<p class="rating-note">Workbook measurements are shown separately from the portal-owner confirmed Level 2 achievement.</p>@endif
       </aside>
     </div>
   </div>
@@ -51,7 +58,7 @@
 @include('partials.ratings.requirements')
 <section class="section-pad rating-grid-bg" id="level-{{ $level }}-indicators" aria-labelledby="level-{{ $level }}-indicators-title">
   <div class="container">
-    <div class="section-heading"><span class="eyebrow">Required indicators</span><h2 id="level-{{ $level }}-indicators-title">Indicators for Level {{ $level }}</h2><p>{{ $workbookAssessment['required'] }} required indicators · Evaluation year {{ $workbookAssessment['year'] }}. No achievement status is inferred from the measurements.</p></div>
+    <div class="section-heading"><span class="eyebrow">Required indicators</span><h2 id="level-{{ $level }}-indicators-title">Indicators for Level {{ $level }}</h2><p>@if($level === 2)Showing {{ $workbookAssessment['records']->count() }} new indicators (11–35); indicators 1–10 remain under Level 1. {{ $workbookAssessment['required'] }} indicators are required in total.@else{{ $workbookAssessment['required'] }} required indicators · Evaluation year {{ $workbookAssessment['year'] }}.@endif No achievement status is inferred from the measurements.</p></div>
     <ul class="rating-indicator-links" aria-label="Indicator detail pages">
       @foreach($workbookAssessment['records'] as $record)
         <li class="domain-{{ $record->primary_domain }}" data-workbook-indicator="{{ $record->number }}">
