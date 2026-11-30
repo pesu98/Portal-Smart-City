@@ -2560,6 +2560,7 @@ footer {
 
 .account-link {
     border-color: var(--line);
+    text-decoration: none;
 }
 
 .nav-icon-button:focus-visible,

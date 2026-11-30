@@ -23,10 +23,10 @@
   @foreach($pageStyles ?? [] as $stylesheet)
     <link rel="stylesheet" href="{{ asset((htmlspecialchars($stylesheet, ENT_QUOTES, 'UTF-8')) . '?v=' . (filemtime(public_path($stylesheet)))) }}">
   @endforeach
+  @stack('head')
   <link rel="stylesheet" href="{{ asset('css/breadcrumb.css?v=' . (filemtime(public_path('css/breadcrumb.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/page-heroes.css?v=' . (filemtime(public_path('css/page-heroes.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/filters.css?v=' . (filemtime(public_path('css/filters.css')))) }}">
-  <link rel="stylesheet" href="{{ asset('css/profile-login.css?v=' . filemtime(public_path('css/profile-login.css'))) }}">
   <link rel="stylesheet" href="{{ asset('css/portal-dark.css?v=' . filemtime(public_path('css/portal-dark.css'))) }}">
   <link rel="stylesheet" href="{{ asset('css/navbar-search.css?v=' . filemtime(public_path('css/navbar-search.css'))) }}">
 </head>
@@ -36,7 +36,6 @@
 
 @yield('content')
 @include('partials.footer')
-@include('partials.profile-login')
 @include('partials.scripts')
 </body>
 </html>

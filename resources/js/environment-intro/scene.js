@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const ENVIRONMENT_INTRO = { revealMs:600, exitStartMs:4600, durationMs:5000, windStrength:.045 };
+export const ENVIRONMENT_INTRO = { revealMs:360, exitStartMs:2760, durationMs:3000, windStrength:.045 };
 const ease = value => { const t=THREE.MathUtils.clamp(value,0,1); return t*t*(3-2*t); };
 
 /** Small local 3D scene; no model, image or font downloads. */

@@ -2,56 +2,157 @@
 @php
 $pageTitle = $initiative['nama'].' | Smart City Iskandar Puteri';
 $activePage = 'initiatives';
-$pageStyles = ['css/parkmax.css'];
-$hasPublicLink = $initiative['pautan_akses'] === 'Awam' && $initiative['pautan_url'];
+$pageStyles = array_values(array_unique(array_merge(['css/parkmax.css'], $pageStyles ?? [])));
+$hasPublicLink = $initiative['pautan_akses'] === 'Awam' && !empty($initiative['pautan_url']);
+$hasDownloads = !empty($initiative['download_links']);
+$featureItems = collect($initiative['ciri_utama'] ?? [])
+    ->filter()
+    ->map(fn ($feature) => ['title' => is_array($feature) ? ($feature['nama'] ?? $feature['title'] ?? '') : $feature, 'description' => is_array($feature) ? ($feature['penerangan'] ?? $feature['description'] ?? null) : null])
+    ->filter(fn ($feature) => $feature['title'] !== '')
+    ->values();
+if ($featureItems->isEmpty()) {
+    $featureItems = collect($initiative['komponen'] ?? [])
+        ->map(fn ($component) => ['title' => $component['nama'] ?? '', 'description' => collect([$component['nilai'] ?? null, $component['unit'] ?? null, $component['catatan'] ?? null])->filter(fn ($value) => $value !== null && $value !== '')->implode(' · ')])
+        ->filter(fn ($feature) => $feature['title'] !== '')
+        ->values();
+}
 @endphp
 @section('content')
 <main class="parkmax-page">
-  <section class="pm-hero" style="background-image:linear-gradient(90deg,#052941ed,#05294170 65%,#05294120)"><div class="container">
+  <section class="pm-hero{{ $initiative['id'] === 'SG1' ? ' pm-hero-ipcc' : ($initiative['id'] === 'SG2' ? ' pm-hero-onemap' : '') }}{{ !empty($initiative['header_image']) ? ' pm-hero-custom-bg' : '' }}" @if(!empty($initiative['header_image'])) style="--pm-hero-custom-image: url('{{ asset($initiative['header_image']) }}')" @endif><div class="container">
     @include('partials.breadcrumb', ['items' => [['Initiatives', route('initiatives')], [$initiative['nama'], null]], 'includeHome' => false])
-    <div class="pm-hero-grid"><div class="pm-hero-copy">
-      <span class="pm-kicker">{{ $initiative['kategori'] }}</span><h1>{{ $initiative['nama'] }}</h1>
-      @if($initiative['ringkasan'])<p>{{ $initiative['ringkasan'] }}</p>@endif
-      <div class="pm-badges"><a href="{{ route('smart-'.$initiative['domain_slug']) }}">{{ $initiative['kategori'] }}</a><span class="pm-status">{{ $initiative['status'] }}</span></div>
-      <div class="pm-actions">@if($initiative['kaitan_indikator'])<a class="pm-button" href="#related-indicators">Kaitan indikator <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>@endif<a class="pm-button pm-outline" href="{{ route('initiatives') }}">Kembali ke inisiatif</a></div>
-    </div>
-    @if($initiative['images'])<div class="pm-hero-art">@foreach($initiative['images'] as $image)<figure><img src="{{ asset($image['path']) }}" alt="{{ $image['caption'] }}" loading="lazy"><figcaption>{{ $image['caption'] }}</figcaption></figure>@endforeach</div>@endif
+    <div class="pm-hero-grid">
+      <div class="pm-hero-copy">
+        <span class="pm-kicker">{{ $initiative['kategori'] }}</span>
+        <h1>{{ $initiative['nama'] }}</h1>
+        @if($initiative['ringkasan'])<p>{{ $initiative['ringkasan'] }}</p>@endif
+        <div class="pm-badges"><a href="{{ route('smart-'.$initiative['domain_slug']) }}">{{ $initiative['kategori'] }}</a><span class="pm-status">{{ $initiative['status'] }}</span></div>
+        @if($hasPublicLink)
+          <div class="pm-actions"><a class="pm-button" href="{{ $initiative['pautan_url'] }}" target="_blank" rel="noopener noreferrer">Open official platform <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+        @endif
+      </div>
+      @if($initiative['images'])
+        <div class="pm-hero-art">
+          @foreach($initiative['images'] as $image)<figure><img src="{{ asset($image['path']) }}" alt="{{ $image['caption'] }}" loading="lazy"><figcaption>{{ $image['caption'] }}</figcaption></figure>@endforeach
+        </div>
+      @endif
     </div>
   </div></section>
+
   <div class="container pm-content">
     <div class="pm-overview-grid">
-      @if($initiative['keterangan'] || $initiative['ringkasan'])<section class="pm-card"><span class="pm-kicker">Ringkasan inisiatif</span><h2>{{ $initiative['nama'] }}</h2>@if($initiative['keterangan'])<p>{{ $initiative['keterangan'] }}</p>@elseif($initiative['ringkasan'])<p>{{ $initiative['ringkasan'] }}</p>@endif<div class="pm-tags"><span>{{ $initiative['kategori'] }}</span><span>{{ $initiative['fasa'] }}</span></div></section>@endif
-      <section class="pm-card"><span class="pm-kicker">Maklumat pelaksanaan</span><h2 class="visually-hidden">Maklumat pelaksanaan</h2><dl class="pm-details">
-        @foreach(['Jabatan / agensi' => $initiative['jabatan'], 'Fasa' => $initiative['fasa'], 'Status' => $initiative['status'], 'Tahun siap' => $initiative['tahun_siap']] as $label => $value)
-          @if($value !== null && $value !== '')<div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>@endif
+      <section class="pm-card">
+        <span class="pm-kicker">Initiative overview</span>
+        <h2>{{ $initiative['nama'] }}</h2>
+        <p>{{ $initiative['keterangan'] ?: $initiative['ringkasan'] }}</p>
+        @foreach($initiative['maklumat_awam'] ?? [] as $item)
+          <p><strong>{{ $item['title'] }}.</strong> {{ $item['description'] }} <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer">{{ $item['source'] }}</a></p>
         @endforeach
-        {{-- TODO: Verify the DDMS share URL for SG7 before relying on it. --}}
-        @if($hasPublicLink)<div><dt>Pautan</dt><dd><a href="{{ $initiative['pautan_url'] }}" target="_blank" rel="noopener noreferrer">{{ $initiative['pautan_akses'] }}</a></dd></div>@endif
-      </dl></section>
-    </div>
-    @if($initiative['ciri_utama'])<section class="pm-section"><span class="pm-kicker">Ciri utama</span><h2>{{ $initiative['nama'] }}</h2><div class="pm-grid four">@foreach($initiative['ciri_utama'] as $feature)<article class="pm-card"><i class="fa-solid fa-check pm-icon" aria-hidden="true"></i><h3>{{ $feature }}</h3></article>@endforeach</div></section>@endif
-    @if($initiative['komponen'])
-      <section class="pm-section">
-        <span class="pm-kicker">Komponen inisiatif</span>
-        <h2>Komponen dan maklumat</h2>
-        <div class="pm-grid four">
-          @foreach($initiative['komponen'] as $component)
-            <article class="pm-card">
-              <i class="fa-solid fa-layer-group pm-icon" aria-hidden="true"></i>
-              @if($component['jenis'])<small>{{ $component['jenis'] }}</small>@endif
-              @if($component['nama'])<h3>{{ $component['nama'] }}</h3>@endif
-              @if($component['nilai'] !== null && $component['nilai'] !== '')
-                <p>{{ $component['nilai'] }}@if($component['unit']) {{ $component['unit'] }}@endif</p>
+        <div class="pm-tags"><span>{{ $initiative['kategori'] }}</span><span>{{ $initiative['fasa'] }}</span></div>
+      </section>
+
+      <section class="pm-card">
+        <span class="pm-kicker">Initiative details</span>
+        <h2 class="visually-hidden">Initiative details</h2>
+        <dl class="pm-details">
+          @foreach([
+            'Status' => $initiative['status'] ?? null,
+            'Year' => $initiative['tahun_siap'] ?? null,
+            'Domain' => $initiative['kategori_penarafan'] ?? null,
+          ] as $label => $value)
+            <div><dt>{{ $label }}</dt><dd>{{ filled($value) ? $value : '—' }}</dd></div>
+          @endforeach
+          @foreach($initiative['butiran_tambahan'] ?? [] as $detail)
+            @if(filled($detail['label'] ?? null) && filled($detail['value'] ?? null))
+              <div><dt>{{ $detail['label'] }}</dt><dd>{{ $detail['value'] }}</dd></div>
+            @endif
+          @endforeach
+          <div>
+            <dt>Related indicators</dt>
+            <dd>
+              @if(!empty($initiative['related_indicators']))
+                <div class="pm-indicator-links">
+                  @foreach($initiative['related_indicators'] as $indicator)
+                    <a class="pm-indicator-link" href="{{ route('indicators.show', ['number' => $indicator['number']]) }}">
+                      <span><strong>{{ $indicator['code'] }}</strong><span>{{ $indicator['name'] }}</span></span>
+                      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  @endforeach
+                </div>
+              @else
+                <span>—</span>
               @endif
-              @if($component['catatan'])<p>{{ $component['catatan'] }}</p>@endif
-            </article>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    @if($featureItems->isNotEmpty())
+      <section class="pm-section">
+        <span class="pm-kicker">Key features and functions</span>
+        <h2>{{ $initiative['nama'] }}</h2>
+        <div class="pm-grid four">
+          @foreach($featureItems as $feature)<article class="pm-card"><i class="fa-solid fa-check pm-icon" aria-hidden="true"></i><h3>{{ $feature['title'] }}</h3>@if($feature['description'])<p>{{ $feature['description'] }}</p>@endif</article>@endforeach
+        </div>
+      </section>
+    @endif
+
+    @yield('initiative-before-objectives')
+
+    @if($initiative['ringkasan'] || $initiative['keterangan'])
+      <section class="pm-section">
+        <span class="pm-kicker">Objectives / Benefits</span>
+        <h2>Why {{ $initiative['nama'] }} matters</h2>
+        @if(!empty($initiative['objectives']))
+          <div class="pm-grid four pm-benefits">
+            @foreach($initiative['objectives'] as $objective)
+              <article class="pm-card"><i class="fa-solid fa-bullseye pm-icon" aria-hidden="true"></i><h3>{{ $objective['title'] }}</h3>@if(filled($objective['description'] ?? null))<p>{{ $objective['description'] }}</p>@endif</article>
+            @endforeach
+          </div>
+        @elseif(View::hasSection('initiative-objectives-content'))
+          @yield('initiative-objectives-content')
+        @else
+          <div class="pm-grid four pm-benefits">
+            <article class="pm-card"><i class="fa-solid fa-city pm-icon" aria-hidden="true"></i><h3>Objectives and benefits</h3><p>{{ $initiative['ringkasan'] ?: $initiative['keterangan'] }}</p></article>
+          </div>
+        @endif
+      </section>
+    @endif
+
+    @if($initiative['images'] && empty($initiative['admin_managed']))
+      <section class="pm-section pm-preview">
+        <span class="pm-kicker">Interface preview</span>
+        <h2>{{ $initiative['nama'] }}</h2>
+        <div class="pm-preview-stage">@foreach($initiative['images'] as $image)<figure><img src="{{ asset($image['path']) }}" alt="{{ $image['caption'] }}" loading="lazy"><figcaption>{{ $image['caption'] }}</figcaption></figure>@endforeach</div>
+      </section>
+    @endif
+
+    @if($hasDownloads)
+      <section class="pm-section pm-download" aria-labelledby="initiative-download-title">
+        <span class="pm-kicker">Get the app</span>
+        <h2 id="initiative-download-title">Download {{ $initiative['nama'] }}</h2>
+        <div class="pm-store-grid">
+          @foreach($initiative['download_links'] as $download)
+            <a class="pm-store-card" href="{{ $download['url'] }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands {{ $download['icon'] ?? 'fa-app-store' }} pm-store-logo" aria-hidden="true"></i><span class="pm-store-copy"><small>{{ $download['eyebrow'] ?? 'DOWNLOAD ON' }}</small><strong>{{ $download['label'] }}</strong><span>{{ $download['description'] ?? '' }}</span></span><i class="fa-solid fa-arrow-up-right-from-square pm-store-arrow" aria-hidden="true"></i></a>
           @endforeach
         </div>
       </section>
     @endif
-    @if($initiative['images'])<section class="pm-section pm-preview"><span class="pm-kicker">Gambar bukti</span><h2>{{ $initiative['nama'] }}</h2><div class="pm-preview-stage">@foreach($initiative['images'] as $image)<figure><img src="{{ asset($image['path']) }}" alt="{{ $image['caption'] }}" loading="lazy"><figcaption>{{ $image['caption'] }}</figcaption></figure>@endforeach</div></section>@endif
-    @if($initiative['kaitan_indikator'])<section class="pm-section" id="related-indicators"><span class="pm-kicker">Kaitan indikator</span><h2>Indikator berkaitan</h2><div class="pm-card"><p>{{ $initiative['kaitan_indikator'] }}</p></div></section>@endif
-    @if($hasPublicLink)<section class="pm-section"><span class="pm-kicker">Pautan awam</span><h2>{{ $initiative['nama'] }}</h2><a class="pm-button" href="{{ $initiative['pautan_url'] }}" target="_blank" rel="noopener noreferrer">{{ $initiative['pautan_akses'] }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>@endif
+
+    @if($relatedInitiatives->isNotEmpty())
+      <section class="pm-section" aria-labelledby="related-initiatives-title">
+        <span class="pm-kicker">Related initiatives</span>
+        <h2 id="related-initiatives-title">More in {{ $initiative['kategori'] }}</h2>
+        <div class="pm-grid three">
+          @foreach($relatedInitiatives as $related)
+            <a class="pm-card pm-related" href="{{ $related['detail_url'] }}"><i class="fa-solid fa-arrow-up-right-from-square pm-icon" aria-hidden="true"></i><span><h3>{{ $related['nama'] }}</h3><small>Explore {{ $related['kategori_penarafan'] ?? $related['kategori'] }} →</small></span></a>
+          @endforeach
+        </div>
+      </section>
+    @endif
+
+    @yield('initiative-page-overrides')
   </div>
 </main>
 @endsection

@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\AchievementController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryImageController;
+use App\Http\Controllers\Admin\InitiativeController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\PortalController;
@@ -78,6 +80,8 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::match(['post', 'put'], 'news/preview/{news?}', [NewsController::class, 'preview'])->whereNumber('news')->name('news.preview');
     Route::resource('news', NewsController::class)->except('show');
+    Route::resource('initiatives', InitiativeController::class)->except('show');
+    Route::resource('achievements', AchievementController::class)->except('show');
     Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');
     Route::get('gallery/{album}/images', [GalleryImageController::class, 'index'])->name('gallery.images.index');
     Route::post('gallery/{album}/images', [GalleryImageController::class, 'store'])->name('gallery.images.store');

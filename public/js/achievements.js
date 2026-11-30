@@ -25,7 +25,8 @@
             card.hidden = false;
             card.style.setProperty('--aw-delay', `${(index % 3) * 75}ms`);
         });
-        root.querySelector('#aw-results').textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length} sample achievements`;
+        const noun = root.dataset.sampleContent === 'true' ? 'sample achievements' : 'achievements';
+        root.querySelector('#aw-results').textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length} ${noun}`;
         more.hidden = matches.length <= limit;
         root.querySelector('.aw-empty').hidden = matches.length > 0;
         scheduleTimeline();
@@ -57,10 +58,12 @@
     const dots = root.querySelector('.aw-slide-dots');
     let slides = [], slideIndex = 0;
     function showSlide(index, animate = true) {
+        if (!slides.length) return;
         slideIndex = (index + slides.length) % slides.length;
         const photo = slides[slideIndex];
         image.src = photo.image;
         image.alt = photo.alt;
+        media.querySelector('.aw-photo-note').hidden = !photo.isSample;
         [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === slideIndex)));
         root.querySelector('#aw-slide-status').textContent = `Image ${slideIndex + 1} of ${slides.length}: ${photo.alt}`;
         image.getAnimations().forEach(animation => animation.cancel());
@@ -70,7 +73,7 @@
         ], { duration: 240, easing: 'ease-out' });
     }
     function setSlides(photos) {
-        slides = photos;
+        slides = (photos || []).filter(photo => photo && photo.image);
         dots.replaceChildren();
         slides.forEach((photo, index) => {
             const dot = document.createElement('button');
@@ -81,7 +84,13 @@
             dots.append(dot);
         });
         sliderControls.hidden = slides.length < 2;
-        showSlide(0, false);
+        media.hidden = slides.length === 0;
+        if (slides.length) showSlide(0, false);
+        else {
+            image.removeAttribute('src');
+            image.alt = '';
+            root.querySelector('#aw-slide-status').textContent = 'No achievement images available.';
+        }
     }
     root.querySelector('.aw-slide-prev').addEventListener('click', () => showSlide(slideIndex - 1));
     root.querySelector('.aw-slide-next').addEventListener('click', () => showSlide(slideIndex + 1));
@@ -107,11 +116,14 @@
     function openDetails(button, gallery = false) {
         if (dialog.open) return;
         const index = Number(gallery ? button.dataset.awGallery : button.dataset.awDetail);
-        const photo = data.photos[index % data.photos.length];
-        setSlides(gallery ? [photo] : (data.awardPhotoSets[index] || [index % data.photos.length]).map(i => data.photos[i]));
+        const photo = gallery ? data.photos[index] : null;
+        const award = gallery ? null : data.awards[index];
+        setSlides(gallery ? (photo ? [photo] : []) : (award?.photos || []));
         dialog.classList.toggle('aw-gallery-preview', gallery);
+        dialog.classList.toggle('aw-details-no-image', !gallery && !(award?.photos || []).length);
         root.querySelector('#aw-dialog-facts').hidden = gallery;
-        root.querySelector('#aw-dialog-kicker').textContent = gallery ? 'Recognition gallery preview' : 'Sample achievement';
+        root.querySelector('#aw-dialog-kicker').textContent = gallery ? 'Recognition gallery preview' : (award.is_sample ? 'Sample achievement' : award.type);
+        root.querySelector('#aw-dialog-notice').hidden = gallery ? !photo?.isSample : !award.is_sample;
         root.querySelector('#aw-dialog-notice').textContent = gallery
             ? 'Temporary city context photograph. An official event photograph is still required for this gallery item.'
             : 'Illustrative content awaiting an official award record. This context photograph does not document the sample achievement.';
@@ -120,12 +132,13 @@
             root.querySelector('#aw-dialog-meta').textContent = 'Sample gallery image';
             root.querySelector('#aw-dialog-description').textContent = photo.alt + '.';
         } else {
-            const [date, title, cat, recognition] = data.awards[index];
-            root.querySelector('#aw-dialog-title').textContent = title;
-            root.querySelector('#aw-dialog-meta').textContent = cat;
-            root.querySelector('#aw-dialog-description').textContent = data.descriptions[cat];
-            root.querySelector('#aw-dialog-year').textContent = date;
-            root.querySelector('#aw-dialog-level').textContent = recognition;
+            root.querySelector('#aw-dialog-title').textContent = award.title;
+            root.querySelector('#aw-dialog-meta').textContent = `${award.category} · ${award.type}`;
+            root.querySelector('#aw-dialog-description').textContent = award.description;
+            root.querySelector('#aw-dialog-year').textContent = award.year;
+            root.querySelector('#aw-dialog-level').textContent = award.level;
+            root.querySelector('#aw-dialog-body').textContent = award.awarding_body || '';
+            root.querySelector('#aw-dialog-body').parentElement.hidden = !award.awarding_body;
         }
         opener = button;
         previousOverflow = document.body.style.overflow;
@@ -184,12 +197,12 @@
         cancelAnimationFrame(counterFrame);
         counterFrame = 0;
         activeCounters.clear();
-        counters.forEach(el => { el.textContent = `${el.dataset.awCount}+`; });
+        counters.forEach(el => { el.textContent = `${el.dataset.awCount}${el.dataset.suffix || ''}`; });
     }
     function count(now) {
         activeCounters.forEach((start, el) => {
             const progress = Math.min(1, (now - start) / 1400);
-            el.textContent = `${Math.round(Number(el.dataset.awCount) * (1 - (1 - progress) ** 3))}+`;
+            el.textContent = `${Math.round(Number(el.dataset.awCount) * (1 - (1 - progress) ** 3))}${el.dataset.suffix || ''}`;
             if (progress === 1) activeCounters.delete(el);
         });
         counterFrame = activeCounters.size ? requestAnimationFrame(count) : 0;
@@ -199,7 +212,7 @@
             if (!entry.isIntersecting) return;
             countObserver.unobserve(entry.target);
             if (reduced.matches) return;
-            entry.target.textContent = '0+';
+            entry.target.textContent = `0${entry.target.dataset.suffix || ''}`;
             activeCounters.set(entry.target, performance.now());
             if (!counterFrame) counterFrame = requestAnimationFrame(count);
         }), {threshold: .5});
@@ -207,10 +220,11 @@
     }
 
     const timeline = root.querySelector('.aw-timeline');
-    const milestones = [...timeline.children];
+    const milestones = timeline ? [...timeline.children] : [];
     let timelineFrame = 0;
     function drawTimeline() {
         timelineFrame = 0;
+        if (!timeline || milestones.length < 2) return;
         const bounds = timeline.getBoundingClientRect();
         const first = milestones[0].querySelector('.aw-point').getBoundingClientRect();
         const last = milestones.at(-1).querySelector('.aw-point').getBoundingClientRect();
@@ -232,7 +246,7 @@
     }
     addEventListener('scroll', scheduleTimeline, {passive: true});
     addEventListener('resize', scheduleTimeline, {passive: true});
-    if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(timeline);
+    if (timeline && 'ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(timeline);
     reduced.addEventListener('change', () => {
         if (reduced.matches) finishCounters();
         scheduleTimeline();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
+use App\Models\Achievement;
 use App\Services\Workbook\IndicatorList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,10 +19,18 @@ class PortalController extends Controller
             ? ['latestNews' => News::orderByDesc('news_date')->orderByDesc('id')->limit(4)->get()]
             : [];
 
+        if ($page === 'achievements') {
+            $data['achievementRecords'] = Achievement::query()
+                ->orderByDesc('is_featured')
+                ->orderByDesc('achievement_year')
+                ->orderByDesc('id')
+                ->get();
+        }
+
         if (config('workbook.sources.indicators') === 'workbook' && str_starts_with($page, 'smart-')) {
-            $selectedLevel = request()->query('level', '1');
-            abort_unless(is_string($selectedLevel) && in_array($selectedLevel, ['1', '2'], true), 404);
-            $data['workbookList'] = app(IndicatorList::class)->forDomain(substr($page, 6), false, (int) $selectedLevel);
+            // Domain pages show the combined published catalogue through Level 2
+            // (Levels 1 and 2 indicators), so visitors do not have to switch tabs.
+            $data['workbookList'] = app(IndicatorList::class)->forDomain(substr($page, 6), false, 2);
         }
 
         if ($page === 'initiatives' && config('initiative_catalog.source') === 'workbook'
@@ -31,9 +40,10 @@ class PortalController extends Controller
 
         if ($page === 'initiatives' && config('initiative_catalog.source') === 'scip') {
             $data['scipMode'] = true;
-            $data['scipInitiatives'] = app(\App\Services\InitiativeCatalog::class)->all();
-            $data['scipCategories'] = app(\App\Services\InitiativeCatalog::class)->categories();
-            $data['initiativeSummary'] = app(\App\Services\InitiativeCatalog::class)->summary();
+            $catalog = app(\App\Services\InitiativeCatalog::class);
+            $data['scipInitiatives'] = $catalog->publicListing();
+            $data['scipCategories'] = $catalog->categories();
+            $data['initiativeSummary'] = $catalog->summary();
         }
 
         return view('pages.'.$page, $data);

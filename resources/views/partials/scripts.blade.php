@@ -207,7 +207,7 @@
           // Touch and trackpad gestures use native scrolling; add mouse dragging.
           let drag = null;
           initiativeTrack.addEventListener('pointerdown', event => {
-              if (event.pointerType !== 'mouse' || event.button !== 0) return;
+              if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a, button')) return;
               drag = {
                   id: event.pointerId,
                   x: event.clientX,
@@ -329,4 +329,4 @@
 <script src="{{ asset('js/page-heroes.js?v=' . (filemtime(public_path('js/page-heroes.js')))) }}" defer></script>
 <script src="{{ asset('js/filters.js?v=' . (filemtime(public_path('js/filters.js')))) }}" defer></script>
 <script src="{{ asset('js/filter-dropdowns.js?v=' . (filemtime(public_path('js/filter-dropdowns.js')))) }}" defer></script>
-<script src="{{ asset('js/profile-login.js?v=' . filemtime(public_path('js/profile-login.js'))) }}" defer></script>
+@stack('scripts')

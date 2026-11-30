@@ -23,5 +23,10 @@
  root.querySelectorAll('.il-reset').forEach(button=>button.addEventListener('click',()=>{keyword.value='';domain.value='all';year.value='all';sort.value='default';status='all';update();}));
  root.querySelector('.il-filters').addEventListener('submit',event=>{event.preventDefault();update();});
  more.addEventListener('click',()=>{limit+=12;render();});
- root.querySelector('.il-filters').hidden=false;root.querySelector('.il-sort').hidden=false;render();
+ root.querySelector('.il-filters').hidden=false;root.querySelector('.il-sort').hidden=false;
+ const requestedId=new URLSearchParams(window.location.search).get('initiative');
+ const requestedCard=requestedId?cards.find(card=>card.dataset.id===requestedId):null;
+ if(requestedCard){keyword.value=requestedCard.dataset.name;domain.value=requestedCard.dataset.domain;year.value='all';status='all';limit=cards.length;}
+ render();
+ if(requestedCard)requestAnimationFrame(()=>requestedCard.scrollIntoView({behavior:'smooth',block:'center'}));
 })();

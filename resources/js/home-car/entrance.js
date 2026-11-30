@@ -1,7 +1,7 @@
 // One clock drives both the 3D car and the existing DOM content group.
 export const ENTRANCE = Object.freeze({
- durationMs: 4600,
- textStopMs: 1800,
+ durationMs: 2300,
+ textStopMs: 900,
  startScale: 1.35,
  finalScale: 1,
  exitPadding: .6,

@@ -47,7 +47,7 @@
               <a href="?lang=en" lang="en" aria-label="English">EN</a>
             </div>
             <button class="nav-icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-            <button class="nav-icon-button account-link" id="profile-login-trigger" type="button" aria-label="Select login" aria-haspopup="dialog" aria-controls="profile-login-modal" aria-expanded="false" title="Login / Account"><i class="fa-regular fa-user" aria-hidden="true"></i></button>
+            <a class="nav-icon-button account-link" href="{{ route('login') }}" aria-label="Portal Admin Login" title="Portal Admin Login"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>

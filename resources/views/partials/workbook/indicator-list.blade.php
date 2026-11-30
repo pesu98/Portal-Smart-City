@@ -17,17 +17,10 @@
       </aside>
     @endif
     <div class="governance-results-heading">
-      @if(!$workbookList['preview'])
-      <nav aria-label="Tahap indikator">
-        @foreach([1, 2] as $selection)
-          <a class="outline-button" href="{{ route('smart-'.$workbookList['domain'], ['level' => $selection, 'lang' => request('lang') === 'bm' ? 'bm' : 'en']) }}#indicators-title" @if($selection === $workbookList['level']) aria-current="page" @endif>Level {{ $selection }}</a>
-        @endforeach
-      </nav>
-      @endif
-      <div>
-        <span class="eyebrow">Level {{ $workbookList['level'] }} · {{ $workbookList['year'] }}</span>
+      <div class="indicator-heading-copy">
+        <span class="eyebrow">@if($workbookList['preview'])Level {{ $workbookList['level'] }} · @endif{{ $workbookList['year'] }} indicator catalogue</span>
         <h2 id="indicators-title">Explore Indicators</h2>
-        <p>Indicators grouped by primary domain. Measurements do not indicate achievement or completion.</p>
+        <p>@if($workbookList['preview'])Indicators grouped by primary domain. Measurements do not indicate achievement or completion.@elsePublished indicators across the available rating levels, grouped by primary domain. Measurements do not indicate achievement or completion.@endif</p>
         <p>Source descriptions are retained in Malay where an English translation is unavailable. No automatic translation is used.</p>
       </div>
       <div class="indicator-category-select">

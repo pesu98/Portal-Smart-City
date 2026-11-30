@@ -82,7 +82,7 @@
     {
       "id": "SG1",
       "slug": "sg1-iskandar-puteri-command-centre-ipcc-2-0",
-      "nama": "Iskandar Puteri Command Centre (IPCC) 2.0",
+      "nama": "Iskandar Puteri Command Center 2.0",
       "kategori_kod": "SG",
       "kategori": "Smart Government",
       "kategori_penarafan": "Smart Governance",
@@ -92,14 +92,27 @@
       "status_kod": "selesai",
       "tahun_siap": 2025,
       "jabatan": "Unit Bandar Pintar",
-      "ringkasan": "Pusat kawalan bersepadu yang menyatukan data raya, sistem dan peranti pintar untuk pemantauan dan pengurusan bandar.",
-      "keterangan": "Mengintegrasikan pelbagai platform data raya, sistem dan peranti pintar bagi tujuan pemantauan dan aktiviti pengurusan bandar yang berkesan.",
+      "ringkasan": "Naik taraf IPCC sedia ada melalui integrasi platform data raya, sistem dan peranti pintar untuk pemantauan serta pengurusan bandar.",
+      "keterangan": "Inisiatif ini menaik taraf IPCC sedia ada dengan mengintegrasikan pelbagai platform data raya, sistem dan peranti pintar bagi tujuan pemantauan dan pengurusan bandar yang berkesan. Skopnya merangkumi perkhidmatan perbandaran, penguatkuasaan, trafik, bencana alam, keselamatan dan kesihatan awam, serta tindak balas kecemasan awal dan pencegahan jenayah.",
+      "butiran_tambahan": [
+        { "label": "Objektif", "value": "Perkhidmatan Berprestasi Tinggi" },
+        { "label": "Jenis aktiviti", "value": "Fizikal" },
+        { "label": "Fasa pelaksanaan", "value": "Fasa 2: Pendek (2025–2027)" },
+        { "label": "Kos (RM)", "value": "2,000,000" },
+        { "label": "Jabatan pelaksana", "value": "Unit Bandar Pintar; Jabatan Teknologi Maklumat; Jabatan Pelaksana MBIP" }
+      ],
       "ciri_utama": [
-        "Perkhidmatan perbandaran",
-        "Pengurusan trafik",
-        "Pengurusan bencana",
-        "Keselamatan & kesihatan awam",
-        "Tindak balas kecemasan awal & pencegahan jenayah"
+        "Perkhidmatan Perbandaran",
+        "Penguatkuasaan",
+        "Pengurusan Trafik",
+        "Pengurusan Bencana Alam",
+        "Keselamatan dan Kesihatan Awam",
+        "Tindak Balas Kecemasan Awal dan Pencegahan Jenayah",
+        "Menyediakan platform komunikasi dan penyelarasan antara jabatan dan agensi.",
+        "Analitik Data untuk menganalisis trend dan pola dari data yang dikumpulkan.",
+        "AI dan Machine Learning membuat suatu keputusan berdasarkan data/analisis data.",
+        "IBM Intelligent Operations Center integrasi dan pengurusan operasi bandar pintar.",
+        "Mengambil kira spesifikasi teknologi AI dan piawaian keselamatan siber dalam perolehan ICT akan datang."
       ],
       "pautan_url": null,
       "pautan_akses": "Dalaman",

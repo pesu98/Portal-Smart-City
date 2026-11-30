@@ -73,7 +73,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
                     <h2 id="all-title">All Initiatives</h2>
                     <p id="initiative-count" role="status" aria-live="polite">
                         @if($scipMode)
-                            {{ $initiativeSummary['total'] }} inisiatif · {{ $initiativeSummary['completed'] }} telah dilaksanakan · {{ $initiativeSummary['ongoing'] }} sedang dilaksanakan · {{ $initiativeSummary['not_started'] }} belum dilaksanakan · {{ number_format($initiativeSummary['completion_rate'], 1) }}% siap
+                            {{ $initiativeSummary['total'] }} rekod inisiatif · {{ $initiativeSummary['detailed_total'] }} dengan halaman butiran · {{ $initiativeSummary['completed'] }} telah dilaksanakan · {{ $initiativeSummary['ongoing'] }} sedang dilaksanakan · {{ $initiativeSummary['not_started'] }} belum dilaksanakan · {{ number_format($initiativeSummary['completion_rate'], 1) }}% siap
                         @else
                             {{ $workbookMode ? $workbookInitiatives->count() : count($initiatives) }} initiatives
                         @endif
@@ -91,7 +91,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
                       @php($statusFilter = ['selesai' => 'completed', 'dalam_pelaksanaan' => 'ongoing', 'belum_bermula' => 'planning'][$item['status_kod']])
                       @php($domainSlug = $categoryDomains[$item['kategori_kod']])
                       @php($detail = $item['paparan'] === 'butiran_penuh')
-                      <article class="il-card" data-domain="{{ $domainSlug }}" data-year="{{ $item['tahun_siap'] ?: 'unknown' }}" data-status="{{ $statusFilter }}" data-featured="false" data-name="{{ $item['nama'] }}">
+                      <article class="il-card" data-id="{{ $item['id'] }}" data-domain="{{ $domainSlug }}" data-year="{{ $item['tahun_siap'] ?: 'unknown' }}" data-status="{{ $statusFilter }}" data-featured="false" data-name="{{ $item['nama'] }}">
                         <div class="il-art {{ $domainSlug }}"><i class="fa-solid fa-{{ ['SG'=>'building-columns','SE'=>'chart-line','SP'=>'users','SL'=>'heart','SM'=>'route','SEnv'=>'leaf','SD'=>'network-wired'][$item['kategori_kod']] }}" aria-hidden="true"></i></div>
                         <div class="il-card-body">
                           <div class="il-tags"><span class="il-domain-badge domain-{{ $domainSlug }}">{{ $item['kategori'] }}</span><span>{{ $item['fasa'] }}</span><span class="initiative-status status-{{ $item['status_kod'] }}">{{ $item['status'] }}</span></div>

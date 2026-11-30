@@ -4,6 +4,8 @@
 .gallery-button-teal{background:#e5f7f7;color:#007e82;box-shadow:none}
 .gallery-button-muted{background:#f0f5fa;color:#3e5875;box-shadow:none}
 .gallery-button-danger{background:#fff0f2;color:#d82c3b;box-shadow:none}
+.admin-content .gallery-admin-browser form.gallery-admin-filters{margin:0 0 22px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.admin-content .gallery-admin-browser .gallery-admin-list-meta{color:#546c90}
 .gallery-admin-filters{display:flex;align-items:end;gap:16px;padding:24px;margin-bottom:22px;flex-wrap:wrap}
 .gallery-admin-filters .admin-field{margin:0;flex:1;min-width:130px}
 .gallery-admin-filters .admin-field:first-child{flex:2;min-width:220px}
