@@ -16,10 +16,18 @@ if ($featureItems->isEmpty()) {
         ->filter(fn ($feature) => $feature['title'] !== '')
         ->values();
 }
+$initiativeCoverImage = data_get($initiative, 'images.0.path');
+$initiativeHeroImage = $managedPageHeaderImageUrl
+    ?: (($initiative['header_image'] ?? null) ?: $initiativeCoverImage);
+$initiativeHeroImageUrl = $initiativeHeroImage
+    ? (str_starts_with($initiativeHeroImage, 'http://') || str_starts_with($initiativeHeroImage, 'https://')
+        ? $initiativeHeroImage
+        : asset($initiativeHeroImage))
+    : null;
 @endphp
 @section('content')
 <main class="parkmax-page">
-  <section class="pm-hero{{ $initiative['id'] === 'SG1' ? ' pm-hero-ipcc' : ($initiative['id'] === 'SG2' ? ' pm-hero-onemap' : '') }}{{ !empty($initiative['header_image']) ? ' pm-hero-custom-bg' : '' }}" @if(!empty($initiative['header_image'])) style="--pm-hero-custom-image: url('{{ asset($initiative['header_image']) }}')" @endif><div class="container">
+  <section class="pm-hero{{ $initiative['id'] === 'SG1' ? ' pm-hero-ipcc' : ($initiative['id'] === 'SG2' ? ' pm-hero-onemap' : '') }}{{ $initiativeHeroImageUrl ? ' pm-hero-custom-bg' : '' }}" @if($initiativeHeroImageUrl) style="--pm-hero-custom-image: url('{{ $initiativeHeroImageUrl }}')" @endif><div class="container">
     @include('partials.breadcrumb', ['items' => [['Initiatives', route('initiatives')], [$initiative['nama'], null]], 'includeHome' => false])
     <div class="pm-hero-grid">
       <div class="pm-hero-copy">

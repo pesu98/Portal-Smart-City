@@ -12,7 +12,6 @@
         <div class="rating-hero-label"><span class="rating-level-mark" aria-hidden="true">{{ $level }}</span><span class="eyebrow">Level {{ $level }} · {{ $workbookAssessment['year'] }}</span></div>
         <h2 id="level-{{ $level }}-rating-title">{{ $rating['title'] }}</h2>
         <p class="rating-introduction">{{ $rating['description'] }}</p>
-        <p class="rating-note">@if($level === 1)This Level 1 assessment covers indicators 1–10.@elseThis Level 2 page lists indicators 11–35; indicators 1–10 remain listed under Level 1.@endif Level completion is portal-owner confirmed; measurement availability is shown separately.</p>
         <nav class="rating-page-links" aria-label="On this page"><div>
           <a href="#level-{{ $level }}-criteria">Criteria &amp; evidence</a>
           <a href="#level-{{ $level }}-indicators">Indicators</a>
