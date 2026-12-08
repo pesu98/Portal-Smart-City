@@ -22,21 +22,42 @@ class RatingController extends Controller
         $selectedLevel = (int) $selected;
         $panels = [];
         $workbookMode = $preview || config('workbook.sources.ratings') === 'workbook';
+        $hasLevelTwo = $workbookMode && config('workbook_level2.metadata.confirmed_level') === 2
+            && app(\App\Services\Workbook\IndicatorList::class)->assessmentQuery(true, 2)->whereBetween('number', [11, 35])->exists();
         $ratingsRoute = $preview ? 'admin.workbook.ratings' : 'ratings.index';
         foreach ($levels as $level => $rating) {
-            if ($workbookMode && $level === config('workbook.assessment.level')) {
-                $records = app(\App\Services\Workbook\IndicatorList::class)->assessmentQuery($preview)->orderBy('number')->get();
-                $levels[$level]['status'] = 'Data pending';
+            $requirements = config('rating_requirements.levels.'.$level);
+            if ($workbookMode && ($level === config('workbook.assessment.level') || ($level === 2 && $hasLevelTwo))) {
+                $allLevelRecords = app(\App\Services\Workbook\IndicatorList::class)->catalogue($preview, $level);
+                $measuredCount = $allLevelRecords->filter(fn ($record) => $record->measurementValue() !== null)->count();
+                $records = $level === 2
+                    ? $allLevelRecords->filter(fn ($record) => $record->number >= 11 && $record->number <= 35)->values()
+                    : $allLevelRecords;
                 $rating = $levels[$level];
-                $panels[$level] = compact('level', 'rating') + [
+                $panels[$level] = compact('level', 'rating', 'requirements') + [
                     'assessment' => null, 'summary' => null,
                     'workbookAssessment' => ['records' => $records, 'preview' => $preview,
-                        'year' => config('workbook.assessment.year'), 'required' => count(config('workbook.assessment.numbers'))],
+                        'year' => config('workbook.assessment.year'), 'required' => $level === 2 ? 35 : count(config('workbook.assessment.numbers')),
+                        'measuredCount' => $measuredCount,
+                        'confirmedProgress' => $rating['progress'] ?? null,
+                        'indicatorStatuses' => config('workbook.indicator_achievement_statuses.1.'.config('workbook.assessment.year'), []) + config('workbook.indicator_achievement_statuses.'.$level.'.'.config('workbook.assessment.year'), []),
+                        'review' => $preview ? app(\App\Services\Workbook\RatingReview::class)->forRecords($records) : null],
                 ];
                 continue;
             }
             $assessment = config('ratings.assessments.'.$level);
-            $panels[$level] = compact('level', 'rating', 'assessment') + ['summary' => $this->summarize($assessment)];
+            if ($assessment && in_array($level, [1, 2], true)) {
+                $assessment['indicators'] = collect($assessment['indicators'] ?? [])
+                    ->filter(function (array $indicator) use ($level) {
+                        $number = (int) preg_replace('/\D+/', '', $indicator['id'] ?? '');
+                        return $level === 1
+                            ? $number >= 1 && $number <= 10
+                            : $number >= 11 && $number <= 35;
+                    })
+                    ->values()
+                    ->all();
+            }
+            $panels[$level] = compact('level', 'rating', 'assessment', 'requirements') + ['summary' => $this->summarize($assessment)];
         }
 
         return compact('levels', 'selectedLevel', 'panels', 'ratingsRoute', 'preview', 'workbookMode');

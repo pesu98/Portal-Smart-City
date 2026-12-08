@@ -10,7 +10,7 @@ $stories = array_slice($allNews, 0, 5);
 @section('content')
 
 <main class="news-page">
-    <section class="portal-page-hero portal-image-hero news-banner">
+    <section class="portal-page-hero portal-image-hero news-banner" @if($pageHeaderImageUrl) style="--portal-hero-image: url('{{ $pageHeaderImageUrl }}'); background: var(--portal-hero-overlay), var(--portal-hero-image); background-position: center 45%; background-size: cover; background-repeat: no-repeat" @endif>
         <div class="container"><h1>News &amp;<br><span>Media</span></h1>
             <p>Stay updated with the latest news, events and announcements<br>on Smart Iskandar Puteri.</p><a class="portal-hero-scroll" href="#page-content">Read the latest news <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
@@ -27,10 +27,11 @@ $stories = array_slice($allNews, 0, 5);
             <div class="news-feature" aria-label="Featured news" aria-roledescription="carousel">
                 @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                     <article class="news-feature-slide" id="news-feature-{!! $index !!}" aria-label="{!! $index + 1 !!} of {!! count($stories) !!}" aria-roledescription="slide" {!! $index ? 'hidden' : '' !!}>
-                        <div class="news-feature-image"><img src="{{ $image }}" alt="{{ $alt }}" {!! $index ? 'loading="lazy"' : 'fetchpriority="high"' !!}><time datetime="{!! $date !!}">{!! $label !!}</time><span>{!! $category !!}</span></div>
+                        <div class="news-feature-image"><img src="{{ $image }}" alt="{{ $alt }}" {!! $index ? 'loading="lazy"' : 'fetchpriority="high"' !!}><time datetime="{!! $date !!}">{!! $label !!}</time><span>{!! $category !!}</span>
+                            @if($sourceName)<div class="news-feature-source"><x-news-source-tag :source="$sourceName" :domain="$domain" /></div>@endif
+                        </div>
                         <div class="news-feature-copy">
                             <x-news-domain-tag :domain="$domain" />
-                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif
                             <h3>{!! htmlspecialchars($title) !!}</h3>
                             @if($description)<p>{{ $description }}</p>@endif @if($articleUrl)<a class="news-button" href="{{ $articleUrl }}">{{ $sourceName ? 'View Source' : 'View News' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
                         </div>
@@ -44,9 +45,8 @@ $stories = array_slice($allNews, 0, 5);
             <div class="news-side-list">
                 @foreach($stories as $index => [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                     <a class="news-side-item" data-story="{!! $index !!}" @if($articleUrl) href="{{ $articleUrl }}" @endif {!! $index < 1 || $index > 3 ? 'hidden' : '' !!}><img src="{{ $image }}" alt="" loading="lazy">
-                        <div><time datetime="{!! $date !!}">{!! $label !!}</time>
+                        <div><div class="news-date-row"><time datetime="{!! $date !!}">{!! $label !!}</time><x-news-source-tag :source="$sourceName" :domain="$domain" /></div>
                             <x-news-domain-tag :domain="$domain" />
-                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif
                             <h3>{!! htmlspecialchars($title) !!}</h3>
                         </div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
@@ -67,8 +67,8 @@ $stories = array_slice($allNews, 0, 5);
             @foreach($allNews as [$title, $description, $date, $label, $category, $image, $alt, $articleUrl, $domain, $sourceName])
                 <article class="news-tile" data-year="{!! substr($date, 0, 4) !!}" data-keywords="{!! htmlspecialchars($title . ' ' . $description . ' ' . $category . ' ' . (\App\Models\News::DOMAINS[$domain] ?? ''), ENT_QUOTES, 'UTF-8') !!}">
                     <a @if($articleUrl) href="{{ $articleUrl }}" @endif aria-label="{!! htmlspecialchars($title, ENT_QUOTES, 'UTF-8') !!}"><img src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
-                        <div class="news-tile-top"><div class="news-tile-meta"><time datetime="{!! $date !!}">{!! $label !!}</time><x-news-domain-tag :domain="$domain" />
-                            @if($sourceName)<small class="news-source">Source: {{ $sourceName }} &nearr;</small>@endif</div><i class="fa-solid fa-link" aria-hidden="true"></i></div>
+                        <div class="news-tile-top"><div class="news-tile-meta"><div class="news-date-row"><time datetime="{!! $date !!}">{!! $label !!}</time><x-news-source-tag :source="$sourceName" :domain="$domain" /></div><x-news-domain-tag :domain="$domain" />
+                            </div>@unless($sourceName)<i class="fa-solid fa-link" aria-hidden="true"></i>@endunless</div>
                         <h3>{!! htmlspecialchars($title) !!}</h3>
                         @if($description)<p class="news-tile-description">{{ $description }}</p>@endif
                         <span class="news-tile-read-more">{{ $sourceName ? 'Read at Source' : 'Read More' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>

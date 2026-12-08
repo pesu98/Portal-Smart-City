@@ -6,6 +6,8 @@
  const image = dialog.querySelector('#gallery-photo');
  const thumbs = dialog.querySelector('.gallery-thumbnails');
  const cards = [...document.querySelectorAll('.gallery-album')];
+ const featuredSection = document.querySelector('.gallery-featured');
+ const featuredCard = featuredSection?.querySelector('.gallery-featured-card');
  const year = document.querySelector('#gallery-year');
  const search = document.querySelector('#gallery-search');
  const more = document.querySelector('#gallery-more');
@@ -18,6 +20,7 @@
      return (year.value === 'all' || (album.date ? album.date.slice(0,4) : 'undated') === year.value) && words.every(word=>text.includes(word));
    });
    cards.forEach(card => { card.hidden = !matched.slice(0,limit).includes(card); });
+   if (featuredSection && featuredCard) featuredSection.hidden = featuredCard.hidden;
    document.querySelector('#gallery-results').textContent = 'Showing '+Math.min(limit,matched.length)+' of '+matched.length+' albums';
    document.querySelector('.gallery-empty').hidden = matched.length !== 0;
    more.hidden = matched.length <= limit;

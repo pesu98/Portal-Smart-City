@@ -1,5 +1,5 @@
-<div class="pm-parking-scene" role="img" aria-label="Top view of a car reversing into a parking bay">
-  <svg viewBox="0 0 520 210" fill="none" aria-hidden="true">
+<div class="pm-parking-scene">
+  <svg viewBox="0 0 520 210" fill="none" role="img" aria-label="Top view of a car reversing into a parking bay">
     <defs>
       <linearGradient id="pm-car-paint" x1="-20" y1="0" x2="20" y2="0" gradientUnits="userSpaceOnUse">
         <stop stop-color="#2598c5"/><stop offset=".3" stop-color="#d0f4ff"/><stop offset=".65" stop-color="#89d8ed"/><stop offset="1" stop-color="#2086ad"/>

@@ -1,15 +1,15 @@
 .news-article{max-width:1100px;padding-top:42px;padding-bottom:64px}
 .news-article-heading{max-width:900px;margin:0 0 32px}
-.news-article-heading h1{font-size:clamp(30px,3.5vw,48px);line-height:1.2;margin-bottom:22px}
+.news-article-heading h1{font-size:clamp(28.2px,3.29vw,45.12px);line-height:1.2;margin-bottom:22px}
 .news-article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;color:var(--news-muted);font-size:13px}
 .news-article-meta time{margin:0;font-size:inherit}
 .news-article-meta .news-domain-tag{margin:0}
-.news-article-intro{margin:26px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.75;font-weight:400}
+.news-article-intro{margin:26px 0 0;font-size:clamp(16.92px,1.504vw,19.74px);line-height:1.75;font-weight:400}
 .news-article-figure{margin:0 0 42px}
 .news-article-image{display:block;width:100%;height:auto;max-height:none;margin:0;border:1px solid var(--news-border);border-radius:18px;box-shadow:0 12px 32px #153e6312}
-.news-article-body{max-width:none;margin-inline:0;font-size:17px;line-height:1.9}
+.news-article-body{max-width:none;margin-inline:0;font-size:15.98px;line-height:1.9}
 .news-article-paragraph{text-align:justify;text-align-last:start}
-.news-article-body h2{font-size:clamp(22px,2.2vw,28px);line-height:1.35;margin:36px 0 16px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.news-article-body h2{font-size:clamp(20.68px,2.068vw,26.32px);line-height:1.35;margin:36px 0 16px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .news-article-body h2:first-child{margin-top:0}
 .news-article-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:18px;font-size:12px}
 .news-article-tools button{padding:8px 0;min-height:36px;color:var(--news-muted);background:none;border:0;border-bottom:1px solid var(--news-border);font:inherit;font-weight:600}
@@ -27,14 +27,14 @@
 .news-article-neighbours a:hover strong{text-decoration:underline;text-underline-offset:4px}
 .news-related{margin-top:64px;border-top:1px solid var(--news-border);padding-top:32px}
 .news-related-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.news-related-heading h2{font-size:26px;margin:0;letter-spacing:-.025em}
+.news-related-heading h2{font-size:24.44px;margin:0;letter-spacing:-.025em}
 .news-related-heading>a{font-size:13px;font-weight:600}
 .news-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .news-related-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--news-border);border-radius:15px;background:var(--news-surface);color:var(--news-ink);transition:transform .2s,box-shadow .2s}
 .news-related-card>img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .news-related-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:18px}
 .news-related-copy time{font-size:12px;color:var(--news-muted);margin:4px 0 12px}
-.news-related-copy h3{font-size:18px;line-height:1.45;overflow-wrap:anywhere;margin:0 0 12px}
+.news-related-copy h3{font-size:16.92px;line-height:1.45;overflow-wrap:anywhere;margin:0 0 12px}
 .news-related-copy p{font-size:13px;line-height:1.65;color:var(--news-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .news-related-more{font-size:12px;font-weight:700;margin-top:auto;padding-top:12px}
 .news-related-card:hover{color:var(--news-ink);transform:translateY(-3px);box-shadow:0 10px 24px #153e6314}
@@ -46,11 +46,11 @@ body:has(.news-article-page) #top.is-scrolled::before{background:linear-gradient
  body:has(.news-article-page) #top.is-scrolled .navbar{min-height:64px;padding-block:4px}
  body:has(.news-article-page) #top.is-scrolled .mbip-brand-logo{width:38px;height:38px}
  body:has(.news-article-page) #top.is-scrolled .smart-city-brand-logo{width:42px;height:38px}
- body:has(.news-article-page) #top.is-scrolled .brand-text strong{font-size:16px}
+ body:has(.news-article-page) #top.is-scrolled .brand-text strong{font-size:15.04px}
 }
 @media(max-width:767px){
- .news-article{padding-top:26px}.news-article-body{font-size:16px}.news-article-tools button{min-height:44px}
- .news-related-grid{grid-template-columns:1fr}.news-related-heading h2{font-size:23px}
+ .news-article{padding-top:26px}.news-article-body{font-size:15.04px}.news-article-tools button{min-height:44px}
+ .news-related-grid{grid-template-columns:1fr}.news-related-heading h2{font-size:21.62px}
  .news-article-neighbours{gap:18px}.news-article-neighbours strong{font-size:14px}
  .news-related{margin-top:42px}.news-article-figure{margin-bottom:30px}
 }

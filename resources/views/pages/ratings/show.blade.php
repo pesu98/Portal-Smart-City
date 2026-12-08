@@ -23,9 +23,8 @@
             <a class="rating-level-card{{ $number === $selectedLevel ? ' is-current' : '' }}" id="rating-tab-{{ $number }}" href="{{ route($ratingsRoute ?? 'ratings.index', ['level' => $number]) }}" data-rating-select="{{ $number }}" data-rating-title="{{ $item['title'] }}" aria-controls="rating-panel-{{ $number }}" @if($number === $selectedLevel) aria-current="page" @endif>
                 <span class="rating-step-number" aria-hidden="true">{{ $number }}</span>
                 <span class="rating-level-card-copy"><strong><span class="visually-hidden">Level {{ $number }}: </span>{{ $item['short_title'] }}</strong>
-                    <span class="rating-badge {{ $number === 1 && !($workbookMode ?? false) ? 'is-achieved' : ($number === 2 ? 'is-target' : 'is-neutral') }}">{{ $number === 2 ? 'Target 2026' : $item['status'] }}</span>
-                    @if(isset($panels[$number]['workbookAssessment']))<small>{{ $panels[$number]['workbookAssessment']['required'] }} required indicators</small>@endif
-                    @if($panels[$number]['summary'])<small>{{ $panels[$number]['summary']['indicators_total'] }} required indicators</small>@endif
+                    <span class="rating-badge {{ $item['status'] === 'Achieved' ? 'is-achieved' : ($number === 2 ? 'is-target' : 'is-neutral') }}">{{ $item['status'] }}</span>
+                    <small>@if(isset($panels[$number]['workbookAssessment']) && $number === 2){{ $panels[$number]['workbookAssessment']['records']->count() }} new indicators @else{{ $panels[$number]['requirements']['indicators'] }} required indicators @endif @if(isset($item['progress'])) · {{ $item['progress'] }}% complete @endif</small>
                 </span>
             </a>
             @endforeach

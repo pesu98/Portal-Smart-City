@@ -118,6 +118,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
     <div class="initiative-slider" role="region" aria-label="Featured initiatives carousel">
       <button class="initiative-arrow initiative-prev" type="button" aria-label="Previous initiative" aria-controls="initiative-track" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <div class="initiative-grid initiative-track" id="initiative-track" tabindex="0" aria-label="Initiative cards, scroll horizontally to explore">
+        @if(!isset($visibleInitiativeSlugs) || in_array('sg1-iskandar-puteri-command-centre-ipcc-2-0', $visibleInitiativeSlugs, true))
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
             <div class="initiative-image-frame">
@@ -127,9 +128,11 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
               <div class="initiative-meta"><span>Smart Government</span><span class="status badge rounded-pill">Ongoing</span></div>
               <h3>Iskandar Puteri Command and Control Centre</h3>
               <p>Bringing city information together to support faster, better informed services.</p>
+              <a href="{{ route('initiatives.show', ['slug' => 'sg1-iskandar-puteri-command-centre-ipcc-2-0']) }}" class="initiative-explore stretched-link" aria-label="Explore Iskandar Puteri Command and Control Centre"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11" /></svg></a>
             </div>
           </article>
         </div>
+        @endif
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
             <div class="initiative-image-frame">

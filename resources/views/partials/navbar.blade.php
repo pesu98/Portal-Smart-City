@@ -12,7 +12,7 @@
             <li class="nav-item"><a class="nav-link{!! ($activePage ?? '') === 'home' ? ' active' : '' !!}" href="{{ portal_url('index.php') }}" {!! ($activePage ?? '') === 'home' ? ' aria-current="page"' : '' !!}>Home</a></li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle{{ in_array($activePage ?? '', ['ratings', 'domains'], true) ? ' active' : '' }}" id="ratings-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false">Ratings</button>
-              <ul class="dropdown-menu ratings-menu" aria-labelledby="ratings-menu">
+              <ul class="dropdown-menu dropdown-menu-xl-end" aria-labelledby="ratings-menu">
                 <li><a class="dropdown-item{{ ($activePage ?? '') === 'ratings' ? ' active' : '' }}" href="{{ route('ratings.index') }}" @if(($activePage ?? '') === 'ratings') aria-current="page" @endif>Ratings Overview</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item{{ ($activePage ?? '') === 'domains' ? ' active' : '' }}" href="{{ route('domains') }}" @if(($activePage ?? '') === 'domains') aria-current="{{ request()->routeIs('domains') ? 'page' : 'location' }}" @endif>Domains / Indicators</a></li>
@@ -47,7 +47,7 @@
               <a href="?lang=en" lang="en" aria-label="English">EN</a>
             </div>
             <button class="nav-icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-            <button class="nav-icon-button account-link" id="profile-login-trigger" type="button" aria-label="Select login" aria-haspopup="dialog" aria-controls="profile-login-modal" aria-expanded="false" title="Login / Account"><i class="fa-regular fa-user" aria-hidden="true"></i></button>
+            <a class="nav-icon-button account-link" href="{{ route('login') }}" aria-label="Portal Admin Login" title="Portal Admin Login"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>

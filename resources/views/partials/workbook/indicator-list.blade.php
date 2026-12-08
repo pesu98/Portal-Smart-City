@@ -17,10 +17,10 @@
       </aside>
     @endif
     <div class="governance-results-heading">
-      <div>
-        <span class="eyebrow">Level {{ $workbookList['level'] }} · {{ $workbookList['year'] }}</span>
+      <div class="indicator-heading-copy">
+        <span class="eyebrow">@if($workbookList['preview'])Level {{ $workbookList['level'] }} · @endif{{ $workbookList['year'] }} indicator catalogue</span>
         <h2 id="indicators-title">Explore Indicators</h2>
-        <p>Indicators grouped by primary domain. Measurements do not indicate achievement or completion.</p>
+        <p>@if($workbookList['preview'])Indicators grouped by primary domain. Measurements do not indicate achievement or completion.@elsePublished indicators across the available rating levels, grouped by primary domain. Measurements do not indicate achievement or completion.@endif</p>
         <p>Source descriptions are retained in Malay where an English translation is unavailable. No automatic translation is used.</p>
       </div>
       <div class="indicator-category-select">
@@ -44,7 +44,7 @@
           $name = $preferMalay && $indicator->name_ms ? $indicator->name_ms : $indicator->name_en;
           $description = ! $preferMalay && $indicator->meaning_en ? $indicator->meaning_en : $indicator->meaning_ms;
           $descriptionLanguage = ! $preferMalay && $indicator->meaning_en ? 'en' : 'ms';
-          $pending = $indicator->calculated_percent === null || $indicator->verification_status === 'data_pending';
+          $pending = $indicator->measurementValue() === null || $indicator->verification_status === 'data_pending';
           $review = in_array($indicator->verification_status, ['under_verification', 'mismatch'], true);
         @endphp
         <article class="governance-indicator metrics-visible" data-category="{{ $indicator->iso_category }}" data-indicator-number="{{ $indicator->number }}">
@@ -59,13 +59,13 @@
               @if($pending || $review)
                 <span class="indicator-status">{{ $pending ? 'Data pending' : 'Under verification' }}</span>
               @endif
-              <div class="indicator-progress-label"><span>{{ $indicator->calculation_type === 'direct_percentage' ? 'Coverage' : 'Calculated measurement' }}</span><strong>{{ $pending ? '—' : $indicator->calculated_percent.'%' }}</strong></div>
-              @if($indicator->reported_percent !== null)
-                <small>Reported: {{ $indicator->reported_percent }}% · {{ $indicator->evaluation_year }}</small>
+              <div class="indicator-progress-label"><span>{{ $indicator->calculation_type === 'direct_percentage' ? 'Coverage' : 'Calculated measurement' }}</span><strong>{{ $pending ? '—' : $indicator->measurementLabel() }}</strong></div>
+              @if($indicator->measurementLabel(true) !== null)
+                <small>Reported: {{ $indicator->measurementLabel(true) }} · {{ $indicator->evaluation_year }}</small>
               @endif
               @if($workbookList['preview'])<p><small>{{ $indicator->is_published ? 'Published record' : 'Unpublished record' }}</small></p>@endif
             </div>
-            @if($workbookList['preview'] || config('workbook.sources.indicator_details') === 'workbook')
+            @if(!$indicator->detail_withheld && ($workbookList['preview'] || config('workbook.sources.indicator_details') === 'workbook'))
               <a class="indicator-detail-link" href="{{ route($workbookList['preview'] ? 'admin.workbook.indicator' : 'indicators.show', ['number' => $indicator->number, 'lang' => $preferMalay ? 'bm' : 'en']) }}">View indicator details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             @endif
           </div>

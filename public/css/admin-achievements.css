@@ -1,0 +1,41 @@
+.achievement-admin-list .admin-list-heading{align-items:flex-start}
+.admin-achievement-title{display:flex;align-items:center;gap:12px;min-width:260px}
+.admin-achievement-thumb{display:grid;place-items:center;flex:0 0 62px;width:62px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1c6bd2,#08a9ad);color:#fff;overflow:hidden}
+.admin-achievement-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-achievement-thumb .admin-icon{width:23px;height:23px}
+.admin-achievement-title>div:last-child{display:grid;gap:4px;min-width:0}
+.admin-achievement-title a{font-weight:650;line-height:1.4}
+.achievement-featured-tag{width:max-content;padding:2px 8px;border-radius:99px;background:#fff5d9;color:#8a671d;font-size:10px;font-weight:700}
+.achievement-editor{min-width:0}
+.achievement-editor>form{min-width:0}
+.achievement-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.achievement-editor .admin-field{min-width:0}
+.achievement-editor .admin-field>label{color:var(--admin-navy)}
+.achievement-editor .admin-field>label>span[aria-hidden=true]{color:#d53949}
+.achievement-editor textarea{min-height:140px}
+.achievement-editor .admin-field-error:empty{display:none}
+.achievement-editor .admin-field-error:not(:empty){display:block;margin-top:6px}
+.achievement-file-field{padding:16px;border:1px solid #e1eaf3;border-radius:14px;background:#f8fbff}
+.achievement-file-field>label{display:flex!important;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.achievement-file-field>label .admin-muted{font-size:11px;font-weight:500}
+.achievement-file-field input[type=file]{display:block;width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #d7e2ef;border-radius:10px;background:#fff;color:#354e6e;font-size:13px}
+.achievement-file-field input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:0;border-radius:8px;background:#e8f1ff;color:#175fc2;font:600 12px Inter,sans-serif;cursor:pointer}
+.achievement-upload-section{padding:22px 0;border-top:1px solid #e8eff6}
+.achievement-upload-heading{display:flex;justify-content:space-between;gap:18px;margin-bottom:14px}
+.achievement-upload-heading h3{font-size:15px;margin-bottom:4px}
+.achievement-upload-heading p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.6}
+.achievement-current-cover{display:flex;align-items:center;gap:14px;padding:12px;margin-top:12px;border:1px solid #e0e9f2;border-radius:12px;background:#fff}
+.achievement-current-cover img{width:120px;height:76px;object-fit:cover;border-radius:8px;background:#edf4f8}
+.achievement-current-cover label,.achievement-photo span{display:flex;align-items:center;gap:8px;color:#536b8f;font-size:12px;font-weight:600}
+.achievement-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:0 0 16px}
+.achievement-photo{min-width:0;padding:8px;border:1px solid #e0e9f2;border-radius:12px;background:white}
+.achievement-photo img{width:100%;height:90px;object-fit:cover;border-radius:8px;background:#edf4f8}
+.achievement-photo span{padding:9px 2px 1px}
+.achievement-feature-toggle{display:flex;align-items:flex-start;gap:12px;margin:6px 0 22px;padding:16px;border:1px solid #dce9f3;border-radius:14px;background:linear-gradient(120deg,#f5faff,#f0fbfb);cursor:pointer}
+.achievement-feature-toggle>input,.achievement-current-cover input,.achievement-photo input{width:17px;height:17px;flex:0 0 auto;margin:2px 0 0;accent-color:#087bc4}
+.achievement-feature-toggle span{display:grid;gap:4px}
+.achievement-feature-toggle strong{font-size:13px}
+.achievement-feature-toggle small{color:var(--admin-muted);font-size:12px;line-height:1.5}
+.achievement-editor .admin-form-actions{align-items:center}
+@media(max-width:680px){.achievement-form-grid{grid-template-columns:1fr}.achievement-current-cover{align-items:flex-start;flex-direction:column}.achievement-admin-list .admin-list-heading{align-items:flex-start}.achievement-admin-list .admin-list-heading>.admin-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.achievement-editor *{scroll-behavior:auto}}

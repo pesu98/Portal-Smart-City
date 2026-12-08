@@ -1,0 +1,1349 @@
+{
+  "categories": [
+    {
+      "kod": "SG",
+      "nama": "Smart Government",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "kategori_penarafan": "Smart Governance",
+      "jumlah": 7,
+      "telah_dilaksanakan": 4,
+      "sedang_dilaksanakan": 2,
+      "belum_dilaksanakan": 1,
+      "peratus_siap": 0.571428571428571
+    },
+    {
+      "kod": "SE",
+      "nama": "Smart Economy",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "kategori_penarafan": "Smart Economy",
+      "jumlah": 3,
+      "telah_dilaksanakan": 2,
+      "sedang_dilaksanakan": 1,
+      "belum_dilaksanakan": 0,
+      "peratus_siap": 0.666666666666667
+    },
+    {
+      "kod": "SP",
+      "nama": "Smart People",
+      "tema": "Partnership & Penglibatan Awam",
+      "kategori_penarafan": "Smart People",
+      "jumlah": 1,
+      "telah_dilaksanakan": 1,
+      "sedang_dilaksanakan": 0,
+      "belum_dilaksanakan": 0,
+      "peratus_siap": 1
+    },
+    {
+      "kod": "SL",
+      "nama": "Smart Living",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "kategori_penarafan": "Smart Living",
+      "jumlah": 4,
+      "telah_dilaksanakan": 3,
+      "sedang_dilaksanakan": 0,
+      "belum_dilaksanakan": 1,
+      "peratus_siap": 0.75
+    },
+    {
+      "kod": "SM",
+      "nama": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "kategori_penarafan": "Smart Mobility",
+      "jumlah": 6,
+      "telah_dilaksanakan": 4,
+      "sedang_dilaksanakan": 2,
+      "belum_dilaksanakan": 0,
+      "peratus_siap": 0.666666666666667
+    },
+    {
+      "kod": "SEnv",
+      "nama": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "kategori_penarafan": "Smart Environment",
+      "jumlah": 5,
+      "telah_dilaksanakan": 2,
+      "sedang_dilaksanakan": 1,
+      "belum_dilaksanakan": 2,
+      "peratus_siap": 0.4
+    },
+    {
+      "kod": "SD",
+      "nama": "Smart Digital Infrastructure",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "kategori_penarafan": "Smart Infrastructure",
+      "jumlah": 3,
+      "telah_dilaksanakan": 3,
+      "sedang_dilaksanakan": 0,
+      "belum_dilaksanakan": 0,
+      "peratus_siap": 1
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "SG1",
+      "slug": "sg1-iskandar-puteri-command-centre-ipcc-2-0",
+      "nama": "Iskandar Puteri Command Center 2.0",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Unit Bandar Pintar",
+      "ringkasan": "Naik taraf IPCC sedia ada melalui integrasi platform data raya, sistem dan peranti pintar untuk pemantauan serta pengurusan bandar.",
+      "keterangan": "Inisiatif ini menaik taraf IPCC sedia ada dengan mengintegrasikan pelbagai platform data raya, sistem dan peranti pintar bagi tujuan pemantauan dan pengurusan bandar yang berkesan. Skopnya merangkumi perkhidmatan perbandaran, penguatkuasaan, trafik, bencana alam, keselamatan dan kesihatan awam, serta tindak balas kecemasan awal dan pencegahan jenayah.",
+      "butiran_tambahan": [
+        { "label": "Objektif", "value": "Perkhidmatan Berprestasi Tinggi" },
+        { "label": "Jenis aktiviti", "value": "Fizikal" },
+        { "label": "Fasa pelaksanaan", "value": "Fasa 2: Pendek (2025–2027)" },
+        { "label": "Kos (RM)", "value": "2,000,000" },
+        { "label": "Jabatan pelaksana", "value": "Unit Bandar Pintar; Jabatan Teknologi Maklumat; Jabatan Pelaksana MBIP" }
+      ],
+      "ciri_utama": [
+        "Perkhidmatan Perbandaran",
+        "Penguatkuasaan",
+        "Pengurusan Trafik",
+        "Pengurusan Bencana Alam",
+        "Keselamatan dan Kesihatan Awam",
+        "Tindak Balas Kecemasan Awal dan Pencegahan Jenayah",
+        "Menyediakan platform komunikasi dan penyelarasan antara jabatan dan agensi.",
+        "Analitik Data untuk menganalisis trend dan pola dari data yang dikumpulkan.",
+        "AI dan Machine Learning membuat suatu keputusan berdasarkan data/analisis data.",
+        "IBM Intelligent Operations Center integrasi dan pengurusan operasi bandar pintar.",
+        "Mengambil kira spesifikasi teknologi AI dan piawaian keselamatan siber dalam perolehan ICT akan datang."
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Dalaman",
+      "rujukan_scip": "4-5",
+      "halaman_pdf_scip": 65,
+      "halaman_laporan": 5,
+      "gambar_bukti": [
+        "Ruang kawalan IPCC (3 gambar)"
+      ],
+      "kaitan_indikator": "Ind 5, 9, 16, 33",
+      "paparan": "butiran_penuh",
+      "susunan": 1,
+      "komponen": [
+        {
+          "jenis": "Komponen",
+          "nama": "CCTV beserta AI",
+          "nilai": 500,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Kawalan trafik",
+          "nilai": 34,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Sensor kualiti air",
+          "nilai": 3,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Sensor kualiti udara",
+          "nilai": 2,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Penyatuan komponen di platform OneMap",
+          "nilai": 10,
+          "unit": "komponen",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Panic button",
+          "nilai": 10,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Variable Message Sign (VMS)",
+          "nilai": 2,
+          "unit": "unit",
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Sistem pemantauan dron bersepadu",
+          "nilai": 2,
+          "unit": "sistem",
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SG2",
+      "slug": "sg2-onemap-mbip-2-0",
+      "nama": "OneMAP MBIP 2.0",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Perancangan Pembangunan",
+      "ringkasan": "Platform peta dan data geospatial MBIP yang menyatukan data raya pelbagai agensi dan terbuka kepada orang awam.",
+      "keterangan": "Naik taraf OneMAP MBIP dengan mengintegrasikan data raya daripada pelbagai agensi, mengambil kira platform data terbuka dan perkongsian data kepada agensi dan orang awam.",
+      "ciri_utama": [
+        "Medium integrasi & perkongsian data melalui API",
+        "Medium pengumpulan & penyatuan data (Big Data Integration) daripada pelbagai sumber",
+        "Platform Data Terbuka (Open Data)"
+      ],
+      "pautan_url": "https://onemap.mbip.gov.my/portal/home/index.html",
+      "pautan_akses": "Awam",
+      "rujukan_scip": "4-6",
+      "halaman_pdf_scip": 66,
+      "halaman_laporan": 6,
+      "gambar_bukti": [
+        "Paparan dashboard integrasi data (aliran trafik, bas masa nyata, kualiti air, berita)"
+      ],
+      "kaitan_indikator": "Ind 1 (1.10), Ind 11 (11.1)",
+      "paparan": "butiran_penuh",
+      "susunan": 2,
+      "komponen": [
+        {
+          "jenis": "Modul",
+          "nama": "Aliran Trafik",
+          "nilai": null,
+          "unit": null,
+          "catatan": "Kesesakan, kemalangan, pembinaan dan penutupan jalan. Sumber: API Waze & Google."
+        },
+        {
+          "jenis": "Modul",
+          "nama": "Perjalanan Bas Masa Nyata",
+          "nilai": 40,
+          "unit": "saat",
+          "catatan": "Lokasi dan status bas di kawasan MBIP, kemas kini setiap 40 saat. Sumber: API Pengangkutan Awam Johor (PAJ)."
+        },
+        {
+          "jenis": "Modul",
+          "nama": "Kualiti Air",
+          "nilai": null,
+          "unit": null,
+          "catatan": "Sungai Skudai: paras air, indeks kualiti, paras pH. Sumber: API PLANMalaysia@Johor (PMJ)."
+        },
+        {
+          "jenis": "Modul",
+          "nama": "Berita (Google Feeds)",
+          "nilai": null,
+          "unit": null,
+          "catatan": "Berita dan laporan dengan kata kunci 'Majlis Bandaraya Iskandar Puteri'. Sumber: API Google Feeds."
+        }
+      ]
+    },
+    {
+      "id": "SG3",
+      "slug": "sg3-co-creation-iskandar-puteri-institusi-pendidikan-dan-warga-emas",
+      "nama": "Co-creation Iskandar Puteri - Institusi Pendidikan dan Warga Emas",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Pembangunan Masyarakat",
+      "ringkasan": "MBIP diterima menyertai UNESCO Global Network of Learning Cities (GNLC) pada 4 Disember 2025.",
+      "keterangan": "MBIP secara rasmi telah berjaya diterima menyertai UNESCO Global Network of Learning Cities (GNLC) bersama 72 bandar daripada 46 negara pada 4 Disember 2025.",
+      "ciri_utama": [
+        "Akses kepakaran & panduan UNESCO dalam merangka dasar, strategi & program pembelajaran sepanjang hayat",
+        "Membangunkan program yang memperkukuh kapasiti masyarakat menghadapi perubahan teknologi & ekonomi"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-6",
+      "halaman_pdf_scip": 66,
+      "halaman_laporan": 7,
+      "gambar_bukti": [
+        "Iskandar Puteri telah menjadi ahli UNESCO GNLC"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 3,
+      "komponen": [
+        {
+          "jenis": "Fakta",
+          "nama": "Bandar anggota GNLC bersama MBIP",
+          "nilai": 72,
+          "unit": "bandar",
+          "catatan": "Daripada 46 negara; diterima 4 Disember 2025."
+        },
+        {
+          "jenis": "Fakta",
+          "nama": "Negara terlibat",
+          "nilai": 46,
+          "unit": "negara",
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SG4",
+      "slug": "sg4-pilot-e-submission-ut-dengan-kpkt",
+      "nama": "Pilot E-Submission UT dengan KPKT",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Belum dilaksanakan",
+      "status_kod": "belum_bermula",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-7",
+      "halaman_pdf_scip": 67,
+      "halaman_laporan": 4,
+      "gambar_bukti": [],
+      "kaitan_indikator": "Ind 2",
+      "paparan": "senarai_status",
+      "susunan": 4,
+      "komponen": []
+    },
+    {
+      "id": "SG5",
+      "slug": "sg5-super-app-mbip",
+      "nama": "Super App MBIP",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Sederhana",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-7",
+      "halaman_pdf_scip": 67,
+      "halaman_laporan": 4,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 5,
+      "komponen": []
+    },
+    {
+      "id": "SG6",
+      "slug": "sg6-iskandar-puteri-urban-observatory",
+      "nama": "Iskandar Puteri Urban Observatory",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Sederhana",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-8",
+      "halaman_pdf_scip": 68,
+      "halaman_laporan": 4,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 6,
+      "komponen": []
+    },
+    {
+      "id": "SG7",
+      "slug": "sg7-e-file-mbip",
+      "nama": "E-File MBIP",
+      "kategori_kod": "SG",
+      "kategori": "Smart Government",
+      "kategori_penarafan": "Smart Governance",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Sederhana",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2026,
+      "jabatan": "Jabatan Khidmat Pengurusan",
+      "ringkasan": "Transformasi pengurusan rekod dan fail konvensional kepada digital bersama Arkib Negara.",
+      "keterangan": "Mengadakan kerjasama bersama Arkib Negara dan agensi bagi transformasi pengurusan rekod dan fail secara konvensional kepada digital.",
+      "ciri_utama": [
+        "Penyelesaian pintar melalui sistem pengurusan rekod dan fail atas talian"
+      ],
+      "pautan_url": "https://ddms.malaysia.gov.my/share/page/",
+      "pautan_akses": "Awam",
+      "rujukan_scip": "4-8",
+      "halaman_pdf_scip": 68,
+      "halaman_laporan": 7,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 7,
+      "komponen": []
+    },
+    {
+      "id": "SE1",
+      "slug": "se1-e-perolehan-2-0",
+      "nama": "E-Perolehan 2.0",
+      "kategori_kod": "SE",
+      "kategori": "Smart Economy",
+      "kategori_penarafan": "Smart Economy",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Kewangan",
+      "ringkasan": "Naik taraf sistem e-Perolehan MBIP dengan platform data terbuka bagi tender dan sebut harga.",
+      "keterangan": "Menaik taraf sistem e-Perolehan MBIP dengan mengambil kira platform data terbuka yang memaparkan maklumat tender dan sebut harga.",
+      "ciri_utama": [
+        "Senarai tender / sebut harga yang dijual",
+        "Senarai petender / penyebut harga yang memperoleh tender / sebut harga"
+      ],
+      "pautan_url": "https://eperolehan2.mbip.gov.my/",
+      "pautan_akses": "Awam",
+      "rujukan_scip": "4-10",
+      "halaman_pdf_scip": 70,
+      "halaman_laporan": 9,
+      "gambar_bukti": [
+        "Paparan utama sistem e-Perolehan"
+      ],
+      "kaitan_indikator": "Ind 1 (1.11), Ind 11 (11.2)",
+      "paparan": "butiran_penuh",
+      "susunan": 8,
+      "komponen": [
+        {
+          "jenis": "Paparan data",
+          "nama": "Senarai tender / sebut harga yang dijual",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Paparan data",
+          "nama": "Senarai petender / penyebut harga yang memperoleh tender",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SE2",
+      "slug": "se2-sistem-perlesenan",
+      "nama": "Sistem Perlesenan",
+      "kategori_kod": "SE",
+      "kategori": "Smart Economy",
+      "kategori_penarafan": "Smart Economy",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2026,
+      "jabatan": "Jabatan Perlesenan",
+      "ringkasan": "Sistem permohonan pembaharuan lesen secara atas talian.",
+      "keterangan": "Sistem permohonan pembaharuan lesen secara atas talian kepada pengguna dengan paparan maklumat caj, pemberitahuan pembayaran dan pembatalan lesen.",
+      "ciri_utama": [
+        "Caj pembaharuan lesen premis perniagaan dan iklan",
+        "Pemberitahuan pembayaran secara atas talian",
+        "Maklumat pembatalan lesen"
+      ],
+      "pautan_url": "https://awam.di.mbip.my/login.php",
+      "pautan_akses": "Awam",
+      "rujukan_scip": "4-10",
+      "halaman_pdf_scip": 70,
+      "halaman_laporan": 9,
+      "gambar_bukti": [
+        "Paparan log masuk sistem perlesenan"
+      ],
+      "kaitan_indikator": "Ind 1 (1.6), Ind 11 (11.12)",
+      "paparan": "butiran_penuh",
+      "susunan": 9,
+      "komponen": [
+        {
+          "jenis": "Paparan data",
+          "nama": "Caj pembaharuan lesen premis perniagaan dan iklan",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Paparan data",
+          "nama": "Pemberitahuan pembayaran atas talian",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Paparan data",
+          "nama": "Maklumat pembatalan lesen",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SE3",
+      "slug": "se3-open-data-hub-mbip",
+      "nama": "Open Data Hub MBIP",
+      "kategori_kod": "SE",
+      "kategori": "Smart Economy",
+      "kategori_penarafan": "Smart Economy",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-11",
+      "halaman_pdf_scip": 71,
+      "halaman_laporan": 8,
+      "gambar_bukti": [],
+      "kaitan_indikator": "Ind 11, 17",
+      "paparan": "senarai_status",
+      "susunan": 10,
+      "komponen": []
+    },
+    {
+      "id": "SP1",
+      "slug": "sp1-e-sport-carnival",
+      "nama": "E-Sport Carnival",
+      "kategori_kod": "SP",
+      "kategori": "Smart People",
+      "kategori_penarafan": "Smart People",
+      "tema": "Partnership & Penglibatan Awam",
+      "fasa": "Sederhana",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Pembangunan Masyarakat",
+      "ringkasan": "Karnival E-Sport sempena Majestic Johor Festival x Karnival Iskandar Puteri 2025.",
+      "keterangan": "Menganjurkan Karnival E-Sport sempena Majestic Johor Festival x Karnival Iskandar Puteri 2025 pada 22 November 2025 di Dewan Utama MBIP.",
+      "ciri_utama": [
+        "Mobile Legends Bang Bang (Kategori Terbuka)",
+        "Mobile Legends Bang Bang (Kategori Agensi Kerajaan)",
+        "E Football (Kategori Terbuka)",
+        "E Football (Kategori Agensi Kerajaan)",
+        "PUBG Mobile (Kategori Terbuka)"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-13",
+      "halaman_pdf_scip": 73,
+      "halaman_laporan": 11,
+      "gambar_bukti": [
+        "Sorotan pertandingan E-Sport",
+        "rangkuman E-Sport MBIP"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 11,
+      "komponen": [
+        {
+          "jenis": "Pertandingan",
+          "nama": "Mobile Legends Bang Bang (Terbuka)",
+          "nilai": null,
+          "unit": null,
+          "catatan": "22 Nov 2025, Dewan Utama MBIP"
+        },
+        {
+          "jenis": "Pertandingan",
+          "nama": "Mobile Legends Bang Bang (Agensi Kerajaan)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Pertandingan",
+          "nama": "E Football (Terbuka)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Pertandingan",
+          "nama": "E Football (Agensi Kerajaan)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Pertandingan",
+          "nama": "PUBG Mobile (Terbuka)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SL1",
+      "slug": "sl1-bridging-digital-divide-cybersecurity-2-0",
+      "nama": "Bridging Digital Divide & Cybersecurity 2.0",
+      "kategori_kod": "SL",
+      "kategori": "Smart Living",
+      "kategori_penarafan": "Smart Living",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Teknologi Maklumat",
+      "ringkasan": "Program literasi untuk belia bersama Yayasan Penyayang Iskandar Puteri (YPIP) pada 23 Ogos 2025.",
+      "keterangan": "Program dianjurkan bersama Yayasan Penyayang Iskandar Puteri (YPIP) bagi meningkatkan literasi dalam kalangan belia. Dilaksanakan di Auditorium MBIP pada 23 Ogos 2025 dengan penyertaan 3 buah sekolah.",
+      "ciri_utama": [
+        "SMK Skudai",
+        "SMK Gelang Patah",
+        "SMK Mutiara Rini"
+      ],
+      "pautan_url": "https://www.mbip.gov.my/kalendar-aktiviti/event/808",
+      "pautan_akses": "Awam",
+      "rujukan_scip": "4-15",
+      "halaman_pdf_scip": 75,
+      "halaman_laporan": 13,
+      "gambar_bukti": [
+        "Gambar program"
+      ],
+      "kaitan_indikator": "Ind 25",
+      "paparan": "butiran_penuh",
+      "susunan": 12,
+      "komponen": [
+        {
+          "jenis": "Peserta",
+          "nama": "Sekolah terlibat",
+          "nilai": 3,
+          "unit": "sekolah",
+          "catatan": "SMK Skudai, SMK Gelang Patah, SMK Mutiara Rini; 23 Ogos 2025, Auditorium MBIP."
+        }
+      ]
+    },
+    {
+      "id": "SL2",
+      "slug": "sl2-walk-ride-iskandar-puteri",
+      "nama": "Walk & Ride Iskandar Puteri",
+      "kategori_kod": "SL",
+      "kategori": "Smart Living",
+      "kategori_penarafan": "Smart Living",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2026,
+      "jabatan": "Jabatan Perlesenan",
+      "ringkasan": "Lintasan pejalan kaki berelemen pintar di Taman Bukit Indah.",
+      "keterangan": "Penyediaan lintasan pejalan kaki yang dilengkapi dengan elemen pintar bagi meningkatkan keselamatan dan efisiensi pejalan kaki dan pengguna jalan raya lain di Taman Bukit Indah.",
+      "ciri_utama": [
+        "Pengasingan laluan pejalan kaki dan bermotor",
+        "Penggunaan warna yang terang dan jelas",
+        "Penggunaan elemen buzzer dan push button"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-15",
+      "halaman_pdf_scip": 75,
+      "halaman_laporan": 13,
+      "gambar_bukti": [],
+      "kaitan_indikator": "Ind 24",
+      "paparan": "butiran_penuh",
+      "susunan": 13,
+      "komponen": [
+        {
+          "jenis": "Elemen pintar",
+          "nama": "Pengasingan laluan pejalan kaki dan bermotor",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Elemen pintar",
+          "nama": "Warna terang dan jelas",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Elemen pintar",
+          "nama": "Buzzer dan push button",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SL3",
+      "slug": "sl3-e-perpustakaan",
+      "nama": "E-Perpustakaan",
+      "kategori_kod": "SL",
+      "kategori": "Smart Living",
+      "kategori_penarafan": "Smart Living",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Unit Perpustakaan MBIP",
+      "ringkasan": "Akses kepada sumber dan perkhidmatan maklumat berkualiti tinggi melalui perpustakaan digital.",
+      "keterangan": "Menyokong penyelidikan dan keperluan maklumat organisasi dengan menyediakan akses kepada sumber dan perkhidmatan maklumat berkualiti tinggi seiring dengan pembangunan teknologi masa kini.",
+      "ciri_utama": [
+        "Kerjasama dengan U-Pustaka",
+        "Kerjasama dengan Bursa Malaysia",
+        "Kerjasama dengan Bank Negara Malaysia"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-16",
+      "halaman_pdf_scip": 76,
+      "halaman_laporan": 14,
+      "gambar_bukti": [
+        "Paparan ePerpustakaan MBIP"
+      ],
+      "kaitan_indikator": "Ind 1 (1.12), Ind 11 (11.5)",
+      "paparan": "butiran_penuh",
+      "susunan": 14,
+      "komponen": [
+        {
+          "jenis": "Rakan",
+          "nama": "U-Pustaka, Bursa Malaysia, Bank Negara Malaysia",
+          "nilai": 3,
+          "unit": "rakan",
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SL4",
+      "slug": "sl4-one-asset-management",
+      "nama": "One Asset Management",
+      "kategori_kod": "SL",
+      "kategori": "Smart Living",
+      "kategori_penarafan": "Smart Living",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Panjang",
+      "status": "Belum dilaksanakan",
+      "status_kod": "belum_bermula",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-16",
+      "halaman_pdf_scip": 76,
+      "halaman_laporan": 12,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 15,
+      "komponen": []
+    },
+    {
+      "id": "SM1",
+      "slug": "sm1-digital-information-board",
+      "nama": "Digital Information Board",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Kejuruteraan",
+      "ringkasan": "Papan maklumat digital interaktif untuk komuniti dan institusi pendidikan.",
+      "keterangan": "Digital Information Board dilaksanakan sebagai platform penyampaian maklumat digital yang lebih interaktif dan mudah diakses oleh komuniti. Menyokong agenda Bandar Pintar MBIP melalui peningkatan literasi digital serta penggunaan teknologi dalam penyebaran maklumat awam, khususnya di kawasan komuniti dan institusi pendidikan.",
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-18",
+      "halaman_pdf_scip": 78,
+      "halaman_laporan": 16,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 16,
+      "komponen": []
+    },
+    {
+      "id": "SM2",
+      "slug": "sm2-pelan-induk-jalan",
+      "nama": "Pelan Induk Jalan",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Quick Win",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-18",
+      "halaman_pdf_scip": 78,
+      "halaman_laporan": 15,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 17,
+      "komponen": []
+    },
+    {
+      "id": "SM3",
+      "slug": "sm3-naik-taraf-hentian-bas",
+      "nama": "Naik Taraf Hentian Bas",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Kejuruteraan",
+      "ringkasan": "Hentian bas pintar (smart bus stop) di Taman Jaya, Skudai.",
+      "keterangan": "Menaik taraf hentian bas kepada smart bus stop di Taman Jaya, Skudai dengan dilengkapi komponen pintar.",
+      "ciri_utama": [
+        "AI CCTV",
+        "Smart Board",
+        "Maklumat masa nyata bas",
+        "Sistem solar",
+        "WiFi",
+        "Wireless Charger"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-18",
+      "halaman_pdf_scip": 78,
+      "halaman_laporan": 16,
+      "gambar_bukti": [
+        "Smart Bus Stop Taman Jaya"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 18,
+      "komponen": [
+        {
+          "jenis": "Komponen",
+          "nama": "AI CCTV",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Smart Board",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Maklumat masa nyata bas",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Sistem solar",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "WiFi",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Komponen",
+          "nama": "Wireless Charger",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SM4",
+      "slug": "sm4-dashboard-pengangkutan",
+      "nama": "Dashboard Pengangkutan",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2026,
+      "jabatan": "Unit Bandar Pintar",
+      "ringkasan": "Dashboard maklumat bas masa nyata hasil kerjasama University of Glasgow dan UTM.",
+      "keterangan": "Inisiatif kerjasama pintar bersama University of Glasgow dan Universiti Teknologi Malaysia (UTM) bagi membolehkan pengguna mendapatkan maklumat perjalanan bas.",
+      "ciri_utama": [
+        "Bas seterusnya akan tiba",
+        "Anggaran masa ketibaan bas",
+        "Tempoh menunggu untuk bas berikutnya"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-19",
+      "halaman_pdf_scip": 79,
+      "halaman_laporan": 17,
+      "gambar_bukti": [
+        "Smart Bus Stop Screen - Johor Now"
+      ],
+      "kaitan_indikator": "Ind 33",
+      "paparan": "butiran_penuh",
+      "susunan": 19,
+      "komponen": [
+        {
+          "jenis": "Maklumat",
+          "nama": "Bas seterusnya akan tiba",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Maklumat",
+          "nama": "Anggaran masa ketibaan bas",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Maklumat",
+          "nama": "Tempoh menunggu untuk bas berikutnya",
+          "nilai": null,
+          "unit": null,
+          "catatan": "Rakan: University of Glasgow, UTM."
+        }
+      ]
+    },
+    {
+      "id": "SM5",
+      "slug": "sm5-promosi-kerjasama-strategik-aplikasi-mobiliti",
+      "nama": "Promosi & Kerjasama Strategik Aplikasi Mobiliti",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2023,
+      "jabatan": "Jabatan Perancangan Pembangunan",
+      "ringkasan": "Bengkel pemantapan mobiliti bersama Pengangkutan Awam Johor (PAJ) dan 2 SOP bas.",
+      "keterangan": "Satu bengkel pemantapan mobiliti bersama Pengangkutan Awam Johor (PAJ) telah dilaksanakan bagi membincangkan perancangan, pengurusan dan penyelenggaraan pengangkutan awam di kawasan MBIP. MBIP dan PAJ komited memastikan kemudahan awam yang berkesan dan efisien.",
+      "ciri_utama": [
+        "SOP Pengubahan Laluan Bas Muafakat Johor",
+        "SOP Tuntutan Bayaran Perkhidmatan Bas Muafakat Johor"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-20",
+      "halaman_pdf_scip": 80,
+      "halaman_laporan": 17,
+      "gambar_bukti": [
+        "Kerjasama strategik menambah baik mobiliti dalam kawasan MBIP"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 20,
+      "komponen": [
+        {
+          "jenis": "Output",
+          "nama": "SOP yang dirangka",
+          "nilai": 2,
+          "unit": "SOP",
+          "catatan": "SOP Pengubahan Laluan Bas Muafakat Johor; SOP Tuntutan Bayaran Perkhidmatan Bas Muafakat Johor."
+        }
+      ]
+    },
+    {
+      "id": "SM6",
+      "slug": "sm6-naik-taraf-terminal",
+      "nama": "Naik Taraf Terminal",
+      "kategori_kod": "SM",
+      "kategori": "Smart Mobility",
+      "kategori_penarafan": "Smart Mobility",
+      "tema": "Iskandar Puteri Moves Smarter",
+      "fasa": "Sederhana",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-20",
+      "halaman_pdf_scip": 80,
+      "halaman_laporan": 15,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 21,
+      "komponen": []
+    },
+    {
+      "id": "SEnv1",
+      "slug": "senv1-dashboard-inventori-pokok",
+      "nama": "Dashboard Inventori Pokok",
+      "kategori_kod": "SEnv",
+      "kategori": "Smart Environment",
+      "kategori_penarafan": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2024,
+      "jabatan": "Jabatan Landskap",
+      "ringkasan": "Dashboard inventori pokok dalam OneMAP MBIP (paparan peta interaktif).",
+      "keterangan": "Dashboard dibangunkan dalam OneMAP MBIP bagi memudahkan pengurusan data pokok secara digital melalui paparan peta interaktif. Membantu MBIP merekod, menyemak dan memantau lokasi, jenis serta status pokok bagi menyokong penyelenggaraan landskap.",
+      "ciri_utama": [
+        "Rekod lokasi pokok",
+        "Rekod jenis pokok",
+        "Pemantauan status pokok"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Dalaman",
+      "rujukan_scip": "4-22",
+      "halaman_pdf_scip": 82,
+      "halaman_laporan": 19,
+      "gambar_bukti": [
+        "Paparan dashboard inventori pokok"
+      ],
+      "kaitan_indikator": "Ind 1 (OneMAP)",
+      "paparan": "butiran_penuh",
+      "susunan": 22,
+      "komponen": []
+    },
+    {
+      "id": "SEnv2",
+      "slug": "senv2-dashboard-monitoring-tg-adang-merambong-shoal",
+      "nama": "Dashboard Monitoring Tg. Adang & Merambong Shoal",
+      "kategori_kod": "SEnv",
+      "kategori": "Smart Environment",
+      "kategori_penarafan": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "fasa": "Pendek",
+      "status": "Belum dilaksanakan",
+      "status_kod": "belum_bermula",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-22",
+      "halaman_pdf_scip": 82,
+      "halaman_laporan": 18,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 23,
+      "komponen": []
+    },
+    {
+      "id": "SEnv3",
+      "slug": "senv3-smart-waste-management",
+      "nama": "Smart Waste Management",
+      "kategori_kod": "SEnv",
+      "kategori": "Smart Environment",
+      "kategori_penarafan": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Kesihatan Awam",
+      "ringkasan": "Smart Deep Collection System (SDCS) untuk memantau kepenuhan tong secara masa nyata.",
+      "keterangan": "Smart Deep Collection System (SDCS) dilaksanakan untuk membantu memantau tahap kepenuhan tong secara masa nyata, mengurangkan limpahan sisa serta menyokong kebersihan kawasan awam secara lebih sistematik.",
+      "ciri_utama": [
+        "Sensor IoT Pintar",
+        "Dashboard Pintar",
+        "Lokasi: Hutan Bandar Mutiara Rini",
+        "Lokasi: Sireh Park"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Dalaman",
+      "rujukan_scip": "4-23",
+      "halaman_pdf_scip": 83,
+      "halaman_laporan": 19,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 24,
+      "komponen": [
+        {
+          "jenis": "Elemen",
+          "nama": "Sensor IoT Pintar",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Elemen",
+          "nama": "Dashboard Pintar",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Lokasi",
+          "nama": "Hutan Bandar Mutiara Rini",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Lokasi",
+          "nama": "Sireh Park",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SEnv4",
+      "slug": "senv4-dashboard-natural-disaster-management",
+      "nama": "Dashboard Natural Disaster Management",
+      "kategori_kod": "SEnv",
+      "kategori": "Smart Environment",
+      "kategori_penarafan": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "fasa": "Sederhana",
+      "status": "Belum dilaksanakan",
+      "status_kod": "belum_bermula",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-24",
+      "halaman_pdf_scip": 84,
+      "halaman_laporan": 18,
+      "gambar_bukti": [],
+      "kaitan_indikator": null,
+      "paparan": "senarai_status",
+      "susunan": 25,
+      "komponen": []
+    },
+    {
+      "id": "SEnv5",
+      "slug": "senv5-geran-green-building-esg",
+      "nama": "Geran Green Building & ESG",
+      "kategori_kod": "SEnv",
+      "kategori": "Smart Environment",
+      "kategori_penarafan": "Smart Environment",
+      "tema": "Green Shield Iskandar Puteri",
+      "fasa": "Sederhana",
+      "status": "Sedang dilaksanakan",
+      "status_kod": "dalam_pelaksanaan",
+      "tahun_siap": null,
+      "jabatan": null,
+      "ringkasan": null,
+      "keterangan": null,
+      "ciri_utama": [],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-24",
+      "halaman_pdf_scip": 84,
+      "halaman_laporan": 18,
+      "gambar_bukti": [],
+      "kaitan_indikator": "Ind 15",
+      "paparan": "senarai_status",
+      "susunan": 26,
+      "komponen": []
+    },
+    {
+      "id": "SD1",
+      "slug": "sd1-bengkel-tahunan-go-digital-mbip",
+      "nama": "Bengkel Tahunan Go Digital MBIP",
+      "kategori_kod": "SD",
+      "kategori": "Smart Digital Infrastructure",
+      "kategori_penarafan": "Smart Infrastructure",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Dalaman MBIP",
+      "ringkasan": "Bengkel antara jabatan dalaman MBIP untuk memahami keperluan warga MBIP.",
+      "keterangan": "Mengadakan bengkel antara jabatan dalaman MBIP untuk memahami keperluan warga MBIP.",
+      "ciri_utama": [
+        "Bengkel Pemantapan Dokumentasi Iskandar Puteri Learning City",
+        "Bengkel Prospek Penerima Geran Komuniti Iskandar Puteri Rendah Karbon 6.0"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-26",
+      "halaman_pdf_scip": 86,
+      "halaman_laporan": 21,
+      "gambar_bukti": [
+        "Gambar kedua-dua bengkel"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 27,
+      "komponen": [
+        {
+          "jenis": "Bengkel",
+          "nama": "Bengkel Pemantapan Dokumentasi Iskandar Puteri Learning City",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Bengkel",
+          "nama": "Bengkel Prospek Penerima Geran Komuniti IPRK 6.0",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    },
+    {
+      "id": "SD2",
+      "slug": "sd2-twg-tahunan-bersama-skmm-dan-industri-komunikasi",
+      "nama": "TWG Tahunan Bersama SKMM dan Industri Komunikasi",
+      "kategori_kod": "SD",
+      "kategori": "Smart Digital Infrastructure",
+      "kategori_penarafan": "Smart Infrastructure",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Quick Win",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2023,
+      "jabatan": "Jabatan Teknologi Maklumat",
+      "ringkasan": "Kumpulan kerja teknikal dengan SKMM dan industri komunikasi untuk sokongan Pelan Rangkaian 5G Negeri Johor.",
+      "keterangan": "Berdasarkan laporan tahun 2023, 707 tapak struktur komunikasi sedia ada dan 192 tapak baharu dikenal pasti bagi menyokong Pelan Pelaksanaan Rangkaian 5G Negeri Johor. Ketersediaan 5G berpotensi memperkukuh perkhidmatan digital, pemantauan bandar pintar, penggunaan data masa nyata, sokongan kepada usahawan digital dan kualiti perkhidmatan kepada komuniti.",
+      "ciri_utama": [
+        "707 tapak sedia ada",
+        "192 tapak baharu dikenal pasti"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-26",
+      "halaman_pdf_scip": 86,
+      "halaman_laporan": 22,
+      "gambar_bukti": [
+        "Tapak infrastruktur komunikasi baharu"
+      ],
+      "kaitan_indikator": "Ind 10, 30, 31",
+      "paparan": "butiran_penuh",
+      "susunan": 28,
+      "komponen": [
+        {
+          "jenis": "Fakta",
+          "nama": "Tapak struktur komunikasi sedia ada (laporan 2023)",
+          "nilai": 707,
+          "unit": "tapak",
+          "catatan": null
+        },
+        {
+          "jenis": "Fakta",
+          "nama": "Tapak baharu dikenal pasti",
+          "nilai": 192,
+          "unit": "tapak",
+          "catatan": "Untuk Pelan Pelaksanaan Rangkaian 5G Negeri Johor."
+        }
+      ]
+    },
+    {
+      "id": "SD3",
+      "slug": "sd3-syncup-iskandar-puteri",
+      "nama": "SyncUp Iskandar Puteri",
+      "kategori_kod": "SD",
+      "kategori": "Smart Digital Infrastructure",
+      "kategori_penarafan": "Smart Infrastructure",
+      "tema": "Iskandar Puteri Gets Smarter",
+      "fasa": "Pendek",
+      "status": "Telah dilaksanakan",
+      "status_kod": "selesai",
+      "tahun_siap": 2025,
+      "jabatan": "Jabatan Dalaman MBIP",
+      "ringkasan": "Lawatan kerja untuk menilai sistem teknologi yang boleh diadaptasi mengikut kerangka digitalisasi MBIP.",
+      "keterangan": "Lawatan kerja telah diadakan bagi menilai sistem teknologi yang dapat diadaptasi mengikut kerangka digitalisasi yang sesuai.",
+      "ciri_utama": [
+        "Lesen Perniagaan Digital myPATIL di Majlis Perbandaran Manjung",
+        "Teknologi hijau dan integrasi alam semula jadi di Bandar Gamuda Cove",
+        "Pengurusan taman awam di Dewan Bandaraya Kuala Lumpur (Taman Botani Perdana)"
+      ],
+      "pautan_url": null,
+      "pautan_akses": "Tiada pautan",
+      "rujukan_scip": "4-26",
+      "halaman_pdf_scip": 86,
+      "halaman_laporan": 22,
+      "gambar_bukti": [
+        "Lawatan ke Majlis Perbandaran Manjung dan Taman Botani Perdana DBKL"
+      ],
+      "kaitan_indikator": null,
+      "paparan": "butiran_penuh",
+      "susunan": 29,
+      "komponen": [
+        {
+          "jenis": "Lawatan",
+          "nama": "Majlis Perbandaran Manjung (myPATIL)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Lawatan",
+          "nama": "Bandar Gamuda Cove",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        },
+        {
+          "jenis": "Lawatan",
+          "nama": "Dewan Bandaraya Kuala Lumpur (Taman Botani Perdana)",
+          "nilai": null,
+          "unit": null,
+          "catatan": null
+        }
+      ]
+    }
+  ]
+}

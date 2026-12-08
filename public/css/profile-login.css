@@ -28,7 +28,7 @@
     backdrop-filter: blur(4px);
     animation: profile-login-dim .2s ease both;
 }
-.profile-login-modal h2 { margin: 0 30px 8px; color: #103066; font: 800 26px/1.3 Inter, sans-serif; letter-spacing: -.04em; }
+.profile-login-modal h2 { margin: 0 30px 8px; color: #103066; font: 800 24.44px/1.3 Inter, sans-serif; letter-spacing: -.04em; }
 .profile-login-modal > p { margin: 0 0 23px; color: #566e91; font-size: 14px; line-height: 1.6; }
 .profile-login-close {
     position: absolute;
@@ -69,7 +69,7 @@
 .profile-login-icon { display: grid; place-items: center; width: 68px; height: 68px; flex-shrink: 0; border-radius: 20px; background: linear-gradient(135deg,#1d67d9,#0cabb2); color: #fff; }
 .profile-login-icon svg { width: 34px; height: 34px; }
 .profile-login-card-copy { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
-.profile-login-card-copy strong { font-size: 17px; line-height: 1.4; font-weight: 800; letter-spacing: -.025em; }
+.profile-login-card-copy strong { font-size: 15.98px; line-height: 1.4; font-weight: 800; letter-spacing: -.025em; }
 .profile-login-card-copy > span { font-size: 12px; line-height: 1.5; color: #566e91; }
 .profile-login-portal { border-color: #29c5c8; background: #e7f8f8; box-shadow: 0 9px 22px #12adad17; transition: transform .18s, background .18s, box-shadow .18s; }
 .profile-login-portal:hover { color: #103066; background: #dcf5f5; transform: translateY(-2px); box-shadow: 0 12px 26px #12adad24; }
@@ -82,7 +82,7 @@
 @keyframes profile-login-dim { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 500px) {
     .profile-login-modal { padding: 30px 20px 22px; border-radius: 20px; }
-    .profile-login-modal h2 { font-size: 23px; }
+    .profile-login-modal h2 { font-size: 21.62px; }
     .profile-login-modal > p { font-size: 13px; margin-bottom: 20px; }
     .profile-login-close { top: 10px; right: 10px; width: 32px; height: 32px; padding: 8px; }
     .profile-login-choices { grid-template-columns: 1fr; gap: 12px; }

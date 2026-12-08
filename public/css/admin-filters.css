@@ -52,19 +52,60 @@
 .admin-body .portal-filter-menu {
     min-width: 190px;
     padding: 8px;
-    border: 1px solid #dcebf3;
-    border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(8, 67, 105, .14);
+    border: 1px solid #d5e6f1;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 16px 34px rgba(20, 61, 91, .16), inset 0 1px 0 rgba(255, 255, 255, .96);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
 }
 .admin-body .portal-filter-option {
-    padding: 10px 14px;
-    border-radius: 6px;
+    min-height: 38px;
+    padding: 9px 12px;
+    border-radius: 8px;
     color: #173b62;
     font-size: 14px;
+    line-height: 1.45;
 }
-.admin-body .portal-filter-option.is-focused { background: #edf7ff; color: var(--blue); }
-.admin-body .portal-filter-option[aria-selected="true"] { background: var(--blue); color: #fff; }
-.admin-body .portal-filter-option:hover { color: var(--blue); background: transparent; }
+.admin-body .portal-filter-option.is-focused,
+.admin-body .portal-filter-option:hover { background: #edf6fc; color: #145d9e; }
+.admin-body .portal-filter-option[aria-selected="true"],
+.admin-body .portal-filter-option[aria-selected="true"]:hover,
+.admin-body .portal-filter-option[aria-selected="true"].is-focused { background: #126bbd; color: #fff; }
+.admin-body .portal-filter-select { display: block; width: 100%; min-width: 0; }
+.admin-body .portal-filter-select > .portal-filter-trigger {
+    height: 42px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #cfe1ee;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .94);
+    color: #244b70;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(21, 73, 110, .035);
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.admin-body .portal-filter-select > .portal-filter-trigger:hover,
+.admin-body .portal-filter-select > .portal-filter-trigger[aria-expanded="true"] {
+    border-color: #a9cfe5;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(18, 107, 189, .08), 0 8px 20px rgba(21, 73, 110, .08);
+}
+.admin-body .portal-filter-select > .portal-filter-trigger:focus-visible {
+    outline: 2px solid #1984d1;
+    outline-offset: 2px;
+}
+[data-bs-theme="dark"] .admin-body .portal-filter-menu {
+    border-color: #34556e;
+    background: rgba(17, 39, 57, .97);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+[data-bs-theme="dark"] .admin-body .portal-filter-option { color: #e1eef7; }
+[data-bs-theme="dark"] .admin-body .portal-filter-option.is-focused,
+[data-bs-theme="dark"] .admin-body .portal-filter-option:hover { background: #1b405d; color: #fff; }
+[data-bs-theme="dark"] .admin-body .portal-filter-option[aria-selected="true"],
+[data-bs-theme="dark"] .admin-body .portal-filter-option[aria-selected="true"]:hover { background: #205889; color: #fff; }
+[data-bs-theme="dark"] .admin-body .portal-filter-select > .portal-filter-trigger { border-color: #34556e; background: #142b3d; color: #e1eef7; }
 @media (max-width: 1000px) {
     .admin-content .admin-portal-filters { flex-wrap: wrap; }
 }

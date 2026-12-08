@@ -30,7 +30,7 @@ dialog.economy-intro {--economy-graph-width:680px;position:fixed;inset:0;margin:
 @keyframes economy-value-arrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes economy-point-arrive {from{opacity:0}to{opacity:1}}
 @keyframes economy-point-pulse {0%{opacity:0;transform:scale(.5)}45%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
-@media(max-width:575px){.economy-graph-value{font-size:18px}.economy-graph-years{font-size:16px}.economy-graph figcaption{font-size:11px}}
+@media(max-width:575px){.economy-graph-value{font-size:16.92px}.economy-graph-years{font-size:15.04px}.economy-graph figcaption{font-size:11px}}
 @media(max-height:500px){.economy-intro-stage{gap:12px;padding:48px 20px 16px}.economy-graph{max-width:440px}.economy-intro-heading h2{font-size:24px}.economy-intro-heading span{display:none}}
 @media(prefers-reduced-motion:reduce){dialog.economy-intro{display:none;transition:none}.economy-graph *{animation:none!important}.economy-graph-line{stroke-dashoffset:0!important}.economy-graph-point{opacity:1!important}}
 

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-export const INFRASTRUCTURE_INTRO = { revealMs:650, lightsStartMs:900, lightStepMs:220, separateStartMs:650, separateMs:3000, componentStaggerMs:35, exitStartMs:4200, durationMs:5000 };
+export const INFRASTRUCTURE_INTRO = { revealMs:390, lightsStartMs:540, lightStepMs:132, separateStartMs:390, separateMs:1800, componentStaggerMs:21, exitStartMs:2520, durationMs:3000 };
 const ease = value => { const t=THREE.MathUtils.clamp(value,0,1); return t*t*(3-2*t); };
 
 /** One compact rack on a transparent canvas, using the existing domain-intro lifecycle. */

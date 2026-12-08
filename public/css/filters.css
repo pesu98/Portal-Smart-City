@@ -43,7 +43,8 @@ main :is(.il-filters,.aw-filters,.db-filters,.gallery-filters,.news-filterbar,.a
 main :is(.gallery-year,.gallery-search,.news-keyword) { position: relative; padding: 0; border: 0; background: transparent; border-radius: 0; box-shadow: none; }
 main :is(.gallery-year,.gallery-search,.news-keyword)>i { position: absolute; left: 14px; bottom: 13px; font-size: 13px; color: var(--filter-muted); pointer-events: none; }
 main :is(.gallery-year,.gallery-search,.news-keyword) :is(input,select) { padding-left: 38px; }
-main .news-year-select { display: flex; flex-direction: column; width: min(240px,100%); }
+main .news-year-select { display: flex; flex-direction: row; align-items: center; width: min(240px,100%); white-space: nowrap; }
+main .news-year-select select { flex: 1; }
 main .news-filterbar { display: grid; grid-template-columns: minmax(200px,1fr) minmax(180px,240px); }
 main .news-filterbar .news-keyword { width: 100%; }
 main .il-filter-grid { gap: 20px; }

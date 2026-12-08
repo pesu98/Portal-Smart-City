@@ -44,7 +44,7 @@
     margin: 0;
     text-align: center;
     color: var(--blue);
-    font-size: clamp(20px, 3vw, 40px);
+    font-size: clamp(18.8px, 2.82vw, 37.6px);
     text-transform: uppercase;
 }
 
@@ -78,7 +78,7 @@
 .city-story-card strong {
     display: block;
     text-align: right;
-    font-size: clamp(22px, 4.5vw, 52px);
+    font-size: clamp(20.68px, 4.23vw, 48.88px);
     font-weight: 500;
     line-height: 1.2;
     color: var(--blue);
@@ -91,22 +91,31 @@
 
 .city-story-card h3 {
     margin: 8px 0 0;
-    font-size: clamp(12px, 1.4vw, 17px);
+    font-size: clamp(15px, 1.316vw, 15.98px);
     font-weight: 500;
     text-align: right;
     color: var(--text);
 }
 
 .city-scroll-story.is-scroll-animated {
-    /* A short reveal runway instead of two extra screens of pinned scrolling. */
-    height: calc(100svh - var(--story-top, 80px) + var(--story-runway, 180px));
+    height: calc(100vh + var(--story-runway, 180vh));
 }
 
 .is-scroll-animated .city-story-stage {
     position: sticky;
-    top: var(--story-top, 80px);
-    height: calc(100svh - var(--story-top, 80px));
+    top: 0;
+    height: 100vh;
     min-height: 0;
+}
+
+@supports (height: 100svh) {
+    .city-scroll-story.is-scroll-animated {
+        height: calc(100svh + var(--story-runway, 180svh));
+    }
+
+    .is-scroll-animated .city-story-stage {
+        height: 100svh;
+    }
 }
 
 .is-scroll-animated .city-story-mask {
@@ -122,10 +131,12 @@
 }
 
 .is-scroll-animated .city-story-card {
+    opacity: var(--card-one-opacity, 0);
     transform: translateY(var(--card-one-rise, 130vh));
 }
 
 .is-scroll-animated .city-story-card:nth-child(2) {
+    opacity: var(--card-two-opacity, 0);
     transform: translateY(var(--card-two-rise, 130vh));
 }
 
@@ -154,6 +165,7 @@
         font-size: 22px;
     }
 }
+
 /* Fade outgoing homepage sections while the next section enters. */
 @media (prefers-reduced-motion: no-preference) {
     .has-js .home-page > section.reveal.is-visible,

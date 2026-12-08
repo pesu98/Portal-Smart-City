@@ -4,19 +4,10 @@
 .dashboard-stat::before { content: ''; position: absolute; width: 4px; inset: 20px auto 20px 0; border-radius: 0 5px 5px 0; background: var(--admin-blue); }
 .dashboard-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; color: var(--admin-blue); background: #eaf2ff; }
 .dashboard-icon svg { width: 23px; height: 23px; }
-.dashboard-stat strong { display: block; font: 800 32px/1.2 'Plus Jakarta Sans',Inter,sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.dashboard-stat strong { display: block; font: 800 30.08px/1.2 'Plus Jakarta Sans',Inter,sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .dashboard-stat div { min-width: 0; }
 .dashboard-stat div > span { display: block; margin-top: 5px; font-size: 13px; color: var(--admin-muted); }
 .admin-dashboard .dashboard-publication-note { margin: -16px 0 -2px; font-size: 11px; color: var(--admin-muted); }
-.dashboard-actions h2 { margin-bottom: 16px; }
-.dashboard-action-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
-.dashboard-action { display: flex; align-items: center; gap: 14px; padding: 20px; }
-.dashboard-action strong { display: block; font-size: 13px; line-height: 1.5; }
-.dashboard-action div > span { display: block; margin-top: 4px; font-size: 11px; color: var(--admin-muted); line-height: 1.6; }
-.dashboard-action.is-primary { background: linear-gradient(110deg,#0963cb,#0badb0); color: #fff; border-color: transparent; }
-.dashboard-action.is-primary .dashboard-icon { background: #ffffff26; color: #fff; }
-.dashboard-action.is-primary div > span { color: #e5f7ff; }
-.dashboard-action .dashboard-icon { width: 42px; height: 42px; border-radius: 12px; }
 .dashboard-recent-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: start; gap: 24px; }
 .dashboard-panel { padding: 24px; min-width: 0; }
 .dashboard-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
@@ -37,10 +28,10 @@
 .dashboard-gallery-item > span, .dashboard-gallery-item time { font-size: 10px; color: var(--admin-muted); margin-top: 3px; overflow-wrap: anywhere; }
 .dashboard-empty { grid-column: 1/-1; padding: 28px 12px; text-align: center; }
 .dashboard-empty .dashboard-icon { margin-bottom: 16px; }
-.dashboard-empty h3 { font-size: 17px; margin-bottom: 10px; }
+.dashboard-empty h3 { font-size: 15.98px; margin-bottom: 10px; }
 .dashboard-empty p { color: var(--admin-muted); font-size: 13px; }
-.dashboard-stat:hover, .dashboard-action:hover { border-color: #99cddf; }
+.dashboard-stat:hover { border-color: #99cddf; }
 .dashboard-news-copy > a:hover, .dashboard-gallery-item:hover strong, .dashboard-panel-heading > a:hover { color: #079b96; }
-@media(max-width:1350px) { .dashboard-action-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dashboard-recent-grid { grid-template-columns: 1fr; } }
-@media(max-width:1000px) { .dashboard-stat { gap: 12px; padding: 20px 16px; } .dashboard-summary { gap: 14px; } .dashboard-stat strong { font-size: 27px; } .dashboard-stat .dashboard-icon { width: 36px; height: 36px; } }
-@media(max-width:600px) { .dashboard-summary { grid-template-columns: 1fr; } .dashboard-action-grid { grid-template-columns: 1fr; } .dashboard-panel { padding: 20px 16px; } .dashboard-news-item { grid-template-columns: 52px minmax(0,1fr) 34px; gap: 8px 12px; } .dashboard-news-item > img { width: 52px; height: 52px; } .dashboard-news-item > .admin-icon-button { grid-column: 3; grid-row: 1 / span 2; } .dashboard-news-item .dashboard-status { grid-column: 2; } .dashboard-gallery-grid { gap: 18px 12px; } }
+@media(max-width:1350px) { .dashboard-recent-grid { grid-template-columns: 1fr; } }
+@media(max-width:1000px) { .dashboard-stat { gap: 12px; padding: 20px 16px; } .dashboard-summary { gap: 14px; } .dashboard-stat strong { font-size: 25.38px; } .dashboard-stat .dashboard-icon { width: 36px; height: 36px; } }
+@media(max-width:600px) { .dashboard-summary { grid-template-columns: 1fr; } .dashboard-panel { padding: 20px 16px; } .dashboard-news-item { grid-template-columns: 52px minmax(0,1fr) 34px; gap: 8px 12px; } .dashboard-news-item > img { width: 52px; height: 52px; } .dashboard-news-item > .admin-icon-button { grid-column: 3; grid-row: 1 / span 2; } .dashboard-news-item .dashboard-status { grid-column: 2; } .dashboard-gallery-grid { gap: 18px 12px; } }

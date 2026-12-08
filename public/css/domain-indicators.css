@@ -21,7 +21,7 @@
 }
 
 .fractal-panel h1 {
-    font-size: clamp(30px, 4vw, 46px);
+    font-size: clamp(28.2px, 3.76vw, 43.24px);
     color: var(--navy);
     margin-bottom: 18px;
 }

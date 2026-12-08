@@ -4,10 +4,12 @@
 @section('header-actions')<a class="admin-button" href="{{ route('admin.gallery.create') }}"><x-admin.icon name="plus" />Create New Album</a>@endsection
 @section('content')
 @include('admin.gallery.errors')
+@include('admin.partials.page-header-image-form', ['pageKey' => 'gallery', 'pageLabel' => 'Gallery'])
 @if(request()->boolean('upload'))
 <div class="admin-notice is-success" role="status"><x-admin.icon name="upload" /><div>Choose an album below, then select <strong>Manage Images</strong> to upload photos. You can also <a href="{{ route('admin.gallery.create') }}">create a new album</a>.</div></div>
 @endif
-<form class="admin-card gallery-admin-filters admin-portal-filters" method="GET" action="{{ route('admin.gallery.index') }}" data-gallery-filters>
+<section class="admin-card admin-list gallery-admin-browser" aria-label="Gallery album management">
+<form class="gallery-admin-filters admin-portal-filters" method="GET" action="{{ route('admin.gallery.index') }}" data-gallery-filters>
     @if(request()->boolean('upload'))<input type="hidden" name="upload" value="1">@endif
     <div class="admin-field"><label class="admin-visually-hidden" for="album-search">Search album</label><div class="admin-search"><x-admin.icon name="search" /><input type="search" id="album-search" name="search" maxlength="100" value="{{ $filters['search'] ?? '' }}" placeholder="Search album"></div></div>
     <div class="admin-field"><label for="album-year">Year</label><select id="album-year" name="year"><option value="">All Years</option>@foreach($years as $year)<option value="{{ $year }}" @selected(($filters['year'] ?? '')==$year)>{{ $year }}</option>@endforeach</select></div>
@@ -29,10 +31,11 @@
     </div>
 </article>
 @empty
-<div class="admin-card admin-empty"><x-admin.icon name="image" /><h2>No albums found</h2><p>Create an album or try different filters.</p><a class="admin-button" href="{{ route('admin.gallery.create') }}">Create New Album</a></div>
+<div class="admin-empty"><x-admin.icon name="image" /><h2>No albums found</h2><p>Create an album or try different filters.</p><a class="admin-button" href="{{ route('admin.gallery.create') }}">Create New Album</a></div>
 @endforelse
 </div>
 @include('admin.gallery.pagination')
+</section>
 @endsection
 @push('dialogs')
 <dialog class="admin-dialog" id="gallery-delete-album" aria-labelledby="gallery-delete-heading"><div class="admin-dialog-heading"><h2 id="gallery-delete-heading">Delete album?</h2><button class="admin-icon-button" type="button" data-close-dialog aria-label="Close"><x-admin.icon name="close" /></button></div><p>This deletes <strong data-gallery-delete-title></strong> and all its images. This cannot be undone.</p><form method="POST" data-gallery-delete-form>@csrf @method('DELETE')<div class="admin-form-actions"><button class="admin-button gallery-button-danger" type="submit">Delete Album</button><button class="admin-button is-soft" type="button" data-close-dialog>Cancel</button></div></form></dialog>

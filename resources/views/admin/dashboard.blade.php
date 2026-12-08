@@ -13,16 +13,6 @@
     </section>
     <p class="dashboard-publication-note">All saved news articles are published on the public portal.</p>
 
-    <section class="dashboard-actions" aria-labelledby="quick-actions-title">
-        <h2 id="quick-actions-title">Quick Actions</h2>
-        <div class="dashboard-action-grid">
-            <a class="admin-card dashboard-action is-primary" href="{{ route('admin.news.create') }}"><span class="dashboard-icon"><x-admin.icon name="plus" /></span><div><strong>Add News</strong><span>Write a new article</span></div></a>
-            <a class="admin-card dashboard-action" href="{{ route('admin.news.index') }}"><span class="dashboard-icon"><x-admin.icon name="news" /></span><div><strong>Manage News</strong><span>Edit or remove articles</span></div></a>
-            <a class="admin-card dashboard-action" href="{{ route('admin.gallery.index', ['upload' => 1]) }}"><span class="dashboard-icon"><x-admin.icon name="upload" /></span><div><strong>Upload Gallery Image</strong><span>Choose an album to add photos</span></div></a>
-            <a class="admin-card dashboard-action" href="{{ route('admin.gallery.index') }}"><span class="dashboard-icon"><x-admin.icon name="image" /></span><div><strong>Manage Gallery</strong><span>Organise albums and images</span></div></a>
-        </div>
-    </section>
-
     <div class="dashboard-recent-grid">
         <section class="admin-card dashboard-panel" aria-labelledby="recent-news-title">
             <div class="dashboard-panel-heading"><h2 id="recent-news-title">Recent News</h2><a href="{{ route('admin.news.index') }}">View all <span aria-hidden="true">&rarr;</span><span class="admin-visually-hidden"> news</span></a></div>

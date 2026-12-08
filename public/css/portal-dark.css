@@ -41,8 +41,9 @@ html[data-bs-theme="dark"] {
 /* Initiative listing and ParkMax detail. Phone previews retain their app colours. */
 [data-bs-theme="dark"] :is(.initiatives-page, .parkmax-page) { background: var(--portal-bg); color: var(--portal-ink); --pm-ink: var(--portal-ink); }
 [data-bs-theme="dark"] :is(.il-filters, .il-feature-card, .il-card, .pm-card) { background: var(--portal-surface); border-color: var(--portal-border); }
-[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(even) { background: #153b41; }
-[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(odd) { background: #16354d; }
+[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(even) { background: linear-gradient(180deg, #17464c 0%, #173b45 46%, #142f3c 100%); }
+[data-bs-theme="dark"] .pm-benefits .pm-card:nth-child(odd) { background: linear-gradient(180deg, #194365 0%, #183b56 46%, #142e46 100%); }
+[data-bs-theme="dark"] .parkmax-page .pm-benefits .pm-card h3 { color: var(--portal-ink); }
 [data-bs-theme="dark"] :is(.il-feature-copy p, .il-card p, .il-list-heading p, .pm-card p, .pm-section > p, .pm-details dt) { color: var(--portal-muted); }
 [data-bs-theme="dark"] :is(.il-eyebrow, .pm-kicker, .pm-related small) { color: var(--portal-accent); }
 [data-bs-theme="dark"] :is(.il-reset, .il-card-body > a, .pm-card > a) { color: #8ccaff; }

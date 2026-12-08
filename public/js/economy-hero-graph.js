@@ -2,9 +2,9 @@ const initialized = new WeakSet();
 export function initializeEconomyGraph(graph, { signal, onComplete } = {}) {
  if (!graph?.isConnected || initialized.has(graph)) return;
  initialized.add(graph);
- const durationMs = 3400;
+ const durationMs = 2000;
  const startDelayMs = 100;
- const settleMs = 1200;
+ const settleMs = 900;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const lines = [...graph.querySelectorAll('[data-economy-segment]')];
  const points = [...graph.querySelectorAll('[data-economy-point]')];

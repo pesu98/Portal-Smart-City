@@ -108,7 +108,7 @@
 }
 
 .governance-banner h1 {
-    font-size: clamp(25px, 2.6vw, 34px);
+    font-size: clamp(23.5px, 2.444vw, 31.96px);
     color: var(--navy);
     margin: 0;
 }
@@ -148,7 +148,7 @@
 
 .governance-stat strong {
     display: block;
-    font-size: 21px;
+    font-size: 19.74px;
     line-height: 1.2;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .governance-filters legend {
-    font-size: 16px;
+    font-size: 15.04px;
     font-weight: 700;
     margin-bottom: 20px;
 }
@@ -215,7 +215,7 @@
 }
 
 .governance-results-heading h2 {
-    font-size: 26px;
+    font-size: 24.44px;
     color: var(--navy);
 }
 
@@ -348,7 +348,7 @@
 }
 
 .governance-related .section-heading h2 {
-    font-size: 28px;
+    font-size: 26.32px;
 }
 
 .governance-related-card {
@@ -363,7 +363,7 @@
 }
 
 .governance-related-card h3 {
-    font-size: 16px;
+    font-size: 15.04px;
     line-height: 1.5;
 }
 

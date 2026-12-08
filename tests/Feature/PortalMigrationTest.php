@@ -92,7 +92,7 @@ class PortalMigrationTest extends TestCase
             $this->assertStringContainsString('id="indicator-category"', $html);
             $this->assertMatchesRegularExpression('~</main>\s*<script>~', $html);
             $this->assertStringContainsString('href="'.route('domains').'"', $html);
-            $this->assertStringContainsString('href="#related-governance"', $html);
+            $this->assertStringContainsString('href="'.route('initiatives').'"', $html);
         }
     }
 

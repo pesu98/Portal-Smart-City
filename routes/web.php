@@ -1,13 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\AchievementController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryImageController;
+use App\Http\Controllers\Admin\InitiativeController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\PortalPageSettingController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\PublicNewsController;
+use App\Http\Controllers\InitiativesController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\WorkbookPreviewController;
 use App\Http\Middleware\EnsureAdminSessionIsActive;
@@ -33,9 +37,13 @@ Route::get('/', [PortalController::class, 'show'])->defaults('page', 'index')->n
 Route::get('/index.php', [PortalController::class, 'legacy'])->defaults('page', 'index');
 Route::get('/initiatives', [PortalController::class, 'show'])->defaults('page', 'initiatives')->name('initiatives');
 Route::get('/initiatives.php', [PortalController::class, 'legacy'])->defaults('page', 'initiatives');
+Route::get('/inisiatif/{slug}', [InitiativesController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('initiatives.show');
 Route::get('/intelligent-traffic-light', [\App\Http\Controllers\WorkbookIndicatorController::class, 'trafficLight'])->name('intelligent-traffic-light');
 Route::get('/indicators/{number}', [\App\Http\Controllers\WorkbookIndicatorController::class, 'show'])->whereNumber('number')->name('indicators.show');
 Route::get('/intelligent-traffic-light.php', [PortalController::class, 'legacy'])->defaults('page', 'intelligent-traffic-light');
+Route::get('/preview', function () {
+    return view('pages.intelligent-traffic-light');
+});
 Route::get('/journey', [PortalController::class, 'show'])->defaults('page', 'journey')->name('journey');
 Route::get('/journey.php', [PortalController::class, 'legacy'])->defaults('page', 'journey');
 Route::get('/news', [PublicNewsController::class, 'index'])->name('news');
@@ -71,8 +79,16 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::
     Route::post('/session/activity', [SessionController::class, 'status'])->middleware('throttle:30,1')->name('session.activity');
     Route::get('/', [DashboardController::class, 'index'])->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+    Route::get('/page-headers', [PortalPageSettingController::class, 'index'])->name('page-headers.index');
+    Route::post('page-settings/{page}/header-image', [PortalPageSettingController::class, 'update'])
+        ->name('page-settings.header-image.update');
     Route::match(['post', 'put'], 'news/preview/{news?}', [NewsController::class, 'preview'])->whereNumber('news')->name('news.preview');
     Route::resource('news', NewsController::class)->except('show');
+    Route::get('initiatives/catalog/{slug}/edit', [InitiativeController::class, 'editCatalog'])->where('slug', '[a-z0-9-]+')->name('initiatives.catalog.edit');
+    Route::put('initiatives/catalog/{slug}', [InitiativeController::class, 'updateCatalog'])->where('slug', '[a-z0-9-]+')->name('initiatives.catalog.update');
+    Route::get('initiatives/{initiative}/preview', [InitiativesController::class, 'preview'])->whereNumber('initiative')->name('initiatives.preview');
+    Route::resource('initiatives', InitiativeController::class)->except('show');
+    Route::resource('achievements', AchievementController::class)->except('show');
     Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');
     Route::get('gallery/{album}/images', [GalleryImageController::class, 'index'])->name('gallery.images.index');
     Route::post('gallery/{album}/images', [GalleryImageController::class, 'store'])->name('gallery.images.store');

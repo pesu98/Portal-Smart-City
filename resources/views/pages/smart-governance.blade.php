@@ -45,7 +45,7 @@ $initiatives = [['Iskandar Puteri Command and Control Centre', 'fa-display', 'Br
             <div class="governance-stat"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['records']->count() : 8 }}</strong> {{ isset($workbookList) ? 'Indicators' : 'Indicators' }}</span></div>
             <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['categories']->count() : 3 }}</strong> {{ isset($workbookList) ? 'ISO Categories' : 'Categories' }}</span></div>
           </div>
-          <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a class="portal-hero-scroll domain-hero-scroll" href="{{ route('initiatives') }}">Explore All Initiatives <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
 
       </section>
@@ -103,17 +103,6 @@ $initiatives = [['Iskandar Puteri Command and Control Centre', 'fa-display', 'Br
     </section>
     @endif
 
-    <section class="governance-related" id="related-governance" aria-labelledby="related-title">
-      <div class="section-heading"><span class="eyebrow">From planning to action</span>
-        <h2 id="related-title">Related Initiatives</h2>
-        <p>Explore an initiative supporting Smart Governance.</p>
-      </div>
-      @php
-$domainLabel = 'Smart Governance';
-@endphp
-@include('partials.domain-initiative-cards')
-
-    </section>
   </div>
 </main>
 <script>

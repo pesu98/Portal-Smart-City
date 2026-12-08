@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
+use App\Models\PortalPageSetting;
 use Illuminate\View\View;
 
 class PublicNewsController extends Controller
@@ -15,7 +16,10 @@ class PublicNewsController extends Controller
             $news->is_external ? $news->source_name : null,
         ])->all();
 
-        return view('pages.news', compact('allNews'));
+        return view('pages.news', [
+            'allNews' => $allNews,
+            'pageHeaderImageUrl' => PortalPageSetting::headerImageUrl('news'),
+        ]);
     }
 
     public function show(News $news): View|\Illuminate\Http\RedirectResponse
