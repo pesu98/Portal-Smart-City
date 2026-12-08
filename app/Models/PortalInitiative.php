@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PortalInitiative extends Model
 {
     protected $fillable = [
-        'slug', 'name', 'category_code', 'theme', 'phase', 'status', 'completion_year',
+        'slug', 'name', 'category_code', 'theme', 'phase', 'status', 'publication_status', 'completion_year',
         'lead_department', 'summary', 'overview', 'public_url', 'link_access',
         'related_indicators', 'features', 'objectives', 'statistics', 'image_path',
         'image_caption', 'header_image_path', 'sort_order',

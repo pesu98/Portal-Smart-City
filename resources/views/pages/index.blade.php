@@ -118,6 +118,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
     <div class="initiative-slider" role="region" aria-label="Featured initiatives carousel">
       <button class="initiative-arrow initiative-prev" type="button" aria-label="Previous initiative" aria-controls="initiative-track" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <div class="initiative-grid initiative-track" id="initiative-track" tabindex="0" aria-label="Initiative cards, scroll horizontally to explore">
+        @if(!isset($visibleInitiativeSlugs) || in_array('sg1-iskandar-puteri-command-centre-ipcc-2-0', $visibleInitiativeSlugs, true))
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
             <div class="initiative-image-frame">
@@ -131,6 +132,7 @@ $pageStyles = ['css/domain-themes.css', 'css/news-tags.css', 'css/home-scroll-st
             </div>
           </article>
         </div>
+        @endif
         <div class="initiative-slide">
           <article class="card initiative-card h-100">
             <div class="initiative-image-frame">

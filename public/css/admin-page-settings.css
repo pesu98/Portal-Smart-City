@@ -1,0 +1,15 @@
+.admin-page-header-settings{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;margin:0 0 20px;padding:22px 26px;background:#fff}
+.admin-page-header-settings-copy{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.admin-page-header-settings-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#e7f3ff;color:#0967c7}
+.admin-page-header-settings-icon .admin-icon{width:20px;height:20px}
+.admin-page-header-settings h2{margin:1px 0 5px;font-size:16px;line-height:1.4}
+.admin-page-header-settings p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.6}
+.admin-page-header-settings-form{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.admin-page-header-file{display:flex;flex:1 1 260px;flex-direction:column;gap:6px;min-width:0;color:var(--admin-navy);font-size:11px;font-weight:700}
+.admin-page-header-file input{width:100%;min-width:0;padding:8px;border:1px solid #d7e2ef;border-radius:9px;background:#f8fbfe;color:var(--admin-muted);font:inherit}
+.admin-page-header-current{display:flex;align-items:center;gap:10px;max-width:100%}
+.admin-page-header-current img{width:76px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #d7e2ef}
+.admin-page-header-current label{display:flex;align-items:center;gap:6px;color:var(--admin-muted);font-size:11px}
+.admin-page-header-settings .admin-field-error{flex-basis:100%;margin:0}
+@media(max-width:800px){.admin-page-header-settings{grid-template-columns:1fr;gap:16px}}
+@media(max-width:520px){.admin-page-header-settings{padding:18px}.admin-page-header-settings-form{align-items:stretch}.admin-page-header-settings-form>.admin-button{width:100%;justify-content:center}}

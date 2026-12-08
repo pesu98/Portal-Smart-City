@@ -89,11 +89,11 @@ if ($featureItems->isEmpty()) {
     </div>
 
     @if($featureItems->isNotEmpty())
-      <section class="pm-section">
+      <section class="pm-section pm-key-features">
         <span class="pm-kicker">Key features and functions</span>
         <h2>{{ $initiative['nama'] }}</h2>
         <div class="pm-grid four">
-          @foreach($featureItems as $feature)<article class="pm-card"><i class="fa-solid fa-check pm-icon" aria-hidden="true"></i><h3>{{ $feature['title'] }}</h3>@if($feature['description'])<p>{{ $feature['description'] }}</p>@endif</article>@endforeach
+          @foreach($featureItems as $feature)<article class="pm-card pm-feature-card"><i class="fa-solid fa-check pm-icon" aria-hidden="true"></i><h3>{{ $feature['title'] }}</h3>@if($feature['description'])<p>{{ $feature['description'] }}</p>@endif</article>@endforeach
         </div>
       </section>
     @endif

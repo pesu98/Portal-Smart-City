@@ -29,9 +29,29 @@
   <link rel="stylesheet" href="{{ asset('css/filters.css?v=' . (filemtime(public_path('css/filters.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/portal-dark.css?v=' . filemtime(public_path('css/portal-dark.css'))) }}">
   <link rel="stylesheet" href="{{ asset('css/navbar-search.css?v=' . filemtime(public_path('css/navbar-search.css'))) }}">
+  @if($managedPageHeaderImageUrl ?? false)
+    <style>
+      body[data-managed-header-image] :is(main section.portal-page-hero, main .indicator-domain-hero, main .pm-hero, main .its-hero) {
+        background-image: linear-gradient(90deg, rgba(5, 41, 65, .88), rgba(5, 41, 65, .58) 65%, rgba(5, 41, 65, .24)), var(--portal-managed-header-image) !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+      }
+      body[data-managed-header-image] main section.portal-page-hero:is(.ag-hero, .portal-photo-hero)::after {
+        background: transparent !important;
+      }
+      body[data-managed-header-image] main .indicator-domain-hero.domain-photo-hero::before {
+        opacity: .14 !important;
+        background-image: radial-gradient(rgba(255, 255, 255, .75) 1px, transparent 1.5px) !important;
+        background-size: 24px 24px !important;
+      }
+      body[data-managed-header-image] :is(main section.portal-page-hero, main .indicator-domain-hero, main .pm-hero, main .its-hero) > :is(.portal-hero-photo, .domain-hero-photo, .governance-hero-photo, .its-hero-photo),
+      body[data-managed-header-image] main section.portal-page-hero.about-hero > img { display: none !important; }
+    </style>
+  @endif
 </head>
 
-<body>
+<body @if($managedPageHeaderImageUrl ?? false) data-managed-header-image style="--portal-managed-header-image: url('{{ $managedPageHeaderImageUrl }}')" @endif>
   @include('partials.navbar')
 
 @yield('content')

@@ -10,7 +10,7 @@ $stories = array_slice($allNews, 0, 5);
 @section('content')
 
 <main class="news-page">
-    <section class="portal-page-hero portal-image-hero news-banner">
+    <section class="portal-page-hero portal-image-hero news-banner" @if($pageHeaderImageUrl) style="--portal-hero-image: url('{{ $pageHeaderImageUrl }}'); background: var(--portal-hero-overlay), var(--portal-hero-image); background-position: center 45%; background-size: cover; background-repeat: no-repeat" @endif>
         <div class="container"><h1>News &amp;<br><span>Media</span></h1>
             <p>Stay updated with the latest news, events and announcements<br>on Smart Iskandar Puteri.</p><a class="portal-hero-scroll" href="#page-content">Read the latest news <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>

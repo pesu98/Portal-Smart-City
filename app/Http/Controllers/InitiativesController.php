@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PortalInitiative;
 use App\Services\InitiativeCatalog;
 use Illuminate\View\View;
 
@@ -10,13 +11,26 @@ class InitiativesController extends Controller
     public function show(string $slug, InitiativeCatalog $catalog): View
     {
         abort_unless(config('initiative_catalog.source') === 'scip', 404);
-        $initiative = $catalog->findDetail($slug);
+        return $this->renderDetail($slug, $catalog);
+    }
+
+    /** Render the public initiative page for an authenticated Admin preview. */
+    public function preview(PortalInitiative $initiative, InitiativeCatalog $catalog): View
+    {
+        abort_unless(config('initiative_catalog.source') === 'scip', 404);
+
+        return $this->renderDetail($initiative->slug, $catalog, true);
+    }
+
+    private function renderDetail(string $slug, InitiativeCatalog $catalog, bool $includeDrafts = false): View
+    {
+        $initiative = $catalog->findDetail($slug, $includeDrafts);
         abort_if($initiative === null, 404);
 
         $initiative['domain_slug'] = config('initiative_catalog.domain_slugs.'.$initiative['kategori_kod']);
         $initiative['maklumat_awam'] = config('initiative_sources.'.$initiative['id'], []);
         $initiative['download_links'] = $initiative['download_links'] ?? [];
-        if (empty($initiative['admin_managed'])) {
+        if (empty($initiative['admin_managed']) && (empty($initiative['catalog_override']) || empty($initiative['images']))) {
             $initiative['images'] = collect($initiative['gambar_bukti'])->map(function ($caption, $index) use ($initiative) {
                 $path = 'images/inisiatif/'.$initiative['id'].'-'.($index + 1).'.jpg';
                 return file_exists(public_path($path)) ? ['path' => $path, 'caption' => $caption] : null;

@@ -15,6 +15,11 @@
     let current = 0;
     let timer = null;
     let isVisible = false;
+    let pointerId = null;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let pointerMoved = false;
+    let suppressClickUntil = 0;
 
     const render = (index) => {
         current = (index + slides.length) % slides.length;
@@ -53,7 +58,7 @@
     const start = () => {
         stop();
 
-        if (!isVisible || reducedMotion.matches || document.hidden || stage.matches(':hover') || stage.contains(document.activeElement)) return;
+        if (!isVisible || reducedMotion.matches || document.hidden || pointerId !== null || stage.matches(':hover') || stage.contains(document.activeElement)) return;
 
         timer = window.setInterval(() => render(current + 1), 3800);
     };
@@ -64,6 +69,56 @@
             stop();
         });
     });
+
+    stage.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || pointerId !== null) return;
+
+        pointerId = event.pointerId;
+        pointerStartX = event.clientX;
+        pointerStartY = event.clientY;
+        pointerMoved = false;
+        stop();
+
+        if (stage.setPointerCapture) stage.setPointerCapture(pointerId);
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== pointerId) return;
+
+        const deltaX = event.clientX - pointerStartX;
+        const deltaY = event.clientY - pointerStartY;
+
+        if (!pointerMoved && Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            pointerMoved = true;
+            stage.classList.add('is-dragging');
+        }
+    });
+
+    const finishPointer = (event, cancelled = false) => {
+        if (event.pointerId !== pointerId) return;
+
+        const deltaX = event.clientX - pointerStartX;
+        const shouldChangeSlide = pointerMoved && !cancelled && Math.abs(deltaX) > 42;
+
+        if (pointerMoved) suppressClickUntil = Date.now() + 450;
+        stage.classList.remove('is-dragging');
+
+        if (shouldChangeSlide) render(current + (deltaX < 0 ? 1 : -1));
+
+        pointerId = null;
+        pointerMoved = false;
+        start();
+    };
+
+    stage.addEventListener('pointerup', (event) => finishPointer(event));
+    stage.addEventListener('pointercancel', (event) => finishPointer(event, true));
+    stage.addEventListener('lostpointercapture', (event) => finishPointer(event, true));
+    stage.addEventListener('click', (event) => {
+        if (Date.now() < suppressClickUntil) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }, true);
 
     stage.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight') {

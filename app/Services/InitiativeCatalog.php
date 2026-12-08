@@ -8,14 +8,14 @@ use Illuminate\Support\Facades\Cache;
 
 class InitiativeCatalog
 {
-    public function all(): Collection
+    public function all(bool $includeDrafts = false): Collection
     {
         $path = config('initiative_catalog.data_file');
         abort_unless(is_file($path), 500, 'The SCIP initiative catalogue has not been imported.');
 
         $static = Cache::remember('scip.initiatives.'.filemtime($path), 60, fn () => json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR)['initiatives']);
 
-        return collect($static)->concat(PortalInitiative::query()->orderBy('sort_order')->orderBy('id')->get()->map(function (PortalInitiative $item) {
+        $managed = PortalInitiative::query()->orderBy('sort_order')->orderBy('id')->get()->map(function (PortalInitiative $item) {
             $category = [
                 'SG' => ['Smart Government', 'Smart Governance', 'governance'],
                 'SE' => ['Smart Economy', 'Smart Economy', 'economy'],
@@ -28,6 +28,7 @@ class InitiativeCatalog
 
             return [
                 'id' => 'ADM-'.$item->id,
+                'portal_initiative_id' => $item->id,
                 'slug' => $item->slug,
                 'nama' => $item->name,
                 'kategori_kod' => $item->category_code,
@@ -37,6 +38,7 @@ class InitiativeCatalog
                 'tema' => $item->theme,
                 'fasa' => $item->phase,
                 'status' => $item->status,
+                'publication_status' => $item->publication_status ?? 'published',
                 'status_kod' => [
                     'Telah dilaksanakan' => 'selesai',
                     'Sedang dilaksanakan' => 'dalam_pelaksanaan',
@@ -67,7 +69,42 @@ class InitiativeCatalog
                 'download_links' => [],
                 'admin_managed' => true,
             ];
-        }));
+        });
+
+        $managedBySlug = $managed->keyBy('slug');
+        $catalogue = collect($static)->map(function (array $record) use ($managedBySlug, $includeDrafts): ?array {
+            $override = $managedBySlug->get($record['slug']);
+            if (! $override) {
+                return array_merge(['publication_status' => 'published'], $record);
+            }
+
+            // A saved draft replaces the public catalogue entry until it is
+            // published. Admin previews opt in to seeing draft records.
+            if (! $includeDrafts && ($override['publication_status'] ?? 'published') !== 'published') {
+                return null;
+            }
+
+            // Keep catalogue identity and any existing public imagery/source
+            // metadata while allowing Admin-managed fields to override content.
+            return array_replace($record, $override, [
+                'id' => $record['id'],
+                'susunan' => $record['susunan'] ?? $override['susunan'],
+                'images' => ! empty($override['images']) ? $override['images'] : ($record['images'] ?? []),
+                'header_image' => $override['header_image'] ?? ($record['header_image'] ?? null),
+                'gambar_bukti' => $record['gambar_bukti'] ?? [],
+                'admin_managed' => false,
+                'catalog_override' => true,
+                'portal_initiative_id' => $override['portal_initiative_id'],
+            ]);
+        })->filter()->values();
+
+        $catalogueSlugs = collect($static)->pluck('slug')->all();
+        $standaloneManaged = $managed->reject(fn (array $item) => in_array($item['slug'], $catalogueSlugs, true));
+        if (! $includeDrafts) {
+            $standaloneManaged = $standaloneManaged->where('publication_status', 'published');
+        }
+
+        return $catalogue->concat($standaloneManaged)->values();
     }
 
     /**
@@ -78,6 +115,18 @@ class InitiativeCatalog
     public function publicListing(): Collection
     {
         return $this->all()->filter(fn (array $initiative) =>
+            ($initiative['publication_status'] ?? 'published') === 'published'
+            && (
+            ($initiative['admin_managed'] ?? false)
+            || ($initiative['paparan'] ?? null) === 'butiran_penuh'
+            )
+        )->values();
+    }
+
+    /** Records visible to Admin, including drafts for editing and preview. */
+    public function adminListing(): Collection
+    {
+        return $this->all(true)->filter(fn (array $initiative) =>
             ($initiative['admin_managed'] ?? false)
             || ($initiative['paparan'] ?? null) === 'butiran_penuh'
         )->values();
@@ -109,8 +158,8 @@ class InitiativeCatalog
         ];
     }
 
-    public function findDetail(string $slug): ?array
+    public function findDetail(string $slug, bool $includeDrafts = false): ?array
     {
-        return $this->all()->first(fn (array $initiative) => $initiative['slug'] === $slug && $initiative['paparan'] === 'butiran_penuh');
+        return $this->all($includeDrafts)->first(fn (array $initiative) => $initiative['slug'] === $slug && $initiative['paparan'] === 'butiran_penuh');
     }
 }

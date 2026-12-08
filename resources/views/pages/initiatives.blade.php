@@ -12,7 +12,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
 @section('content')
 
 <main class="initiatives-page">
-    <section class="portal-page-hero portal-image-hero il-hero">
+    <section class="portal-page-hero portal-image-hero il-hero" @if($pageHeaderImageUrl) style="--portal-hero-image: url('{{ $pageHeaderImageUrl }}'); background: var(--portal-hero-overlay), var(--portal-hero-image); background-position: center; background-size: cover; background-repeat: no-repeat" @endif>
         <div class="container">
             <div class="il-hero-copy"><span class="il-eyebrow">Smart City Initiatives</span>
                 <h1>Explore Smart City<br><span>Initiatives</span></h1>
@@ -111,7 +111,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
                         <div class="il-card-body">
                             <div class="il-tags"><span class="il-domain-badge domain-{!! $domain !!}">{!! $domains[$domain] !!}</span>@if($parkmax)<span>Ongoing</span><span class="il-feature-tag">Featured</span>@endif</div>
                             <h3>{!! htmlspecialchars($name) !!}</h3>
-                            <p>{!! htmlspecialchars($description) !!}</p><a href="{{ portal_url(($parkmax ? 'parkmax.php' : 'smart-' . $domain . '.php#related-governance')) }}">{!! $parkmax ? 'View Details' : 'Explore in ' . $domains[$domain] !!} →</a>
+                            <p>{!! htmlspecialchars($description) !!}</p><a href="{{ portal_url(($parkmax ? 'parkmax.php' : 'smart-' . $domain . '.php')) }}">{!! $parkmax ? 'View Details' : 'Explore in ' . $domains[$domain] !!} →</a>
                         </div>
                     </article>
                 @endforeach

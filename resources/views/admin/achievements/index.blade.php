@@ -3,6 +3,7 @@
 @section('header-description', 'Manage achievements and awards shown on the public portal.')
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-achievements.css?v='.filemtime(public_path('css/admin-achievements.css'))) }}">@endpush
 @section('content')
+@include('admin.partials.page-header-image-form', ['pageKey' => 'achievements', 'pageLabel' => 'Achievements & Awards'])
 <section class="admin-card admin-list achievement-admin-list">
     <div class="admin-list-heading">
         <div><h2>Achievements &amp; Awards</h2><p class="admin-intro">Records added here appear on the public Achievements &amp; Awards page. Add only verified award and milestone information.</p></div>

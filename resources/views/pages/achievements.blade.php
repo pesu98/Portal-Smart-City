@@ -4,6 +4,7 @@ $pageTitle = 'Achievements & Awards | Smart Iskandar Puteri';
 $activePage = 'achievements';
 $pageStyles = ['css/achievements.css'];
 $achievementHeroVersion = filemtime(public_path('images/hero-achievement.jpg'));
+$achievementHeroImage = $pageHeaderImageUrl ?? asset('images/hero-achievement.jpg').'?v='.$achievementHeroVersion;
 $descriptions = [
     'Smart City' => 'Recognising connected, sustainable and people-centred smart city development.',
     'Digital Transformation' => 'Recognising more accessible digital services for residents and businesses.',
@@ -93,7 +94,7 @@ $galleryPhotos = $awardPhotos;
 @section('content')
 
 <main class="aw-page" data-sample-content="{{ $usingManagedAchievements ? 'false' : 'true' }}">
-<section class="portal-page-hero portal-image-hero portal-photo-hero aw-hero"><img class="portal-hero-photo" src="{{ asset('images/hero-achievement.jpg') }}?v={{ $achievementHeroVersion }}" alt="" fetchpriority="high"><div class="container"><div class="aw-hero-copy"><span class="aw-kicker">Recognition &amp; Progress</span><h1>Achievements &amp;<br><span>Awards</span></h1><p>Celebrating the milestones, recognition and achievements that reflect Iskandar Puteri’s journey towards becoming a smarter, more sustainable and innovative city.</p><a class="portal-hero-scroll" href="#page-content">Explore our achievements <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div><div class="aw-hero-art" aria-hidden="true"><img src="{{ asset('images/infrastructure-skyline.png') }}" alt=""><i class="fa-solid fa-trophy"></i></div></div></section>
+<section class="portal-page-hero portal-image-hero portal-photo-hero aw-hero"><img class="portal-hero-photo" src="{{ $achievementHeroImage }}" alt="" fetchpriority="high"><div class="container"><div class="aw-hero-copy"><span class="aw-kicker">Recognition &amp; Progress</span><h1>Achievements &amp;<br><span>Awards</span></h1><p>Celebrating the milestones, recognition and achievements that reflect Iskandar Puteri’s journey towards becoming a smarter, more sustainable and innovative city.</p><a class="portal-hero-scroll" href="#page-content">Explore our achievements <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div><div class="aw-hero-art" aria-hidden="true"><img src="{{ asset('images/infrastructure-skyline.png') }}" alt=""><i class="fa-solid fa-trophy"></i></div></div></section>
 <div class="container aw-body" id="page-content">
   <section class="aw-kpis" aria-label="{{ $usingManagedAchievements ? 'Achievement figures' : 'Sample achievement figures' }}">
     @foreach($kpis as [$icon,$number,$label])

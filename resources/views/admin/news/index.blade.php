@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'All News')
 @section('content')
+@include('admin.partials.page-header-image-form', ['pageKey' => 'news', 'pageLabel' => 'News'])
 <section class="admin-card admin-list">
     <div class="admin-list-heading"><div><h2>News Article</h2><p class="admin-intro">Manage the news and announcements on your public portal.</p></div><a class="admin-button" href="{{ route('admin.news.create') }}"><x-admin.icon name="plus" />Add News</a></div>
     <form class="admin-list-filters admin-portal-filters" method="GET" action="{{ route('admin.news.index') }}"><div class="admin-field"><label class="admin-visually-hidden" for="search">Search news</label><div class="admin-search"><x-admin.icon name="search" /><input type="search" id="search" name="search" value="{{ $search }}" maxlength="120" placeholder="Search by title"></div>@error('search')<p class="admin-field-error">{{ $message }}</p>@enderror</div><div class="admin-field"><label for="sort">Sort by date</label><select name="sort" id="sort"><option value="newest" @selected($sort==='newest')>Newest first</option><option value="oldest" @selected($sort==='oldest')>Oldest first</option></select></div><button class="admin-button is-soft" type="submit">Search</button><a class="admin-cancel" href="{{ route('admin.news.index') }}">Reset</a></form>

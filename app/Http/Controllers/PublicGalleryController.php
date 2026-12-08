@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GalleryAlbum;
+use App\Models\PortalPageSetting;
 
 class PublicGalleryController extends Controller
 {
@@ -13,6 +14,9 @@ class PublicGalleryController extends Controller
                 'date' => $album->album_date->toDateString(), 'location' => null, 'cover' => $album->cover_url,
                 'photos' => $album->images->map(fn ($image) => [$image->image_url, $image->caption ?? $album->title])->all(),
             ])->all();
-        return view('pages.gallery', compact('albums'));
+        return view('pages.gallery', [
+            'albums' => $albums,
+            'pageHeaderImageUrl' => PortalPageSetting::headerImageUrl('gallery'),
+        ]);
     }
 }

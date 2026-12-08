@@ -97,5 +97,63 @@
 .pm-preview-carousel .pm-preview-real-screen{box-sizing:border-box;width:220px;height:460px;padding:0;border:8px solid #071b34;border-radius:32px;overflow:hidden;display:block;background:#071b34;box-shadow:0 22px 42px #00152c35}
 .pm-preview-carousel .pm-preview-real-screen img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
 .pm-preview-carousel .pm-preview-slide.is-current .pm-preview-real-screen{box-shadow:0 32px 58px #00152c55,0 0 0 2px #5eead477,0 0 30px #5eead444}
+/* Reveal the payment confirmation only after the car finishes parking. */
+.pm-hero-art{--pm-park-duration:5.5s;--pm-park-delay:.4s}
+.pm-hero-art>.pm-payment-toast{opacity:0;visibility:hidden;transform:translateY(12px) scale(.96);animation:pm-payment-toast-in .45s calc(var(--pm-park-duration) + var(--pm-park-delay)) cubic-bezier(.2,.8,.2,1) both}
+@keyframes pm-payment-toast-in{0%{opacity:0;visibility:hidden;transform:translateY(12px) scale(.96)}1%{visibility:visible}100%{opacity:1;visibility:visible;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.pm-hero-art>.pm-payment-toast{animation:none;opacity:1;visibility:visible;transform:none}}
 @media(max-width:767px){.pm-preview-carousel{height:550px;min-height:550px;--pm-preview-offset:clamp(140px,32vw,195px)}.pm-preview-carousel .pm-preview-slide{top:20px}}
 @media(max-width:420px){.pm-preview-carousel{height:530px;min-height:530px;--pm-preview-offset:140px}.pm-preview-carousel .pm-preview-slide{width:220px}}
+.parkmax-page .pm-preview-stage{background:transparent;border-radius:0}
+.parkmax-page .pm-preview-stage::before{display:none}
+.parkmax-page .pm-preview-carousel .pm-preview-slide figcaption{color:var(--pm-ink)}
+
+/* Subtle holographic foil sweep, inspired by the supplied card video. */
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen{position:relative;isolation:isolate}
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen img{position:relative;z-index:0}
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen::after{content:"";position:absolute;z-index:1;inset:0;border-radius:23px;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 22%,rgba(91,231,255,.34) 36%,rgba(154,110,255,.36) 43%,rgba(255,224,142,.34) 49%,rgba(246,96,153,.32) 55%,rgba(65,221,206,.34) 62%,transparent 76%),linear-gradient(112deg,transparent 34%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.08) 52%,transparent 61%);background-size:260% 100%;background-position:160% 0}
+.parkmax-page .pm-preview-carousel .pm-preview-slide.is-current .pm-preview-real-screen::after{opacity:.94;animation:pm-preview-holo-sweep 4.8s cubic-bezier(.42,0,.58,1) infinite}
+@keyframes pm-preview-holo-sweep{0%{background-position:160% 0;opacity:.12}16%{opacity:.94}72%{opacity:.8}100%{background-position:-60% 0;opacity:.1}}
+@media(prefers-reduced-motion:reduce){.parkmax-page .pm-preview-carousel .pm-preview-slide.is-current .pm-preview-real-screen::after{animation:none;opacity:.24;background-position:center}}
+
+/* Keep the payment bubble by the parking bay, clear of the phone mockup. */
+.pm-hero-art>.pm-payment-toast{left:1%;right:auto;top:auto;bottom:94px;z-index:4;max-width:198px;gap:8px;padding:10px 12px;border:1px solid #dceaf3;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 10px 22px rgba(0,24,48,.28)}
+.pm-hero-art>.pm-payment-toast::after{content:"";position:absolute;right:18px;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #dceaf3;border-bottom:1px solid #dceaf3;transform:rotate(45deg)}
+.pm-hero-art>.pm-payment-toast i{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;background:#0a9d91;border-radius:9px}
+.pm-hero-art>.pm-payment-toast strong{font-size:11px;white-space:nowrap}
+.pm-hero-art>.pm-payment-toast small{font-size:10px;white-space:nowrap}
+@media(max-width:767px){.pm-hero-art>.pm-payment-toast{left:1%;bottom:78px;max-width:185px;padding:8px 10px}.pm-hero-art>.pm-payment-toast i{width:27px;height:27px;flex-basis:27px}}
+@media(max-width:420px){.pm-hero-art>.pm-payment-toast{left:0;bottom:75px;gap:7px;padding:7px 8px}.pm-hero-art>.pm-payment-toast strong{font-size:10px}.pm-hero-art>.pm-payment-toast small{font-size:9px}}
+
+/* Keep the App Preview screens clean, without the surrounding shadow or frame lines. */
+.parkmax-page .pm-preview-stage{border:0;outline:0;box-shadow:none}
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen{border:8px solid #071b34;background:#071b34;box-shadow:none;border-radius:32px}
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen img{border-radius:23px}
+.parkmax-page .pm-preview-carousel .pm-preview-slide.is-current .pm-preview-real-screen{box-shadow:none}
+.parkmax-page .pm-preview-carousel{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.parkmax-page .pm-preview-carousel .pm-preview-slide{cursor:grab}
+.parkmax-page .pm-preview-carousel.is-dragging,.parkmax-page .pm-preview-carousel.is-dragging .pm-preview-slide{cursor:grabbing}
+.parkmax-page .pm-preview-carousel .pm-preview-real-screen img{-webkit-user-drag:none;user-drag:none}
+
+/* ParkMax key features: editorial smart-city cards in navy and teal. */
+.parkmax-page .pm-key-features .pm-feature-card{position:relative;isolation:isolate;overflow:hidden;min-height:238px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid rgba(135,220,238,.32);background:linear-gradient(145deg,#102b50 0%,#10466e 62%,#087782 145%);box-shadow:0 16px 34px rgba(9,47,79,.16);color:#fff;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.parkmax-page .pm-key-features .pm-feature-card::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(rgba(204,244,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(204,244,255,.075) 1px,transparent 1px),radial-gradient(ellipse at 88% 78%,rgba(61,225,222,.22),transparent 46%);background-size:42px 42px,42px 42px,auto}
+.parkmax-page .pm-key-features .pm-feature-card::after{content:"";position:absolute;z-index:-1;right:8px;top:30px;width:105px;height:150px;pointer-events:none;background-image:radial-gradient(circle,rgba(158,236,245,.55) 1px,transparent 1.7px);background-size:9px 9px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);opacity:.3}
+.parkmax-page .pm-key-features .pm-feature-card>*{position:relative;z-index:1}
+.parkmax-page .pm-key-features .pm-feature-card .pm-icon{background:rgba(98,203,235,.18);border:1px solid rgba(173,238,246,.28);color:#9cf4ed;box-shadow:0 0 22px rgba(48,199,218,.18)}
+.parkmax-page .pm-key-features .pm-feature-card h3{font-size:18px;line-height:1.35;color:#fff;margin:17px 0 8px}
+.parkmax-page .pm-key-features .pm-feature-card p{font-size:14px;line-height:1.65;color:rgba(233,245,255,.82);margin:0}
+.parkmax-page .pm-key-features .pm-feature-card:hover{transform:translateY(-4px);border-color:rgba(103,233,229,.72);box-shadow:0 23px 42px rgba(9,47,79,.23),0 0 24px rgba(28,188,196,.12)}
+@media(max-width:767px){.parkmax-page .pm-key-features .pm-feature-card{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.parkmax-page .pm-key-features .pm-feature-card{transition:none}.parkmax-page .pm-key-features .pm-feature-card:hover{transform:none}}
+
+/* Objectives / Benefits cards: soft blue-to-white reward-card gradient. */
+.parkmax-page .pm-benefits .pm-card{position:relative;isolation:isolate;overflow:hidden;border-color:#d6e8f4;box-shadow:0 10px 26px rgba(20,72,112,.08);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.parkmax-page .pm-benefits .pm-card:nth-child(odd){background:linear-gradient(180deg,#dcefff 0%,#eef8ff 44%,#fff 100%)}
+.parkmax-page .pm-benefits .pm-card:nth-child(even){background:linear-gradient(180deg,#dcf6f4 0%,#effaf9 44%,#fff 100%)}
+.parkmax-page .pm-benefits .pm-card::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 86% 12%,rgba(47,169,205,.16),transparent 35%),linear-gradient(135deg,rgba(255,255,255,.34),transparent 48%)}
+.parkmax-page .pm-benefits .pm-card>*{position:relative;z-index:1}
+.parkmax-page .pm-benefits .pm-card .pm-icon{box-shadow:0 8px 18px rgba(12,114,175,.18)}
+.parkmax-page .pm-benefits .pm-card h3{color:#123c6b}
+.parkmax-page .pm-benefits .pm-card:hover{transform:translateY(-4px);border-color:#9cd9e5;box-shadow:0 18px 34px rgba(20,72,112,.14)}
+@media(prefers-reduced-motion:reduce){.parkmax-page .pm-benefits .pm-card{transition:none}.parkmax-page .pm-benefits .pm-card:hover{transform:none}}

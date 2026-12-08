@@ -64,7 +64,7 @@ $initiatives = [
             <div class="governance-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>{{ isset($workbookList) ? $workbookList['categories']->count() : 4 }}</strong> {{ isset($workbookList) ? 'ISO Categories' : 'Categories' }}</span></div>
             <div class="governance-stat"><i class="fa-solid fa-flag" aria-hidden="true"></i><span><strong>4</strong> Related Initiatives</span></div>
           </div>
-          <a class="portal-hero-scroll domain-hero-scroll" href="#related-governance">View Related Initiatives <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a class="portal-hero-scroll domain-hero-scroll" href="{{ route('initiatives') }}">Explore All Initiatives <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <div class="mobility-car-space" aria-hidden="true"></div>
         </div>
 
@@ -131,33 +131,6 @@ $initiatives = [
     </section>
     @endif
 
-    <section class="governance-related" id="related-governance" aria-labelledby="related-title">
-      <div class="section-heading"><span class="eyebrow">From planning to action</span>
-        <h2 id="related-title">Related Initiatives</h2>
-        <p>Explore initiatives supporting Smart Mobility.</p>
-      </div>
-      <div class="domain-initiatives">
-        @foreach($initiatives as $index => [$initiative, $initiativeIcon, $initiativeDescription, $context, $related])
-        <article class="domain-initiative" id="domain-initiative-{!! $index !!}">
-          <div class="domain-initiative-art art-{!! $index !!}" aria-hidden="true">
-            @if($index === 3)<img src="{{ asset('images/traffic.jpeg') }}" alt="" loading="lazy">@else<i class="fa-solid {!! $initiativeIcon !!}"></i><span>{!! ['Digital parking','Electric mobility','Active travel'][$index] !!}</span>@endif
-          </div>
-          <div class="domain-initiative-copy">
-            <div class="domain-initiative-title"><span class="governance-icon"><i class="fa-solid {!! $initiativeIcon !!}" aria-hidden="true"></i></span>
-              <h3>{!! htmlspecialchars($initiative) !!}</h3>
-            </div>
-            <p>{!! htmlspecialchars($initiativeDescription) !!}</p>
-            @if($index === 0)<a class="domain-initiative-link" href="{{ portal_url('parkmax.php') }}" aria-label="Explore ParkMax smart parking"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            @elseif($index === 3)<a class="domain-initiative-link" href="{{ portal_url('smart-infrastructure.php#related-governance') }}" aria-label="Explore the intelligent traffic light initiative"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            @else<details class="domain-initiative-more">
-              <summary>More about this initiative <span aria-hidden="true">→</span></summary>
-              <p>{!! htmlspecialchars($context) !!}</p>
-            </details>@endif
-          </div>
-        </article>
-        @endforeach
-      </div>
-    </section>
   </div>
 </main>
 <script>

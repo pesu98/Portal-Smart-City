@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\News;
 use App\Models\Achievement;
+use App\Models\PortalPageSetting;
 use App\Services\Workbook\IndicatorList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,17 @@ class PortalController extends Controller
         $data = $page === 'index'
             ? ['latestNews' => News::orderByDesc('news_date')->orderByDesc('id')->limit(4)->get()]
             : [];
+
+        if (in_array($page, ['initiatives', 'achievements'], true)) {
+            $data['pageHeaderImageUrl'] = PortalPageSetting::headerImageUrl($page);
+        }
+
+        if ($page === 'index' && config('initiative_catalog.source') === 'scip') {
+            $data['visibleInitiativeSlugs'] = app(\App\Services\InitiativeCatalog::class)
+                ->publicListing()
+                ->pluck('slug')
+                ->all();
+        }
 
         if ($page === 'achievements') {
             $data['achievementRecords'] = Achievement::query()

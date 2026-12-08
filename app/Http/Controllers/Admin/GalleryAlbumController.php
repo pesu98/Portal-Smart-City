@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\GalleryAlbumRequest;
 use App\Models\GalleryAlbum;
+use App\Models\PortalPageSetting;
 use App\Support\GalleryFiles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +24,12 @@ class GalleryAlbumController extends Controller
         if ($filters['year'] ?? null) $query->whereYear('album_date', $filters['year']);
         $albums = $query->orderByDesc('album_date')->paginate(6)->appends($filters);
         $years = GalleryAlbum::pluck('album_date')->map(fn ($date) => $date->format('Y'))->unique()->sortDesc()->values();
-        return view('admin.gallery.index', compact('albums', 'years', 'filters'));
+        return view('admin.gallery.index', [
+            'albums' => $albums,
+            'years' => $years,
+            'filters' => $filters,
+            'headerImageUrl' => PortalPageSetting::headerImageUrl('gallery'),
+        ]);
     }
 
     public function create() { return view('admin.gallery.form', ['album' => new GalleryAlbum, 'addingAlbum' => true]); }

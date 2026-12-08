@@ -10,34 +10,25 @@
     <div class="rating-hero-layout">
       <div>
         <div class="rating-hero-label"><span class="rating-level-mark" aria-hidden="true">{{ $level }}</span><span class="eyebrow">Level {{ $level }} · {{ $workbookAssessment['year'] }}</span></div>
-        <h2 id="level-{{ $level }}-rating-title">{{ $level === 1 ? 'Smart City' : 'Bandar Pintar' }}<br><span>{{ $level === 1 ? 'Early Adopter' : 'Membangun' }}</span></h2>
+        <h2 id="level-{{ $level }}-rating-title">{{ $rating['title'] }}</h2>
         <p class="rating-introduction">{{ $rating['description'] }}</p>
-        <p class="rating-note">@if($level === 1)This Level 1 assessment covers indicators 1–10. Level completion is portal-owner confirmed; measurement availability is shown separately.@elseLevel 2 displays indicators 11–35 only. Indicators 1–10 remain listed under Level 1. Level completion is portal-owner confirmed; measurement availability is shown separately.@endif</p>
+        <p class="rating-note">@if($level === 1)This Level 1 assessment covers indicators 1–10.@elseThis Level 2 page lists indicators 11–35; indicators 1–10 remain listed under Level 1.@endif Level completion is portal-owner confirmed; measurement availability is shown separately.</p>
         <nav class="rating-page-links" aria-label="On this page"><div>
           <a href="#level-{{ $level }}-criteria">Criteria &amp; evidence</a>
           <a href="#level-{{ $level }}-indicators">Indicators</a>
-          <a href="#level-{{ $level }}-progress">Measurement summary</a>
+          <a href="#level-{{ $level }}-progress">At a glance</a>
         </div></nav>
       </div>
       <aside class="rating-card rating-hero-summary" id="level-{{ $level }}-progress" aria-labelledby="level-{{ $level }}-progress-title">
         <div class="rating-summary-heading"><h3 id="level-{{ $level }}-progress-title">Level {{ $level }} at a glance</h3></div>
+        @php($measurementCoverage = $workbookAssessment['required'] > 0 ? round($workbookAssessment['measuredCount'] / $workbookAssessment['required'] * 100) : 0)
         <div class="rating-hero-metrics">
-          @if($level === 1)
-            @php($measurementCoverage = $workbookAssessment['required'] > 0 ? round($workbookAssessment['measuredCount'] / $workbookAssessment['required'] * 100) : 0)
-            <div class="rating-coverage-chart" role="img" aria-label="{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have published measurements for {{ $workbookAssessment['year'] }}">
-              <div class="rating-coverage-chart-heading"><span>Measurement availability</span><strong>{{ $workbookAssessment['year'] }}</strong></div>
-              <div class="rating-coverage-bar" aria-hidden="true"><span style="width: {{ $measurementCoverage }}%"></span></div>
-              <div class="rating-coverage-chart-labels"><span><i class="is-available"></i>Published measurements <strong>{{ $workbookAssessment['measuredCount'] }}</strong></span><span><i class="is-pending"></i>Not published <strong>{{ max(0, $workbookAssessment['required'] - $workbookAssessment['measuredCount']) }}</strong></span></div>
-              <p class="rating-note">{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have published measurements. Availability does not establish achievement.</p>
-            </div>
-          @else
-            <dl>
-              <div><dt>Required indicators</dt><dd>{{ $workbookAssessment['required'] }}</dd></div>
-              <div><dt>{{ $workbookAssessment['preview'] ? 'Workbook records available for review' : 'Published measurements available' }}</dt><dd>{{ $workbookAssessment['measuredCount'] }}</dd></div>
-              <div><dt>Evaluation year</dt><dd>{{ $workbookAssessment['year'] }}</dd></div>
-              <div><dt>Indicators with measured values</dt><dd>{{ $workbookAssessment['measuredCount'] }} <span>of {{ $workbookAssessment['required'] }}</span></dd></div>
-            </dl>
-          @endif
+          <div class="rating-coverage-chart" role="img" aria-label="{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have {{ $workbookAssessment['preview'] ? 'workbook measurements available for review' : 'published measurements' }} for {{ $workbookAssessment['year'] }}">
+            <div class="rating-coverage-chart-heading"><span>Measurement availability</span><strong>{{ $workbookAssessment['year'] }}</strong></div>
+            <div class="rating-coverage-bar" aria-hidden="true"><span style="width: {{ $measurementCoverage }}%"></span></div>
+            <div class="rating-coverage-chart-labels"><span><i class="is-available"></i>{{ $workbookAssessment['preview'] ? 'Measurements available for review' : 'Published measurements' }} <strong>{{ $workbookAssessment['measuredCount'] }}</strong></span><span><i class="is-pending"></i>{{ $workbookAssessment['preview'] ? 'Not available' : 'Not published' }} <strong>{{ max(0, $workbookAssessment['required'] - $workbookAssessment['measuredCount']) }}</strong></span></div>
+            <p class="rating-note">{{ $workbookAssessment['measuredCount'] }} of {{ $workbookAssessment['required'] }} required indicators have {{ $workbookAssessment['preview'] ? 'measurements available for review' : 'published measurements' }}. Availability does not establish achievement.</p>
+          </div>
         </div>
         @if($workbookAssessment['confirmedProgress'] !== null)
           <div class="rating-confirmed-progress" role="group" aria-label="Level {{ $level }} completion: {{ $workbookAssessment['confirmedProgress'] }} percent, {{ $rating['status'] }}">
@@ -47,7 +38,6 @@
           </div>
         @endif
         <a class="outline-button" href="#level-{{ $level }}-indicators">View indicators <span aria-hidden="true">&darr;</span></a>
-        @if($level !== 1)<p class="rating-note">Workbook measurements are shown separately from the portal-owner confirmed Level 2 achievement.</p>@endif
       </aside>
     </div>
   </div>

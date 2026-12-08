@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
+use App\Models\PortalPageSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -29,7 +30,12 @@ class AchievementController extends Controller
             ->orderBy('achievement_year', $sort === 'oldest' ? 'asc' : 'desc')->orderBy('id', $sort === 'oldest' ? 'asc' : 'desc')
             ->paginate(10)->withQueryString();
 
-        return view('admin.achievements.index', compact('achievements', 'search', 'sort'));
+        return view('admin.achievements.index', [
+            'achievements' => $achievements,
+            'search' => $search,
+            'sort' => $sort,
+            'headerImageUrl' => PortalPageSetting::headerImageUrl('achievements'),
+        ]);
     }
 
     public function create(): View

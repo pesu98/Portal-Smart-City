@@ -5,11 +5,12 @@ $activePage = 'gallery';
 $pageStyles = ['css/gallery.css'];
 $years = array_values(array_unique(array_filter(array_map(fn($album) => $album['date'] ? substr($album['date'], 0, 4) : null, $albums))));
 rsort($years);
+$featuredAlbum = $albums[0] ?? null;
 @endphp
 @section('content')
 
 <main class="gallery-page">
-    <section class="portal-page-hero portal-image-hero gallery-hero">
+    <section class="portal-page-hero portal-image-hero gallery-hero" @if($pageHeaderImageUrl) style="--portal-hero-image: url('{{ $pageHeaderImageUrl }}'); background: var(--portal-hero-overlay), var(--portal-hero-image); background-position: center; background-size: cover; background-repeat: no-repeat" @endif>
         <div class="container"><h1>Explore Our<br><span>Gallery</span></h1>
             <p>Explore images of city development, smart initiatives and a more connected Iskandar Puteri.</p><a class="portal-hero-scroll" href="#page-content">Explore photo albums <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
@@ -18,9 +19,18 @@ rsort($years);
         <form class="gallery-filters" hidden><label class="gallery-year"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span class="visually-hidden">Album year</span><select id="gallery-year">
                     <option value="all">All Years</option>@foreach($years as $year)<option value="{!! $year !!}">{!! $year !!}</option>@endforeach<option value="undated">Undated albums</option>
                 </select></label><label class="gallery-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Search albums</span><input id="gallery-search" type="search" placeholder="Search photos (event, location, keyword)"></label><button type="submit" class="gallery-primary">Search</button></form>
-        <p class="gallery-library-note">Photo albums from Smart City Iskandar Puteri.</p>
+        @if($featuredAlbum)
+            <section class="gallery-featured" aria-label="Featured gallery album">
+                <a class="gallery-album gallery-featured-card" id="album-{{ $featuredAlbum['id'] }}" @if(count($featuredAlbum['photos'])) href="{{ $featuredAlbum['photos'][0][0] }}" @else aria-disabled="true" @endif data-album="0" aria-label="Open {{ htmlspecialchars($featuredAlbum['title']) }} album, {{ count($featuredAlbum['photos']) }} images">
+                    <div class="gallery-featured-image"><img src="{{ $featuredAlbum['cover'] }}" alt="" fetchpriority="high"></div>
+                    <span class="gallery-album-count"><i class="fa-regular fa-images" aria-hidden="true"></i> {{ count($featuredAlbum['photos']) }} photos</span>
+                    <div class="gallery-featured-copy"><span class="gallery-featured-label">Featured album</span><time datetime="{{ $featuredAlbum['date'] }}">{{ \Carbon\Carbon::parse($featuredAlbum['date'])->format('j M Y') }}</time><h2>{{ $featuredAlbum['title'] }}</h2><span class="gallery-featured-link">View album <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+                </a>
+            </section>
+        @endif
         <div class="gallery-grid">
             @foreach($albums as $index => $album)
+                @if($index === 0) @continue @endif
                 <a class="gallery-album" id="album-{{ $album['id'] }}" @if(count($album['photos'])) href="{{ $album['photos'][0][0] }}" @else aria-disabled="true" @endif data-album="{!! $index !!}" aria-label="Open {!! htmlspecialchars($album['title']) !!} album, {!! count($album['photos']) !!} images"><img src="{{ $album['cover'] }}" alt="" loading="lazy">
                     <div><span>{{ \Carbon\Carbon::parse($album['date'])->format('j M Y') }}</span>
                         <h2>{!! htmlspecialchars($album['title']) !!}</h2>

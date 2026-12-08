@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\NewsRequest;
 use App\Models\News;
+use App\Models\PortalPageSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,7 +28,12 @@ class NewsController extends Controller
             ->orderBy('id', $sort === 'oldest' ? 'asc' : 'desc')
             ->paginate(10)->withQueryString();
 
-        return view('admin.news.index', compact('news', 'search', 'sort'));
+        return view('admin.news.index', [
+            'news' => $news,
+            'search' => $search,
+            'sort' => $sort,
+            'headerImageUrl' => PortalPageSetting::headerImageUrl('news'),
+        ]);
     }
 
     public function create(): View

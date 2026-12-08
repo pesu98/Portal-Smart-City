@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryImageController;
 use App\Http\Controllers\Admin\InitiativeController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\PortalPageSettingController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\PublicGalleryController;
@@ -78,8 +79,14 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureAdminSessionIsActive::
     Route::post('/session/activity', [SessionController::class, 'status'])->middleware('throttle:30,1')->name('session.activity');
     Route::get('/', [DashboardController::class, 'index'])->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+    Route::get('/page-headers', [PortalPageSettingController::class, 'index'])->name('page-headers.index');
+    Route::post('page-settings/{page}/header-image', [PortalPageSettingController::class, 'update'])
+        ->name('page-settings.header-image.update');
     Route::match(['post', 'put'], 'news/preview/{news?}', [NewsController::class, 'preview'])->whereNumber('news')->name('news.preview');
     Route::resource('news', NewsController::class)->except('show');
+    Route::get('initiatives/catalog/{slug}/edit', [InitiativeController::class, 'editCatalog'])->where('slug', '[a-z0-9-]+')->name('initiatives.catalog.edit');
+    Route::put('initiatives/catalog/{slug}', [InitiativeController::class, 'updateCatalog'])->where('slug', '[a-z0-9-]+')->name('initiatives.catalog.update');
+    Route::get('initiatives/{initiative}/preview', [InitiativesController::class, 'preview'])->whereNumber('initiative')->name('initiatives.preview');
     Route::resource('initiatives', InitiativeController::class)->except('show');
     Route::resource('achievements', AchievementController::class)->except('show');
     Route::resource('gallery', GalleryAlbumController::class)->parameters(['gallery' => 'album'])->except('show');

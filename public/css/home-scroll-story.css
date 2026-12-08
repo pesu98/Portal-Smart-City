@@ -98,15 +98,24 @@
 }
 
 .city-scroll-story.is-scroll-animated {
-    /* A short reveal runway instead of two extra screens of pinned scrolling. */
-    height: calc(100svh - var(--story-top, 80px) + var(--story-runway, 180px));
+    height: calc(100vh + var(--story-runway, 180vh));
 }
 
 .is-scroll-animated .city-story-stage {
     position: sticky;
-    top: var(--story-top, 80px);
-    height: calc(100svh - var(--story-top, 80px));
+    top: 0;
+    height: 100vh;
     min-height: 0;
+}
+
+@supports (height: 100svh) {
+    .city-scroll-story.is-scroll-animated {
+        height: calc(100svh + var(--story-runway, 180svh));
+    }
+
+    .is-scroll-animated .city-story-stage {
+        height: 100svh;
+    }
 }
 
 .is-scroll-animated .city-story-mask {
@@ -122,10 +131,12 @@
 }
 
 .is-scroll-animated .city-story-card {
+    opacity: var(--card-one-opacity, 0);
     transform: translateY(var(--card-one-rise, 130vh));
 }
 
 .is-scroll-animated .city-story-card:nth-child(2) {
+    opacity: var(--card-two-opacity, 0);
     transform: translateY(var(--card-two-rise, 130vh));
 }
 
@@ -154,6 +165,7 @@
         font-size: 22px;
     }
 }
+
 /* Fade outgoing homepage sections while the next section enters. */
 @media (prefers-reduced-motion: no-preference) {
     .has-js .home-page > section.reveal.is-visible,

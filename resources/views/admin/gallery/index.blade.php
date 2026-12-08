@@ -4,6 +4,7 @@
 @section('header-actions')<a class="admin-button" href="{{ route('admin.gallery.create') }}"><x-admin.icon name="plus" />Create New Album</a>@endsection
 @section('content')
 @include('admin.gallery.errors')
+@include('admin.partials.page-header-image-form', ['pageKey' => 'gallery', 'pageLabel' => 'Gallery'])
 @if(request()->boolean('upload'))
 <div class="admin-notice is-success" role="status"><x-admin.icon name="upload" /><div>Choose an album below, then select <strong>Manage Images</strong> to upload photos. You can also <a href="{{ route('admin.gallery.create') }}">create a new album</a>.</div></div>
 @endif

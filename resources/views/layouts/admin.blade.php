@@ -25,6 +25,7 @@
     <nav class="admin-nav">
         <p class="admin-nav-label">CONTENT MANAGEMENT</p>
         <a href="{{ route('admin.home') }}" @class(['admin-nav-link', 'admin-dashboard-link', 'is-active' => request()->routeIs('admin.home')]) @if(request()->routeIs('admin.home')) aria-current="page" @endif><x-admin.icon name="grid" />Dashboard</a>
+        <a href="{{ route('admin.page-headers.index') }}" @class(['admin-nav-link', 'is-active' => request()->routeIs('admin.page-headers.*')]) @if(request()->routeIs('admin.page-headers.*')) aria-current="page" @endif><x-admin.icon name="image" />Manage Headers</a>
         <details class="admin-nav-group {{ request()->routeIs('admin.news.*') ? 'has-child-current' : '' }}" @if(request()->routeIs('admin.news.*')) open @endif>
         <summary class="admin-nav-link"><x-admin.icon name="news" />News<x-admin.icon name="chevron" /></summary>
         <div class="admin-subnav">
@@ -69,14 +70,14 @@
             <div class="admin-header-copy">
                 <p class="admin-header-eyebrow">SMART CITY ISKANDAR PUTERI &middot; PORTAL ADMIN</p>
                 <h1>@yield('title', 'All News')</h1>
-                <p class="admin-header-description">@yield('header-description', request()->routeIs('admin.achievements.*') ? 'Manage achievements and awards shown on the public portal.' : (request()->routeIs('admin.gallery.*') ? 'Organise the albums and images shared on your public portal.' : (request()->routeIs('admin.initiatives.*') ? 'Manage initiatives and their public detail pages.' : 'Manage the news and updates shared on your public portal.')))</p>
+                <p class="admin-header-description">@yield('header-description', request()->routeIs('admin.achievements.*') ? 'Manage achievements and awards shown on the public portal.' : (request()->routeIs('admin.gallery.*') ? 'Organise the albums and images shared on your public portal.' : (request()->routeIs('admin.initiatives.*') ? 'Manage initiatives and their public detail pages.' : (request()->routeIs('admin.page-headers.*') ? 'Choose background images for public portal page headers.' : 'Manage the news and updates shared on your public portal.'))))</p>
                 @yield('header-subtitle')
             </div>
         </div>
         @auth<div class="admin-account">@yield('header-actions')<div class="admin-profile"><span class="admin-avatar"><x-admin.icon name="user" /></span><span><strong>{{ auth()->user()->name }}</strong><small>Portal Administrator</small></span></div></div>@endauth
     </header>
     <main id="admin-content" class="admin-content">
-        <nav class="admin-breadcrumb" aria-label="Breadcrumb">@if(request()->routeIs('admin.home'))<span>Admin</span><span>/</span><strong>Dashboard</strong>@else<span>Admin</span><span>/</span><a href="{{ request()->routeIs('admin.achievements.*') ? route('admin.achievements.index') : (request()->routeIs('admin.gallery.*') ? route('admin.gallery.index') : (request()->routeIs('admin.initiatives.*') ? route('admin.initiatives.index') : route('admin.news.index'))) }}">{{ request()->routeIs('admin.achievements.*') ? 'Achievements & Awards' : (request()->routeIs('admin.gallery.*') ? 'Gallery' : (request()->routeIs('admin.initiatives.*') ? 'Initiatives' : 'News')) }}</a><span>/</span><strong>@yield('title', 'All News')</strong>@endif</nav>
+        <nav class="admin-breadcrumb" aria-label="Breadcrumb">@if(request()->routeIs('admin.home'))<span>Admin</span><span>/</span><strong>Dashboard</strong>@elseif(request()->routeIs('admin.page-headers.*'))<span>Admin</span><span>/</span><strong>Manage Headers</strong>@else<span>Admin</span><span>/</span><a href="{{ request()->routeIs('admin.achievements.*') ? route('admin.achievements.index') : (request()->routeIs('admin.gallery.*') ? route('admin.gallery.index') : (request()->routeIs('admin.initiatives.*') ? route('admin.initiatives.index') : route('admin.news.index'))) }}">{{ request()->routeIs('admin.achievements.*') ? 'Achievements & Awards' : (request()->routeIs('admin.gallery.*') ? 'Gallery' : (request()->routeIs('admin.initiatives.*') ? 'Initiatives' : 'News')) }}</a><span>/</span><strong>@yield('title', 'All News')</strong>@endif</nav>
         @if(session('success'))<div class="admin-notice is-success" role="status"><x-admin.icon name="check" />{{ session('success') }}</div>@endif
         @yield('content')
         <footer class="admin-workspace-footer"><span>&copy; {{ now()->year }} Bandar Pintar Iskandar Puteri</span><span>Portal Content Management</span></footer>
