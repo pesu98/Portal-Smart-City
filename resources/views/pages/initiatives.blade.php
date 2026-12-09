@@ -46,7 +46,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
         @if($scipMode)
         <section class="il-featured" aria-labelledby="featured-initiative"><span class="il-eyebrow">Featured initiative</span>
             <div class="il-feature-card">
-                <div class="il-art mobility"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></div>
+                <div class="il-art mobility il-art-cover"><img class="il-art-cover-image" src="{{ $featuredInitiativeCoverImageUrl ?? asset('images/park.jpg') }}" alt="" loading="lazy"><span class="il-art-cover-shade" aria-hidden="true"></span><i class="fa-solid fa-square-parking" aria-hidden="true"></i></div>
                 <div class="il-feature-copy">
                     <div class="il-tags"><span class="il-domain-badge domain-mobility">Smart Mobility</span><span>Ongoing</span><span class="il-feature-tag">Featured</span></div>
                     <h2 id="featured-initiative">ParkMax@MBIP Smart Parking</h2>
@@ -58,7 +58,7 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
         @elseif(!$workbookMode || $featuredSystem)
         <section class="il-featured" aria-labelledby="featured-initiative"><span class="il-eyebrow">Featured initiative</span>
             <div class="il-feature-card">
-                <div class="il-art mobility"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></div>
+                <div class="il-art mobility il-art-cover"><img class="il-art-cover-image" src="{{ $featuredInitiativeCoverImageUrl ?? asset('images/park.jpg') }}" alt="" loading="lazy"><span class="il-art-cover-shade" aria-hidden="true"></span><i class="fa-solid fa-square-parking" aria-hidden="true"></i></div>
                 <div class="il-feature-copy">
                     <div class="il-tags"><span class="il-domain-badge domain-mobility">Smart Mobility</span><span>{{ $workbookMode ? ucfirst($featuredSystem['status']) : 'Ongoing' }}</span><span class="il-feature-tag">Featured</span></div>
                     <h2 id="featured-initiative">{{ $workbookMode ? $featuredSystem['name'] : 'ParkMax@MBIP Smart Parking' }}</h2>
@@ -92,7 +92,10 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
                       @php($domainSlug = $categoryDomains[$item['kategori_kod']])
                       @php($detail = $item['paparan'] === 'butiran_penuh')
                       <article class="il-card" data-id="{{ $item['id'] }}" data-domain="{{ $domainSlug }}" data-year="{{ $item['tahun_siap'] ?: 'unknown' }}" data-status="{{ $statusFilter }}" data-featured="false" data-name="{{ $item['nama'] }}">
-                        <div class="il-art {{ $domainSlug }}"><i class="fa-solid fa-{{ ['SG'=>'building-columns','SE'=>'chart-line','SP'=>'users','SL'=>'heart','SM'=>'route','SEnv'=>'leaf','SD'=>'network-wired'][$item['kategori_kod']] }}" aria-hidden="true"></i></div>
+                        <div class="il-art {{ $domainSlug }}{{ !empty($item['cover_image_url']) ? ' il-art-cover' : '' }}">
+                            @if(!empty($item['cover_image_url']))<img class="il-art-cover-image" src="{{ $item['cover_image_url'] }}" alt="" loading="lazy"><span class="il-art-cover-shade" aria-hidden="true"></span>@endif
+                            <i class="fa-solid fa-{{ ['SG'=>'building-columns','SE'=>'chart-line','SP'=>'users','SL'=>'heart','SM'=>'route','SEnv'=>'leaf','SD'=>'network-wired'][$item['kategori_kod']] }}" aria-hidden="true"></i>
+                        </div>
                         <div class="il-card-body">
                           <div class="il-tags"><span class="il-domain-badge domain-{{ $domainSlug }}">{{ $item['kategori'] }}</span><span>{{ $item['fasa'] }}</span><span class="initiative-status status-{{ $item['status_kod'] }}">{{ $item['status'] }}</span></div>
                           <h3>{{ $item['nama'] }}</h3>
@@ -107,7 +110,10 @@ $domains = ['governance' => 'Smart Governance', 'economy' => 'Smart Economy', 'l
                 @foreach($initiatives as $index => [$name, $domain, $icon, $description])
                     @php($parkmax = $index === 5)
                     <article class="il-card" data-domain="{!! $domain !!}" data-year="{!! $parkmax ? '2024' : 'unknown' !!}" data-status="{!! $parkmax ? 'ongoing' : 'unknown' !!}" data-featured="{!! $parkmax ? 'true' : 'false' !!}" data-name="{!! htmlspecialchars($name, ENT_QUOTES) !!}">
-                        <div class="il-art {!! $domain !!}"><i class="fa-solid fa-{!! $icon !!}" aria-hidden="true"></i></div>
+                        <div class="il-art {!! $domain !!}{{ $parkmax ? ' il-art-cover' : '' }}">
+                            @if($parkmax)<img class="il-art-cover-image" src="{{ $featuredInitiativeCoverImageUrl ?? asset('images/park.jpg') }}" alt="" loading="lazy"><span class="il-art-cover-shade" aria-hidden="true"></span>@endif
+                            <i class="fa-solid fa-{!! $icon !!}" aria-hidden="true"></i>
+                        </div>
                         <div class="il-card-body">
                             <div class="il-tags"><span class="il-domain-badge domain-{!! $domain !!}">{!! $domains[$domain] !!}</span>@if($parkmax)<span>Ongoing</span><span class="il-feature-tag">Featured</span>@endif</div>
                             <h3>{!! htmlspecialchars($name) !!}</h3>

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\News;
 use App\Models\Achievement;
 use App\Models\PortalPageSetting;
+use App\Services\InitiativeCatalog;
+use App\Services\PortalPageHeader;
 use App\Services\Workbook\IndicatorList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,13 +49,28 @@ class PortalController extends Controller
 
         if ($page === 'initiatives' && config('initiative_catalog.source') === 'workbook'
             && config('workbook.sources.initiatives') === 'workbook') {
-            $data['workbookInitiatives'] = app(\App\Services\Workbook\InitiativeList::class)->records();
+            $headers = app(PortalPageHeader::class);
+            $data['featuredInitiativeCoverImageUrl'] = $headers->parkMaxCoverImageUrl();
+            $data['workbookInitiatives'] = app(\App\Services\Workbook\InitiativeList::class)->records()
+                ->map(function (array $initiative) use ($headers) {
+                    $initiative['cover_image_url'] = ! empty($initiative['parkmax'])
+                        ? $headers->parkMaxCoverImageUrl()
+                        : null;
+
+                    return $initiative;
+                });
         }
 
         if ($page === 'initiatives' && config('initiative_catalog.source') === 'scip') {
             $data['scipMode'] = true;
-            $catalog = app(\App\Services\InitiativeCatalog::class);
-            $data['scipInitiatives'] = $catalog->publicListing();
+            $catalog = app(InitiativeCatalog::class);
+            $headers = app(PortalPageHeader::class);
+            $data['featuredInitiativeCoverImageUrl'] = $headers->parkMaxCoverImageUrl();
+            $data['scipInitiatives'] = $catalog->publicListing()->map(function (array $initiative) use ($headers) {
+                $initiative['cover_image_url'] = $headers->initiativeCoverImageUrl($initiative);
+
+                return $initiative;
+            });
             $data['scipCategories'] = $catalog->categories();
             $data['initiativeSummary'] = $catalog->summary();
         }

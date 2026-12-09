@@ -18,3 +18,30 @@
     background: linear-gradient(90deg, #052941ed, #05294170 65%, #05294120), url('../images/iniatives-hero.png') center / cover no-repeat;
 }
 .initiatives-page .il-hero::before { display: none; }
+
+/* Use each initiative detail page's header/cover image in its listing artwork. */
+.initiatives-page .il-art-cover-image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.initiatives-page .il-art-cover-shade {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(5, 41, 65, .08), rgba(5, 41, 65, .28));
+    pointer-events: none;
+}
+.initiatives-page .il-art-cover::before {
+    z-index: 2;
+}
+.initiatives-page .il-art-cover::after {
+    display: none;
+}
+.initiatives-page .il-art-cover > i {
+    display: none;
+}

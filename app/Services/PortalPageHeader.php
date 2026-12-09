@@ -67,6 +67,49 @@ class PortalPageHeader
         return $pages;
     }
 
+    /** Resolve the image already used by an initiative detail page for listing covers. */
+    public function initiativeCoverImageUrl(array $initiative): ?string
+    {
+        $initiativeId = (string) ($initiative['id'] ?? '');
+        if ($initiativeId !== '') {
+            $pageImage = PortalPageSetting::headerImageUrl($this->initiativePageKey($initiativeId));
+            if ($pageImage) {
+                return $pageImage;
+            }
+        }
+
+        $path = $initiative['header_image'] ?? data_get($initiative, 'images.0.path');
+
+        if (! $path && ! empty($initiative['gambar_bukti']) && $initiativeId !== '') {
+            foreach (array_keys($initiative['gambar_bukti']) as $index) {
+                $candidate = 'images/inisiatif/'.$initiativeId.'-'.($index + 1).'.jpg';
+                if (is_file(public_path($candidate))) {
+                    $path = $candidate;
+                    break;
+                }
+            }
+        }
+
+        if (! filled($path)) {
+            $pageDefault = [
+                'SG1' => 'images/ipcc.jpg',
+                'SG2' => 'images/onemap.jpg',
+            ][$initiativeId] ?? 'images/park.jpg';
+
+            return is_file(public_path($pageDefault)) ? asset($pageDefault) : null;
+        }
+
+        return str_starts_with($path, 'http://') || str_starts_with($path, 'https://')
+            ? $path
+            : asset($path);
+    }
+
+    /** ParkMax is a dedicated portal page and uses the same managed/default hero image. */
+    public function parkMaxCoverImageUrl(): string
+    {
+        return PortalPageSetting::headerImageUrl('parkmax') ?? asset('images/park.jpg');
+    }
+
     public function imageFor(Request $request): ?string
     {
         $routeName = $request->route()?->getName();

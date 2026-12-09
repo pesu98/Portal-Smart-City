@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="{{ asset('css/filters.css?v=' . (filemtime(public_path('css/filters.css')))) }}">
   <link rel="stylesheet" href="{{ asset('css/portal-dark.css?v=' . filemtime(public_path('css/portal-dark.css'))) }}">
   <link rel="stylesheet" href="{{ asset('css/navbar-search.css?v=' . filemtime(public_path('css/navbar-search.css'))) }}">
+  <link rel="stylesheet" href="{{ asset('css/responsive.css?v=' . filemtime(public_path('css/responsive.css'))) }}">
   @if($managedPageHeaderImageUrl ?? false)
     <style>
       body[data-managed-header-image] :is(main section.portal-page-hero, main .indicator-domain-hero, main .pm-hero, main .its-hero) {

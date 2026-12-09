@@ -15,12 +15,14 @@
     <link rel="stylesheet" href="{{ asset('css/filters.css?v='.filemtime(public_path('css/filters.css'))) }}">
     <link rel="stylesheet" href="{{ asset('css/admin-filters.css?v='.filemtime(public_path('css/admin-filters.css'))) }}">
     <link rel="stylesheet" href="{{ asset('css/admin-session.css?v='.filemtime(public_path('css/admin-session.css'))) }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-responsive.css?v='.filemtime(public_path('css/admin-responsive.css'))) }}">
     <script src="{{ asset('js/filter-dropdowns.js?v='.filemtime(public_path('js/filter-dropdowns.js'))) }}" defer></script>
+    <script src="{{ asset('js/admin-sidebar.js?v='.filemtime(public_path('js/admin-sidebar.js'))) }}" defer></script>
     @stack('scripts')
 </head>
 <body class="admin-body">
 <a class="admin-skip" href="#admin-content">Skip to content</a>
-<aside class="admin-sidebar" aria-label="Admin navigation">
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation" aria-hidden="false">
     <a class="admin-brand" href="{{ route('admin.home') }}"><span class="admin-brand-icon"><img src="{{ asset('images/smartcitylogo.png') }}" alt=""></span><span>Smart City<strong>Iskandar Puteri</strong><small>ADMIN PORTAL</small></span></a>
     <nav class="admin-nav">
         <p class="admin-nav-label">CONTENT MANAGEMENT</p>
@@ -63,8 +65,10 @@
         @auth<form action="{{ route('admin.logout') }}" method="POST">@csrf<button class="admin-nav-link admin-logout" type="submit"><x-admin.icon name="logout" />Logout</button></form>@endauth
     </div>
 </aside>
+<button class="admin-sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
 <div class="admin-workspace">
     <header class="admin-header">
+        <button class="admin-menu-toggle" id="admin-menu-toggle" type="button" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open admin navigation"><span></span><span></span><span></span></button>
         <div class="admin-header-identity">
             <img class="admin-header-crest" src="{{ asset('images/logo2.png') }}" alt="Majlis Bandaraya Iskandar Puteri">
             <div class="admin-header-copy">
