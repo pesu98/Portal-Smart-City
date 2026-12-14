@@ -326,6 +326,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <script src="{{ asset('js/navigation-dropdowns.js?v=' . (filemtime(public_path('js/navigation-dropdowns.js')))) }}" defer></script>
 <script src="{{ asset('js/navbar-search.js?v=' . filemtime(public_path('js/navbar-search.js'))) }}" defer></script>
+<script src="{{ asset('js/portal-language.js?v=' . filemtime(public_path('js/portal-language.js'))) }}" data-glossary-url="{{ asset('data/portal-glossary.json?v=' . filemtime(public_path('data/portal-glossary.json'))) }}" data-copy-url="{{ asset('data/portal-copy-translations.json?v=' . filemtime(public_path('data/portal-copy-translations.json'))) }}" defer></script>
 <script src="{{ asset('js/page-heroes.js?v=' . (filemtime(public_path('js/page-heroes.js')))) }}" defer></script>
 <script src="{{ asset('js/filters.js?v=' . (filemtime(public_path('js/filters.js')))) }}" defer></script>
 <script src="{{ asset('js/filter-dropdowns.js?v=' . (filemtime(public_path('js/filter-dropdowns.js')))) }}" defer></script>

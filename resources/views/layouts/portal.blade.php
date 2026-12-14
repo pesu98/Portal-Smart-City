@@ -11,6 +11,16 @@
     } catch (_) {
       document.documentElement.dataset.bsTheme = 'light';
     }
+    (() => {
+      let requested = new URLSearchParams(window.location.search).get('lang');
+      try {
+        if (requested !== 'bm' && requested !== 'en') requested = localStorage.getItem('portal-language');
+      } catch (_) {}
+      const language = requested === 'bm' ? 'bm' : 'en';
+      document.documentElement.dataset.portalLanguage = language;
+      document.documentElement.lang = language === 'bm' ? 'ms' : 'en';
+      try { localStorage.setItem('portal-language', language); } catch (_) {}
+    })();
   </script>
   <meta name="description" content="Bandar Pintar Iskandar Puteri smart city portal">
   <title>{!! htmlspecialchars($pageTitle ?? 'Bandar Pintar Iskandar Puteri', ENT_QUOTES, 'UTF-8') !!}</title>

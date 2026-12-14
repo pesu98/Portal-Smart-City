@@ -42,9 +42,9 @@
           <div class="nav-actions">
             <button class="search-icon nav-icon-button" type="button" id="portal-search-trigger" aria-controls="navbar-search" aria-expanded="false" aria-label="Open search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             <div class="language-switch" role="group" aria-label="Language">
-              <a href="?lang=bm" lang="ms" aria-label="Bahasa Melayu">BM</a>
+              <a href="{{ request()->fullUrlWithQuery(['lang' => 'bm']) }}" data-portal-language="bm" lang="ms" aria-label="Bahasa Melayu">BM</a>
               <span aria-hidden="true">|</span>
-              <a href="?lang=en" lang="en" aria-label="English">EN</a>
+              <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" data-portal-language="en" lang="en" aria-label="English">EN</a>
             </div>
             <button class="nav-icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
             <a class="nav-icon-button account-link" href="{{ route('login') }}" aria-label="Portal Admin Login" title="Portal Admin Login"><i class="fa-regular fa-user" aria-hidden="true"></i></a>

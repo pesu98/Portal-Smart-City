@@ -1,0 +1,1437 @@
+[
+  {
+    "category": "Navigasi",
+    "en": "Home",
+    "ms": "Laman Utama"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Ratings",
+    "ms": "Penilaian"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Ratings Overview",
+    "ms": "Ringkasan Penilaian"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Domains / Indicators",
+    "ms": "Domain / Indikator"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Dashboard",
+    "ms": "Papan Pemuka"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Initiatives",
+    "ms": "Inisiatif"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Media",
+    "ms": "Media"
+  },
+  {
+    "category": "Navigasi",
+    "en": "News",
+    "ms": "Berita"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Gallery",
+    "ms": "Galeri"
+  },
+  {
+    "category": "Navigasi",
+    "en": "About",
+    "ms": "Tentang"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Governance",
+    "ms": "Tadbir Urus"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Journey",
+    "ms": "Perjalanan"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Achievements",
+    "ms": "Pencapaian"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Awards",
+    "ms": "Anugerah"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Contact Us",
+    "ms": "Hubungi Kami"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Quick Links",
+    "ms": "Pautan Pantas"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Privacy Policy",
+    "ms": "Dasar Privasi"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Terms of Use",
+    "ms": "Terma Penggunaan"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Site Map",
+    "ms": "Peta Laman"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Search",
+    "ms": "Cari"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Search the portal",
+    "ms": "Cari dalam portal"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Language",
+    "ms": "Bahasa"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Explore",
+    "ms": "Terokai"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Learn More",
+    "ms": "Ketahui Selanjutnya"
+  },
+  {
+    "category": "Navigasi",
+    "en": "View All News",
+    "ms": "Lihat Semua Berita"
+  },
+  {
+    "category": "Navigasi",
+    "en": "Back to top",
+    "ms": "Kembali ke atas"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City",
+    "ms": "Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City Domains",
+    "ms": "Domain Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City Initiatives",
+    "ms": "Inisiatif Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City Journey",
+    "ms": "Perjalanan Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City Blueprint",
+    "ms": "Pelan Induk Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Smart City Rating Programme",
+    "ms": "Program Penarafan Bandar Pintar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Quality of Life",
+    "ms": "Kualiti Hidup"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Public Services",
+    "ms": "Perkhidmatan Awam"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Urban Sustainability",
+    "ms": "Kemampanan Bandar"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Sustainable Development",
+    "ms": "Pembangunan Mampan"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Innovation",
+    "ms": "Inovasi"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Technology",
+    "ms": "Teknologi"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Data",
+    "ms": "Data"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Connected City",
+    "ms": "Bandar Terhubung"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Community",
+    "ms": "Komuniti"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Liveable City",
+    "ms": "Bandar Sejahtera"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Strategic Partners",
+    "ms": "Rakan Strategik"
+  },
+  {
+    "category": "Bandar Pintar",
+    "en": "Partnership",
+    "ms": "Kerjasama"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Governance",
+    "ms": "Tadbir Urus Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Economy",
+    "ms": "Ekonomi Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Living",
+    "ms": "Kehidupan Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart People",
+    "ms": "Masyarakat Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Mobility",
+    "ms": "Mobiliti Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Environment",
+    "ms": "Persekitaran Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Smart Infrastructure",
+    "ms": "Infrastruktur Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Digital Government",
+    "ms": "Kerajaan Digital"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Open Data",
+    "ms": "Data Terbuka"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Transparency",
+    "ms": "Ketelusan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Community Participation",
+    "ms": "Penyertaan Komuniti"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Digital Economy",
+    "ms": "Ekonomi Digital"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Business & Entrepreneurship",
+    "ms": "Perniagaan & Keusahawanan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Innovation & Knowledge Economy",
+    "ms": "Ekonomi Inovasi & Pengetahuan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Building Efficiency",
+    "ms": "Kecekapan Bangunan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Community Well-being",
+    "ms": "Kesejahteraan Komuniti"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Digital Literacy",
+    "ms": "Celik Digital"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Inclusive Community Engagement",
+    "ms": "Pelibatan Komuniti Inklusif"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Connected Transport",
+    "ms": "Pengangkutan Terhubung"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Sustainable Travel",
+    "ms": "Perjalanan Mampan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Green Spaces",
+    "ms": "Kawasan Hijau"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Biodiversity",
+    "ms": "Kepelbagaian Biologi"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Waste Management",
+    "ms": "Pengurusan Sisa"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Recycling",
+    "ms": "Kitar Semula"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Clean Energy",
+    "ms": "Tenaga Bersih"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Environmental Monitoring",
+    "ms": "Pemantauan Alam Sekitar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Digital Connectivity",
+    "ms": "Ketersambungan Digital"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Intelligent Urban Infrastructure",
+    "ms": "Infrastruktur Bandar Pintar"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Asset Management",
+    "ms": "Pengurusan Aset"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Integrated City Systems",
+    "ms": "Sistem Bandar Bersepadu"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Health",
+    "ms": "Kesihatan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Housing",
+    "ms": "Perumahan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Recreation",
+    "ms": "Rekreasi"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Safety",
+    "ms": "Keselamatan"
+  },
+  {
+    "category": "Domain Bandar Pintar",
+    "en": "Sports & Recreation",
+    "ms": "Sukan & Rekreasi"
+  },
+  {
+    "category": "Indikator - Ekonomi",
+    "en": "Open Data City Services",
+    "ms": "Perkhidmatan Bandar dengan Data Terbuka"
+  },
+  {
+    "category": "Indikator - Ekonomi",
+    "en": "ICT Workforce",
+    "ms": "Tenaga Kerja ICT"
+  },
+  {
+    "category": "Indikator - Ekonomi",
+    "en": "New Business Growth",
+    "ms": "Pertumbuhan Perniagaan Baharu"
+  },
+  {
+    "category": "Indikator - Ekonomi",
+    "en": "Education & R&D Workforce",
+    "ms": "Tenaga Kerja Pendidikan & Penyelidikan dan Pembangunan"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Online Municipal Services",
+    "ms": "Perkhidmatan Perbandaran Dalam Talian"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Digital Planning Submission",
+    "ms": "Penyerahan Permohonan Perancangan Digital"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Digital Records Management",
+    "ms": "Pengurusan Rekod Digital"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "One Map MBIP",
+    "ms": "Peta Bersepadu MBIP"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Urban Data Integration",
+    "ms": "Penyepaduan Data Bandar"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Smart City Data Availability",
+    "ms": "Ketersediaan Data Bandar Pintar"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Integrated City Monitoring",
+    "ms": "Pemantauan Bandar Bersepadu"
+  },
+  {
+    "category": "Indikator - Tadbir Urus",
+    "en": "Citizen Digital Engagement",
+    "ms": "Pelibatan Digital Warga"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Green Space Coverage",
+    "ms": "Liputan Kawasan Hijau"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Urban Tree Inventory",
+    "ms": "Inventori Pokok Bandar"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Smart Green Space Management",
+    "ms": "Pengurusan Pintar Kawasan Hijau"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Recycling Participation",
+    "ms": "Penyertaan Kitar Semula"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Used Cooking Oil Recycling",
+    "ms": "Kitar Semula Minyak Masak Terpakai"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Recycling Facility Accessibility",
+    "ms": "Kebolehcapaian Kemudahan Kitar Semula"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Environmental Quality Monitoring",
+    "ms": "Pemantauan Kualiti Alam Sekitar"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Community Garden Participation",
+    "ms": "Penyertaan dalam Kebun Komuniti"
+  },
+  {
+    "category": "Indikator - Persekitaran",
+    "en": "Urban Food Production",
+    "ms": "Pengeluaran Makanan Bandar"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Broadband Connectivity Coverage",
+    "ms": "Liputan Ketersambungan Jalur Lebar"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Public Internet Accessibility",
+    "ms": "Kebolehcapaian Internet Awam"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Digital Network Infrastructure",
+    "ms": "Infrastruktur Rangkaian Digital"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Intelligent Traffic Light System",
+    "ms": "Sistem Lampu Isyarat Pintar"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Smart Street Lighting",
+    "ms": "Pencahayaan Jalan Pintar"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Smart Infrastructure Monitoring",
+    "ms": "Pemantauan Infrastruktur Pintar"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Digital Asset Inventory",
+    "ms": "Inventori Aset Digital"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Infrastructure Asset Monitoring",
+    "ms": "Pemantauan Aset Infrastruktur"
+  },
+  {
+    "category": "Indikator - Infrastruktur",
+    "en": "Integrated City Data Systems",
+    "ms": "Sistem Data Bandar Bersepadu"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Online Unified Health File",
+    "ms": "Fail Kesihatan Bersepadu Dalam Talian"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Medical Appointment",
+    "ms": "Temu Janji Perubatan"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Real-time Air & Water Alert",
+    "ms": "Amaran Kualiti Udara & Air Masa Nyata"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Smart Electric Meter",
+    "ms": "Meter Elektrik Pintar"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Smart Water Meter",
+    "ms": "Meter Air Pintar"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Online Booking",
+    "ms": "Tempahan Dalam Talian"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Digital Surveillance / CCTV",
+    "ms": "Pengawasan Digital / CCTV"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Volunteer Smartphone Patrol",
+    "ms": "Rondaan Sukarelawan melalui Telefon Pintar"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Fire Safety",
+    "ms": "Keselamatan Kebakaran"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Fire & Rescue Response",
+    "ms": "Tindak Balas Kebakaran & Penyelamatan"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Crime Index",
+    "ms": "Indeks Jenayah"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Online Sports/Recreation Booking",
+    "ms": "Tempahan Sukan/Rekreasi Dalam Talian"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Digitalised Cultural Records",
+    "ms": "Rekod Kebudayaan Didigitalkan"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "E-Books",
+    "ms": "Buku Elektronik"
+  },
+  {
+    "category": "Indikator - Kehidupan",
+    "en": "Active Library Users",
+    "ms": "Pengguna Aktif Perpustakaan"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Digital Parking Payment",
+    "ms": "Pembayaran Parkir Digital"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Smart Parking Accessibility",
+    "ms": "Kebolehcapaian Parkir Pintar"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "EV Charging Infrastructure",
+    "ms": "Infrastruktur Pengecasan Kenderaan Elektrik"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "EV Parking Facilities",
+    "ms": "Kemudahan Parkir Kenderaan Elektrik"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Cycling Lane Infrastructure",
+    "ms": "Infrastruktur Lorong Basikal"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Bicycle Lane Lighting",
+    "ms": "Pencahayaan Lorong Basikal"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Solar-Powered Road Signage",
+    "ms": "Papan Tanda Jalan Berkuasa Solar"
+  },
+  {
+    "category": "Indikator - Mobiliti",
+    "en": "Integrated Traffic Monitoring",
+    "ms": "Pemantauan Trafik Bersepadu"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Digital Literacy Participation",
+    "ms": "Penyertaan dalam Celik Digital"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Robotics & Drone Training",
+    "ms": "Latihan Robotik & Dron"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Coding Skills Development",
+    "ms": "Pembangunan Kemahiran Pengekodan"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Community Engagement",
+    "ms": "Pelibatan Komuniti"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Digital Inclusion",
+    "ms": "Keterangkuman Digital"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Sustainability Education Participation",
+    "ms": "Penyertaan dalam Pendidikan Kemampanan"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Recycling Awareness",
+    "ms": "Kesedaran Kitar Semula"
+  },
+  {
+    "category": "Indikator - Masyarakat",
+    "en": "Low-Carbon Lifestyle Education",
+    "ms": "Pendidikan Gaya Hidup Rendah Karbon"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "ParkMax@MBIP Smart Parking",
+    "ms": "Parkir Pintar ParkMax@MBIP"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Digital Innovation Hub",
+    "ms": "Pusat Inovasi Digital"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Smart Green Spaces",
+    "ms": "Ruang Hijau Pintar"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Smart Building Management System",
+    "ms": "Sistem Pengurusan Bangunan Pintar"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Iskandar Puteri Command and Control Centre",
+    "ms": "Pusat Kawalan dan Arahan Iskandar Puteri"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Iskandar Puteri Command Centre (IPCC)",
+    "ms": "Pusat Kawalan Iskandar Puteri (IPCC)"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "One Inventory MBIP",
+    "ms": "Inventori Bersepadu MBIP"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "One Map MBIP",
+    "ms": "Peta Bersepadu MBIP"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "One Data Hub MBIP",
+    "ms": "Hab Data Bersepadu MBIP"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Iskandar Robotics and Drone Zone",
+    "ms": "Zon Robotik dan Dron Iskandar"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Smart Street Lighting",
+    "ms": "Lampu Jalan Pintar"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "EV Charging Infrastructure",
+    "ms": "Infrastruktur Pengecasan Kenderaan Elektrik"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Illuminated Bicycle Lanes",
+    "ms": "Lorong Basikal Berlampu"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Smart Parking",
+    "ms": "Parkir Pintar"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Digital Parking Payment",
+    "ms": "Pembayaran Parkir Digital"
+  },
+  {
+    "category": "Inisiatif",
+    "en": "Smart City Blueprint Roadmap",
+    "ms": "Pelan Hala Tuju Pelan Induk Bandar Pintar"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Level",
+    "ms": "Tahap"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Criteria",
+    "ms": "Kriteria"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Evidence",
+    "ms": "Bukti"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Required Evidence",
+    "ms": "Bukti yang Diperlukan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Indicators",
+    "ms": "Indikator"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Required Indicators",
+    "ms": "Indikator yang Diperlukan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Progress",
+    "ms": "Kemajuan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Overall Completion",
+    "ms": "Penyelesaian Keseluruhan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Criteria Completed",
+    "ms": "Kriteria yang Selesai"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Evidence Submitted",
+    "ms": "Bukti yang Dikemukakan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Indicators Achieved",
+    "ms": "Indikator yang Dicapai"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Rating Status",
+    "ms": "Status Penarafan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Achieved",
+    "ms": "Dicapai"
+  },
+  {
+    "category": "Penilaian",
+    "en": "In Progress",
+    "ms": "Sedang Berjalan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Pending",
+    "ms": "Belum Selesai"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Sample Data",
+    "ms": "Data Contoh"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Assessment Results",
+    "ms": "Hasil Penilaian"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Assessment",
+    "ms": "Kajian Penilaian"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Explore Rating Levels",
+    "ms": "Terokai Tahap Penarafan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Level at a Glance",
+    "ms": "Ringkasan Tahap"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Assessment Criteria",
+    "ms": "Kriteria Penilaian"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Supporting Evidence",
+    "ms": "Bukti Sokongan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Requirement",
+    "ms": "Keperluan"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Weight",
+    "ms": "Berat"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Score",
+    "ms": "Skor"
+  },
+  {
+    "category": "Penilaian",
+    "en": "Measurement Review",
+    "ms": "Semakan Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Indicator Catalogue",
+    "ms": "Katalog Indikator"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Explore Indicators",
+    "ms": "Terokai Indikator"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Indicator Details",
+    "ms": "Butiran Indikator"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Indicator Description",
+    "ms": "Penerangan Indikator"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Measurement",
+    "ms": "Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Measurement Overview",
+    "ms": "Ringkasan Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Measurement Value",
+    "ms": "Nilai Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Measurement Unit",
+    "ms": "Unit Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "How it is measured",
+    "ms": "Cara Pengukuran"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Numerator",
+    "ms": "Pembilang"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Denominator",
+    "ms": "Penyebut"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Coverage",
+    "ms": "Liputan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Calculated Result",
+    "ms": "Hasil Pengiraan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Reported Value",
+    "ms": "Nilai yang Dilaporkan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Calculation Method",
+    "ms": "Kaedah Pengiraan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Calculation Details",
+    "ms": "Butiran Pengiraan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Evaluation Year",
+    "ms": "Tahun Penilaian"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Reporting Year",
+    "ms": "Tahun Pelaporan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Reporting Frequency",
+    "ms": "Kekerapan Pelaporan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Annual",
+    "ms": "Tahunan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Data Source",
+    "ms": "Sumber Data"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Source Department / Agency",
+    "ms": "Jabatan / Agensi Sumber"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "ISO Category",
+    "ms": "Kategori ISO"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "ISO Reference",
+    "ms": "Rujukan ISO"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Related Indicators",
+    "ms": "Indikator Berkaitan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Related Initiatives",
+    "ms": "Inisiatif Berkaitan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Data Pending",
+    "ms": "Data Belum Tersedia"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Under Verification",
+    "ms": "Sedang Disahkan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Awaiting Data",
+    "ms": "Menunggu Data"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "No matching indicators",
+    "ms": "Tiada indikator sepadan"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "All Categories",
+    "ms": "Semua Kategori"
+  },
+  {
+    "category": "Data & Pengukuran",
+    "en": "Search Indicators",
+    "ms": "Cari Indikator"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Latest News",
+    "ms": "Berita Terkini"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Recently Added News",
+    "ms": "Berita yang Baru Ditambah"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Explore Our Latest News",
+    "ms": "Terokai Berita Terkini"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Events",
+    "ms": "Acara"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Announcements",
+    "ms": "Pengumuman"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "View News",
+    "ms": "Lihat Berita"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "View Source",
+    "ms": "Lihat Sumber"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Read More",
+    "ms": "Baca Selanjutnya"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Read at Source",
+    "ms": "Baca di Sumber"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Search News",
+    "ms": "Cari Berita"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "All Years",
+    "ms": "Semua Tahun"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "No news has been published yet",
+    "ms": "Belum ada berita diterbitkan"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Photo Albums",
+    "ms": "Album Foto"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Featured Album",
+    "ms": "Album Pilihan"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Featured Gallery Album",
+    "ms": "Album Galeri Pilihan"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "View Album",
+    "ms": "Lihat Album"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Photos Coming Soon",
+    "ms": "Foto Akan Datang"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Download Photo",
+    "ms": "Muat Turun Foto"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Previous Photo",
+    "ms": "Foto Sebelumnya"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Next Photo",
+    "ms": "Foto Seterusnya"
+  },
+  {
+    "category": "Berita & Galeri",
+    "en": "Search Photos",
+    "ms": "Cari Foto"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Featured Initiative",
+    "ms": "Inisiatif Pilihan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "All Initiatives",
+    "ms": "Semua Inisiatif"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Explore All Initiatives",
+    "ms": "Terokai Semua Inisiatif"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Explore in",
+    "ms": "Terokai dalam"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "View Details",
+    "ms": "Lihat Butiran"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Year",
+    "ms": "Tahun"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Year Not Specified",
+    "ms": "Tahun Tidak Dinyatakan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Status",
+    "ms": "Status"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Ongoing",
+    "ms": "Sedang Berjalan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Completed",
+    "ms": "Selesai"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Planning",
+    "ms": "Perancangan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Featured",
+    "ms": "Pilihan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Active",
+    "ms": "Aktif"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Inactive",
+    "ms": "Tidak Aktif"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Status Not Confirmed",
+    "ms": "Status Belum Disahkan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Reset Filters",
+    "ms": "Tetapkan Semula Penapis"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "All Domains",
+    "ms": "Semua Domain"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "All Statuses",
+    "ms": "Semua Status"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "All Years",
+    "ms": "Semua Tahun"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Sort By",
+    "ms": "Isih Mengikut"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Recommended",
+    "ms": "Disyorkan"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Newest Known Launch",
+    "ms": "Pelancaran Terkini yang Diketahui"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Name A–Z",
+    "ms": "Nama A–Z"
+  },
+  {
+    "category": "Inisiatif & Status",
+    "en": "Load More Initiatives",
+    "ms": "Muatkan Lagi Inisiatif"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Planning",
+    "ms": "Perancangan"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Collaboration",
+    "ms": "Kerjasama"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Implementation",
+    "ms": "Pelaksanaan"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Monitoring",
+    "ms": "Pemantauan"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Review",
+    "ms": "Semakan"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Outcome Assessment",
+    "ms": "Penilaian Hasil"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Continuous Improvement",
+    "ms": "Penambahbaikan Berterusan"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Milestones",
+    "ms": "Pencapaian Penting"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Current Phase",
+    "ms": "Fasa Semasa"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Upcoming",
+    "ms": "Akan Datang"
+  },
+  {
+    "category": "Perjalanan Bandar",
+    "en": "Completed",
+    "ms": "Selesai"
+  },
+  {
+    "category": "Umum",
+    "en": "Population",
+    "ms": "Jumlah Penduduk"
+  },
+  {
+    "category": "Umum",
+    "en": "City Area",
+    "ms": "Keluasan Bandar"
+  },
+  {
+    "category": "Umum",
+    "en": "Land Area",
+    "ms": "Keluasan Tanah"
+  },
+  {
+    "category": "Umum",
+    "en": "Residential Areas",
+    "ms": "Kawasan Kediaman"
+  },
+  {
+    "category": "Umum",
+    "en": "Partners",
+    "ms": "Rakan Kongsi"
+  },
+  {
+    "category": "Umum",
+    "en": "Discover",
+    "ms": "Temui"
+  },
+  {
+    "category": "Umum",
+    "en": "Explore our city",
+    "ms": "Terokai bandar kami"
+  },
+  {
+    "category": "Umum",
+    "en": "Open in Maps",
+    "ms": "Buka dalam Peta"
+  },
+  {
+    "category": "Umum",
+    "en": "View Initiative",
+    "ms": "Lihat Inisiatif"
+  },
+  {
+    "category": "Umum",
+    "en": "No initiatives found",
+    "ms": "Tiada inisiatif ditemui"
+  },
+  {
+    "category": "Umum",
+    "en": "Try another keyword or category",
+    "ms": "Cuba kata kunci atau kategori lain"
+  },
+  {
+    "category": "Umum",
+    "en": "Show all indicators",
+    "ms": "Paparkan semua indikator"
+  },
+  {
+    "category": "Umum",
+    "en": "Show all news",
+    "ms": "Paparkan semua berita"
+  },
+  {
+    "category": "Umum",
+    "en": "Show all albums",
+    "ms": "Paparkan semua album"
+  },
+  {
+    "category": "Umum",
+    "en": "All rights reserved",
+    "ms": "Hak cipta terpelihara"
+  },
+  {
+    "category": "Umum",
+    "en": "Search results",
+    "ms": "Hasil carian"
+  },
+  {
+    "category": "Umum",
+    "en": "No results found",
+    "ms": "Tiada hasil ditemui"
+  }
+]

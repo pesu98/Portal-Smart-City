@@ -2539,6 +2539,13 @@ footer {
     text-decoration: underline;
 }
 
+.language-switch a.is-current {
+    color: var(--blue);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .nav-icon-button {
     display: inline-flex;
     align-items: center;

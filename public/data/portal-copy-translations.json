@@ -1,0 +1,5417 @@
+[
+  {
+    "category": "Home",
+    "en": "A better way to live",
+    "ms": "Cara hidup yang lebih baik"
+  },
+  {
+    "category": "Home",
+    "en": "Johor's path forward",
+    "ms": "Hala tuju Johor"
+  },
+  {
+    "category": "Home",
+    "en": "Mobilisation and blueprint preparation",
+    "ms": "Mobilisasi dan penyediaan pelan tindakan"
+  },
+  {
+    "category": "Home",
+    "en": "Smart city planning and programme design",
+    "ms": "Perancangan bandar pintar dan reka bentuk program"
+  },
+  {
+    "category": "Home",
+    "en": "Implementation, coordination and monitoring",
+    "ms": "Pelaksanaan, penyelarasan dan pemantauan"
+  },
+  {
+    "category": "Home",
+    "en": "Review, outcome assessment and improvement",
+    "ms": "Semakan, penilaian hasil dan penambahbaikan"
+  },
+  {
+    "category": "Home",
+    "en": "Our city, connected",
+    "ms": "Bandar kita saling berhubung"
+  },
+  {
+    "category": "Home",
+    "en": "Featured Initiatives",
+    "ms": "Inisiatif Pilihan"
+  },
+  {
+    "category": "Home",
+    "en": "A closer look at programmes supporting smarter urban services.",
+    "ms": "Lihat lebih dekat program yang menyokong perkhidmatan bandar yang lebih pintar."
+  },
+  {
+    "category": "Home",
+    "en": "Bringing city information together to support faster, better informed services.",
+    "ms": "Menghubungkan maklumat bandar untuk menyokong perkhidmatan yang lebih pantas dan keputusan yang lebih bermaklumat."
+  },
+  {
+    "category": "Home",
+    "en": "Making parking more convenient through digital parking payments, e-coupon purchases and balance management.",
+    "ms": "Memudahkan urusan parkir melalui pembayaran digital, pembelian e-kupon dan pengurusan baki."
+  },
+  {
+    "category": "Home",
+    "en": "Supporting smarter management of green spaces and urban sustainability in Iskandar Puteri.",
+    "ms": "Menyokong pengurusan kawasan hijau yang lebih pintar dan kelestarian bandar di Iskandar Puteri."
+  },
+  {
+    "category": "Home",
+    "en": "Supporting innovation, entrepreneurship and emerging technologies to stimulate economic growth in Iskandar Puteri.",
+    "ms": "Menyokong inovasi, keusahawanan dan teknologi baharu untuk merangsang pertumbuhan ekonomi di Iskandar Puteri."
+  },
+  {
+    "category": "Home",
+    "en": "Empowering the community, especially students, through robotics, drones, coding and hands-on digital learning.",
+    "ms": "Memperkasa komuniti, khususnya pelajar, melalui robotik, dron, pengekodan dan pembelajaran digital secara praktikal."
+  },
+  {
+    "category": "Home",
+    "en": "Digitising municipal asset information to improve operations and infrastructure management.",
+    "ms": "Mendigitalkan maklumat aset perbandaran untuk menambah baik operasi dan pengurusan infrastruktur."
+  },
+  {
+    "category": "Home",
+    "en": "Improving building efficiency through solar energy, utility monitoring, rainwater collection and smart lighting sensors.",
+    "ms": "Meningkatkan kecekapan bangunan melalui tenaga solar, pemantauan utiliti, pengumpulan air hujan dan sensor pencahayaan pintar."
+  },
+  {
+    "category": "Home",
+    "en": "What's happening",
+    "ms": "Apa yang sedang berlaku"
+  },
+  {
+    "category": "Home",
+    "en": "News and developments from Iskandar Puteri Smart City.",
+    "ms": "Berita dan perkembangan Bandar Pintar Iskandar Puteri."
+  },
+  {
+    "category": "Home",
+    "en": "Working together",
+    "ms": "Bekerjasama"
+  },
+  {
+    "category": "Home",
+    "en": "Collaboration helps turn a smart city vision into lasting change.",
+    "ms": "Kerjasama membantu merealisasikan visi bandar pintar menjadi perubahan yang berkekalan."
+  },
+  {
+    "category": "Home",
+    "en": "A connected, sustainable and liveable city for everyone.",
+    "ms": "Bandar yang saling berhubung, mampan dan selesa didiami oleh semua."
+  },
+  {
+    "category": "About",
+    "en": "Connected by possibility",
+    "ms": "Terhubung melalui pelbagai kemungkinan"
+  },
+  {
+    "category": "About",
+    "en": "MBIP · Understanding smart cities ↗",
+    "ms": "MBIP · Memahami bandar pintar ↗"
+  },
+  {
+    "category": "About",
+    "en": "Our city, moving forward",
+    "ms": "Bandar kita, bergerak ke hadapan"
+  },
+  {
+    "category": "About",
+    "en": "Our city in numbers",
+    "ms": "Bandar kita dalam angka"
+  },
+  {
+    "category": "About",
+    "en": "Iskandar Puteri at a Glance",
+    "ms": "Iskandar Puteri Sepintas Lalu"
+  },
+  {
+    "category": "About",
+    "en": "Discover key facts about Iskandar Puteri, from its population and urban landscape to its smart city development. These figures provide a simple overview of the city and its development.",
+    "ms": "Kenali fakta utama Iskandar Puteri, daripada jumlah penduduk dan landskap bandar hingga pembangunan bandar pintarnya. Angka ini memberikan gambaran ringkas tentang bandar dan perkembangannya."
+  },
+  {
+    "category": "About",
+    "en": "Total Population",
+    "ms": "Jumlah Penduduk"
+  },
+  {
+    "category": "About",
+    "en": "People living in the city",
+    "ms": "Penduduk yang tinggal di bandar ini"
+  },
+  {
+    "category": "About",
+    "en": "Total geographical area",
+    "ms": "Jumlah keluasan geografi"
+  },
+  {
+    "category": "About",
+    "en": "Residential areas across the city",
+    "ms": "Kawasan kediaman di seluruh bandar"
+  },
+  {
+    "category": "About",
+    "en": "Domains supporting smart city development",
+    "ms": "Domain yang menyokong pembangunan bandar pintar"
+  },
+  {
+    "category": "About",
+    "en": "Smart Iskandar Puteri / In everyday life",
+    "ms": "Iskandar Puteri Pintar / Dalam kehidupan seharian"
+  },
+  {
+    "category": "About",
+    "en": "Connect. Participate.",
+    "ms": "Berhubung. Libatkan diri."
+  },
+  {
+    "category": "About",
+    "en": "Technology creates possibilities. People and places give them purpose.",
+    "ms": "Teknologi membuka pelbagai kemungkinan. Manusia dan tempat memberikan tujuan kepadanya."
+  },
+  {
+    "category": "About",
+    "en": "Empowered communities",
+    "ms": "Komuniti yang diperkasa"
+  },
+  {
+    "category": "About",
+    "en": "Sustainable living",
+    "ms": "Kehidupan mampan"
+  },
+  {
+    "category": "About",
+    "en": "Vision & objectives",
+    "ms": "Visi dan objektif"
+  },
+  {
+    "category": "About",
+    "en": "A shared future.",
+    "ms": "Masa depan bersama."
+  },
+  {
+    "category": "About",
+    "en": "“Bandar Raya Pintar, Mampan dan Sejahtera”",
+    "ms": "“Bandar Raya Pintar, Mampan dan Sejahtera”"
+  },
+  {
+    "category": "About",
+    "en": "Liveable communities",
+    "ms": "Komuniti yang selesa didiami"
+  },
+  {
+    "category": "About",
+    "en": "Support a peaceful, welcoming and competitive environment for residents.",
+    "ms": "Menyokong persekitaran yang aman, mesra dan berdaya saing untuk penduduk."
+  },
+  {
+    "category": "About",
+    "en": "Bring planning and city services together to meet community needs.",
+    "ms": "Menyepadukan perancangan dan perkhidmatan bandar bagi memenuhi keperluan komuniti."
+  },
+  {
+    "category": "About",
+    "en": "Better public services",
+    "ms": "Perkhidmatan awam yang lebih baik"
+  },
+  {
+    "category": "About",
+    "en": "Apply technology to make municipal services more efficient and responsive.",
+    "ms": "Menggunakan teknologi untuk menjadikan perkhidmatan perbandaran lebih cekap dan responsif."
+  },
+  {
+    "category": "About",
+    "en": "Opportunity & trust",
+    "ms": "Peluang dan kepercayaan"
+  },
+  {
+    "category": "About",
+    "en": "Encourage investment and strengthen integrity in city management.",
+    "ms": "Menggalakkan pelaburan dan memperkukuh integriti dalam pengurusan bandar."
+  },
+  {
+    "category": "About",
+    "en": "One connected framework",
+    "ms": "Satu kerangka bersepadu"
+  },
+  {
+    "category": "About",
+    "en": "One shared direction.",
+    "ms": "Satu hala tuju bersama."
+  },
+  {
+    "category": "About",
+    "en": "Explore how the portal connects city priorities with measures and action.",
+    "ms": "Lihat bagaimana portal ini menghubungkan keutamaan bandar dengan ukuran dan tindakan."
+  },
+  {
+    "category": "About",
+    "en": "Transparent, efficient public services.",
+    "ms": "Perkhidmatan awam yang telus dan cekap."
+  },
+  {
+    "category": "About",
+    "en": "Innovation and opportunity for business.",
+    "ms": "Inovasi dan peluang untuk perniagaan."
+  },
+  {
+    "category": "About",
+    "en": "A comfortable, safe everyday life.",
+    "ms": "Kehidupan harian yang selesa dan selamat."
+  },
+  {
+    "category": "About",
+    "en": "Skills, inclusion and community.",
+    "ms": "Kemahiran, keterangkuman dan komuniti."
+  },
+  {
+    "category": "About",
+    "en": "Easier, cleaner ways to move.",
+    "ms": "Cara bergerak yang lebih mudah dan bersih."
+  },
+  {
+    "category": "About",
+    "en": "Protecting nature and resources.",
+    "ms": "Melindungi alam semula jadi dan sumber."
+  },
+  {
+    "category": "About",
+    "en": "Reliable, connected foundations.",
+    "ms": "Asas yang boleh dipercayai dan saling berhubung."
+  },
+  {
+    "category": "Domains",
+    "en": "A vibrant, innovative and inclusive economy that creates opportunities.",
+    "ms": "Ekonomi yang rancak, inovatif dan inklusif serta membuka peluang."
+  },
+  {
+    "category": "Domains",
+    "en": "Empowered, skilled and connected communities driving positive change.",
+    "ms": "Komuniti yang diperkasa, berkemahiran dan saling berhubung untuk memacu perubahan positif."
+  },
+  {
+    "category": "Domains",
+    "en": "A cleaner, greener and more resilient environment for future generations.",
+    "ms": "Persekitaran yang lebih bersih, hijau dan berdaya tahan untuk generasi akan datang."
+  },
+  {
+    "category": "Domains",
+    "en": "Robust and intelligent infrastructure for a sustainable, future-ready city.",
+    "ms": "Infrastruktur yang kukuh dan pintar untuk bandar mampan yang bersedia menghadapi masa depan."
+  },
+  {
+    "category": "Domains",
+    "en": "Transparent, efficient and responsive governance for a better tomorrow.",
+    "ms": "Tadbir urus yang telus, cekap dan responsif demi masa depan yang lebih baik."
+  },
+  {
+    "category": "Domains",
+    "en": "Safe, healthy and inclusive communities with a high quality of life.",
+    "ms": "Komuniti yang selamat, sihat dan inklusif dengan kualiti hidup yang tinggi."
+  },
+  {
+    "category": "Domains",
+    "en": "Seamless, safe and sustainable mobility for a more connected city.",
+    "ms": "Mobiliti yang lancar, selamat dan mampan untuk bandar yang lebih berhubung."
+  },
+  {
+    "category": "Domains",
+    "en": "Explore the key areas shaping a smarter, more sustainable and liveable Iskandar Puteri, from innovation and connectivity to sustainability and community well-being.",
+    "ms": "Terokai bidang utama yang membentuk Iskandar Puteri yang lebih pintar, mampan dan selesa didiami, daripada inovasi dan kesalinghubungan hingga kelestarian dan kesejahteraan komuniti."
+  },
+  {
+    "category": "Domains",
+    "en": "Seven domains. One connected city.",
+    "ms": "Tujuh domain. Sebuah bandar yang saling berhubung."
+  },
+  {
+    "category": "Domains",
+    "en": "What are Smart City Domains?",
+    "ms": "Apakah Domain Bandar Pintar?"
+  },
+  {
+    "category": "Domains",
+    "en": "Smart City Domains organise the development of Smart Iskandar Puteri into key focus areas. Together, they help us measure progress, identify opportunities and guide initiatives towards a more sustainable and liveable city.",
+    "ms": "Domain Bandar Pintar menyusun pembangunan Iskandar Puteri Pintar kepada bidang tumpuan utama. Bersama-sama, domain ini membantu mengukur kemajuan, mengenal pasti peluang dan memandu inisiatif ke arah bandar yang lebih mampan dan selesa didiami."
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition & Progress",
+    "ms": "Pengiktirafan dan Kemajuan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Celebrating the milestones, recognition and achievements that reflect Iskandar Puteri’s journey towards becoming a smarter, more sustainable and innovative city.",
+    "ms": "Meraikan pencapaian, pengiktirafan dan kejayaan yang mencerminkan perjalanan Iskandar Puteri menjadi bandar yang lebih pintar, mampan dan inovatif."
+  },
+  {
+    "category": "Achievements",
+    "en": "Explore our achievements",
+    "ms": "Terokai pencapaian kami"
+  },
+  {
+    "category": "Achievements",
+    "en": "Total Achievements",
+    "ms": "Jumlah Pencapaian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Awards & Recognition",
+    "ms": "Anugerah dan Pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Smart City Milestones",
+    "ms": "Pencapaian Penting Bandar Pintar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Strategic Collaborations",
+    "ms": "Kerjasama Strategik"
+  },
+  {
+    "category": "Achievements",
+    "en": "Featured achievement",
+    "ms": "Pencapaian Pilihan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition year",
+    "ms": "Tahun pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Search achievements",
+    "ms": "Cari pencapaian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition Level",
+    "ms": "Tahap Pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "All Achievements & Awards",
+    "ms": "Semua Pencapaian dan Anugerah"
+  },
+  {
+    "category": "Achievements",
+    "en": "Try another keyword or filter.",
+    "ms": "Cuba kata kunci atau penapis yang lain."
+  },
+  {
+    "category": "Achievements",
+    "en": "Load More Achievements",
+    "ms": "Muatkan Lagi Pencapaian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Achievement timeline",
+    "ms": "Garis Masa Pencapaian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition through the years",
+    "ms": "Pengiktirafan sepanjang tahun"
+  },
+  {
+    "category": "Achievements",
+    "en": "Illustrative milestones",
+    "ms": "Contoh pencapaian penting"
+  },
+  {
+    "category": "Achievements",
+    "en": "Framework milestone",
+    "ms": "Pencapaian penting kerangka"
+  },
+  {
+    "category": "Achievements",
+    "en": "Digital services certified",
+    "ms": "Pensijilan perkhidmatan digital"
+  },
+  {
+    "category": "Achievements",
+    "en": "Governance recognised",
+    "ms": "Tadbir urus diiktiraf"
+  },
+  {
+    "category": "Achievements",
+    "en": "Sustainability leadership",
+    "ms": "Kepimpinan kelestarian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Latest recognition",
+    "ms": "Pengiktirafan terkini"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition gallery",
+    "ms": "Galeri pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Moments of recognition",
+    "ms": "Detik pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Certificate presentation",
+    "ms": "Penyampaian sijil"
+  },
+  {
+    "category": "Achievements",
+    "en": "Programme launch",
+    "ms": "Pelancaran program"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognition event",
+    "ms": "Majlis pengiktirafan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Achievement details",
+    "ms": "Butiran pencapaian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Illustrative content awaiting an official award record. This context photograph does not document the sample achievement.",
+    "ms": "Kandungan ilustrasi yang menunggu rekod anugerah rasmi. Foto konteks ini bukan bukti bagi pencapaian contoh tersebut."
+  },
+  {
+    "category": "Achievements",
+    "en": "No matching achievements",
+    "ms": "Tiada pencapaian yang sepadan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Digital Transformation Award",
+    "ms": "Anugerah Transformasi Digital"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognising more accessible digital services for residents and businesses.",
+    "ms": "Mengiktiraf perkhidmatan digital yang lebih mudah diakses oleh penduduk dan perniagaan."
+  },
+  {
+    "category": "Achievements",
+    "en": "Sustainability Leadership Recognition",
+    "ms": "Pengiktirafan Kepimpinan Kelestarian"
+  },
+  {
+    "category": "Achievements",
+    "en": "Highlighting progress towards a greener, more resilient city.",
+    "ms": "Menonjolkan kemajuan ke arah bandar yang lebih hijau dan berdaya tahan."
+  },
+  {
+    "category": "Achievements",
+    "en": "Innovation in Public Services",
+    "ms": "Inovasi dalam Perkhidmatan Awam"
+  },
+  {
+    "category": "Achievements",
+    "en": "Celebrating new approaches to improving public service delivery.",
+    "ms": "Meraikan pendekatan baharu untuk menambah baik penyampaian perkhidmatan awam."
+  },
+  {
+    "category": "Achievements",
+    "en": "Smart Mobility Achievement",
+    "ms": "Pencapaian Mobiliti Pintar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognising smarter, more accessible urban mobility.",
+    "ms": "Mengiktiraf mobiliti bandar yang lebih pintar dan mudah diakses."
+  },
+  {
+    "category": "Achievements",
+    "en": "Environmental Stewardship Award",
+    "ms": "Anugerah Pengurusan Alam Sekitar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Highlighting efforts to protect and enhance the local environment.",
+    "ms": "Menonjolkan usaha untuk melindungi dan menambah baik alam sekitar setempat."
+  },
+  {
+    "category": "Achievements",
+    "en": "Good Governance Recognition",
+    "ms": "Pengiktirafan Tadbir Urus Baik"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognising transparent, accountable and coordinated governance.",
+    "ms": "Mengiktiraf tadbir urus yang telus, bertanggungjawab dan terselaras."
+  },
+  {
+    "category": "Achievements",
+    "en": "Community Engagement Award",
+    "ms": "Anugerah Penglibatan Komuniti"
+  },
+  {
+    "category": "Achievements",
+    "en": "Celebrating community participation and inclusive city development.",
+    "ms": "Meraikan penyertaan komuniti dan pembangunan bandar yang inklusif."
+  },
+  {
+    "category": "Achievements",
+    "en": "International Smart City Recognition",
+    "ms": "Pengiktirafan Bandar Pintar Antarabangsa"
+  },
+  {
+    "category": "Achievements",
+    "en": "Digital Services Certification",
+    "ms": "Pensijilan Perkhidmatan Digital"
+  },
+  {
+    "category": "Achievements",
+    "en": "Green City Programme Recognition",
+    "ms": "Pengiktirafan Program Bandar Hijau"
+  },
+  {
+    "category": "Achievements",
+    "en": "Smart City Framework Milestone",
+    "ms": "Pencapaian Penting Kerangka Bandar Pintar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Connected City Progress",
+    "ms": "Kemajuan Bandar Berhubung"
+  },
+  {
+    "category": "Achievements",
+    "en": "Inclusive Digital Services",
+    "ms": "Perkhidmatan Digital Inklusif"
+  },
+  {
+    "category": "Achievements",
+    "en": "Community Partnership Recognition",
+    "ms": "Pengiktirafan Kerjasama Komuniti"
+  },
+  {
+    "category": "Achievements",
+    "en": "Urban Innovation Milestone",
+    "ms": "Pencapaian Penting Inovasi Bandar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Sustainable Mobility Recognition",
+    "ms": "Pengiktirafan Mobiliti Mampan"
+  },
+  {
+    "category": "Achievements",
+    "en": "Green Neighbourhood Programme",
+    "ms": "Program Kejiranan Hijau"
+  },
+  {
+    "category": "Achievements",
+    "en": "Collaborative Governance Milestone",
+    "ms": "Pencapaian Penting Tadbir Urus Kolaboratif"
+  },
+  {
+    "category": "Achievements",
+    "en": "Community Sustainability Programme",
+    "ms": "Program Kelestarian Komuniti"
+  },
+  {
+    "category": "Achievements",
+    "en": "City context image",
+    "ms": "Imej konteks bandar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Sample · city context image",
+    "ms": "Contoh · imej konteks bandar"
+  },
+  {
+    "category": "Achievements",
+    "en": "2025 · Sample",
+    "ms": "2025 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2024 · Sample",
+    "ms": "2024 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2023 · Sample",
+    "ms": "2023 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2022 · Sample",
+    "ms": "2022 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2021 · Sample",
+    "ms": "2021 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2020 · Sample",
+    "ms": "2020 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2019 · Sample",
+    "ms": "2019 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2018 · Sample",
+    "ms": "2018 · Contoh"
+  },
+  {
+    "category": "Achievements",
+    "en": "2026 · Sample",
+    "ms": "2026 · Contoh"
+  },
+  {
+    "category": "Gallery",
+    "en": "No matching albums",
+    "ms": "Tiada album yang sepadan"
+  },
+  {
+    "category": "Gallery",
+    "en": "This photo could not be loaded. You can continue to the next image.",
+    "ms": "Foto ini tidak dapat dimuatkan. Anda boleh meneruskan ke imej seterusnya."
+  },
+  {
+    "category": "Governance",
+    "en": "Working together for a smarter city",
+    "ms": "Bersama-sama membangunkan bandar yang lebih pintar"
+  },
+  {
+    "category": "Governance",
+    "en": "A shared direction.",
+    "ms": "Hala tuju bersama."
+  },
+  {
+    "category": "Governance",
+    "en": "Coordinated action.",
+    "ms": "Tindakan yang terselaras."
+  },
+  {
+    "category": "Governance",
+    "en": "Connected leadership & delivery",
+    "ms": "Kepimpinan dan penyampaian bersepadu"
+  },
+  {
+    "category": "Governance",
+    "en": "Mayor / MBIP Leadership",
+    "ms": "Datuk Bandar / Kepimpinan MBIP"
+  },
+  {
+    "category": "Governance",
+    "en": "Direction & oversight",
+    "ms": "Hala tuju dan pemantauan"
+  },
+  {
+    "category": "Governance",
+    "en": "MBIP departments",
+    "ms": "Jabatan MBIP"
+  },
+  {
+    "category": "Governance",
+    "en": "Internal coordination",
+    "ms": "Penyelarasan dalaman"
+  },
+  {
+    "category": "Governance",
+    "en": "Government agencies",
+    "ms": "Agensi kerajaan"
+  },
+  {
+    "category": "Governance",
+    "en": "Policy & project alignment",
+    "ms": "Penyelarasan dasar dan projek"
+  },
+  {
+    "category": "Governance",
+    "en": "Private organisations & stakeholders",
+    "ms": "Organisasi swasta dan pihak berkepentingan"
+  },
+  {
+    "category": "Governance",
+    "en": "Roles & responsibilities",
+    "ms": "Peranan dan tanggungjawab"
+  },
+  {
+    "category": "Governance",
+    "en": "From direction to delivery",
+    "ms": "Daripada hala tuju kepada pelaksanaan"
+  },
+  {
+    "category": "Governance",
+    "en": "Digital infrastructure & transformation",
+    "ms": "Infrastruktur dan transformasi digital"
+  },
+  {
+    "category": "Governance",
+    "en": "Data & analytics",
+    "ms": "Data dan analitik"
+  },
+  {
+    "category": "Governance",
+    "en": "Study and evaluate technologies and innovative solutions suited to urban challenges.",
+    "ms": "Mengkaji dan menilai teknologi serta penyelesaian inovatif yang sesuai untuk menangani cabaran bandar."
+  },
+  {
+    "category": "Governance",
+    "en": "Urban operations",
+    "ms": "Operasi bandar"
+  },
+  {
+    "category": "Governance",
+    "en": "Johor State Government",
+    "ms": "Kerajaan Negeri Johor"
+  },
+  {
+    "category": "Governance",
+    "en": "Iskandar Regional Development Authority",
+    "ms": "Pihak Berkuasa Wilayah Pembangunan Iskandar"
+  },
+  {
+    "category": "Governance",
+    "en": "Johor Bahru City Council",
+    "ms": "Majlis Bandaraya Johor Bahru"
+  },
+  {
+    "category": "Governance",
+    "en": "Kulai Municipal Council",
+    "ms": "Majlis Perbandaran Kulai"
+  },
+  {
+    "category": "Journey",
+    "en": "Growth of digital services and the infrastructure that supports them.",
+    "ms": "Perkembangan perkhidmatan digital dan infrastruktur yang menyokongnya."
+  },
+  {
+    "category": "Journey",
+    "en": "Results are reviewed and improvements are planned for the next stage.",
+    "ms": "Hasil disemak dan penambahbaikan dirancang untuk peringkat seterusnya."
+  },
+  {
+    "category": "Journey",
+    "en": "Services moving online for easier access.",
+    "ms": "Perkhidmatan beralih ke dalam talian supaya lebih mudah diakses."
+  },
+  {
+    "category": "Journey",
+    "en": "Partnerships that strengthen delivery.",
+    "ms": "Kerjasama yang memperkukuh penyampaian."
+  },
+  {
+    "category": "Journey",
+    "en": "Steps towards a greener, more resilient city.",
+    "ms": "Langkah ke arah bandar yang lebih hijau dan berdaya tahan."
+  },
+  {
+    "category": "Journey",
+    "en": "Draft chronology based on the supplied reference. Dates, descriptions and phase statuses await confirmation against official records.",
+    "ms": "Kronologi draf berdasarkan rujukan yang diberikan. Tarikh, penerangan dan status fasa perlu disahkan berdasarkan rekod rasmi."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Implemented",
+    "ms": "Telah dilaksanakan"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Not yet implemented",
+    "ms": "Belum dilaksanakan"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Showing initiatives",
+    "ms": "Memaparkan inisiatif"
+  },
+  {
+    "category": "Initiatives",
+    "en": "No initiatives match your filters.",
+    "ms": "Tiada inisiatif yang sepadan dengan penapis anda."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Iskandar Puteri Command Center 2.0",
+    "ms": "Pusat Kawalan Iskandar Puteri 2.0"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Bridging Digital Divide & Cybersecurity 2.0",
+    "ms": "Merapatkan Jurang Digital dan Keselamatan Siber 2.0"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Smart Deep Collection System (SDCS)",
+    "ms": "Sistem Kutipan Mendalam Pintar (SDCS)"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Initiative overview",
+    "ms": "Ringkasan inisiatif"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Initiative details",
+    "ms": "Butiran inisiatif"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Key features and functions",
+    "ms": "Ciri utama dan fungsi"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Objectives / Benefits",
+    "ms": "Objektif / Manfaat"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Explore initiative",
+    "ms": "Terokai inisiatif"
+  },
+  {
+    "category": "Initiatives",
+    "en": "More about this initiative",
+    "ms": "Maklumat lanjut tentang inisiatif ini"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Parking made simple",
+    "ms": "Parkir dengan lebih mudah"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Parking paid via app · Preview",
+    "ms": "Bayaran parkir melalui aplikasi · Pratonton"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Parking made digital",
+    "ms": "Parkir secara digital"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Digital Services",
+    "ms": "Perkhidmatan Digital"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Parking E-Payment",
+    "ms": "Pembayaran E-Parkir"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Everything parking, in one app",
+    "ms": "Semua urusan parkir dalam satu aplikasi"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Pay parking charges digitally through your mobile device.",
+    "ms": "Bayar caj parkir secara digital melalui peranti mudah alih anda."
+  },
+  {
+    "category": "ParkMax",
+    "en": "E-Coupon Purchase",
+    "ms": "Pembelian E-Kupon"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Buy e-coupons and use them for parking when needed.",
+    "ms": "Beli e-kupon dan gunakannya untuk parkir apabila diperlukan."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Check your parking balance conveniently from your phone.",
+    "ms": "Semak baki parkir anda dengan mudah melalui telefon."
+  },
+  {
+    "category": "ParkMax",
+    "en": "User-Friendly Mobile Access",
+    "ms": "Akses Mudah Melalui Telefon"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Access everyday parking services wherever you are.",
+    "ms": "Akses perkhidmatan parkir harian di mana-mana sahaja."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Why ParkMax@MBIP matters",
+    "ms": "Kepentingan ParkMax@MBIP"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Improve user convenience",
+    "ms": "Meningkatkan kemudahan pengguna"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Make parking payments and balance checks easier to manage.",
+    "ms": "Memudahkan pengurusan bayaran parkir dan semakan baki."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Reduce manual parking processes",
+    "ms": "Mengurangkan proses parkir secara manual"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Move payment and coupon handling from paper to digital.",
+    "ms": "Mengalihkan pengurusan bayaran dan kupon daripada kaedah kertas kepada digital."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Support digital city services",
+    "ms": "Menyokong perkhidmatan bandar digital"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Bring practical digital services into everyday city life.",
+    "ms": "Menerapkan perkhidmatan digital yang praktikal dalam kehidupan harian di bandar."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Encourage efficient urban mobility",
+    "ms": "Menggalakkan mobiliti bandar yang cekap"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Help drivers manage parking with fewer manual steps.",
+    "ms": "Membantu pemandu mengurus parkir dengan lebih sedikit langkah manual."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Interface preview",
+    "ms": "Pratonton Antara Muka"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Account Settings",
+    "ms": "Tetapan Akaun"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Choose your app store. Listed as ParkMax @ JOHOR.",
+    "ms": "Pilih gedung aplikasi anda. Aplikasi disenaraikan sebagai ParkMax @ JOHOR."
+  },
+  {
+    "category": "ParkMax",
+    "en": "For iPhone & iPad",
+    "ms": "Untuk iPhone dan iPad"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Payment successful",
+    "ms": "Pembayaran berjaya"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Vehicle · JXX 1234",
+    "ms": "Kenderaan · JXX 1234"
+  },
+  {
+    "category": "News",
+    "en": "No matching news",
+    "ms": "Tiada berita yang sepadan"
+  },
+  {
+    "category": "News",
+    "en": "Portal News",
+    "ms": "Berita Portal"
+  },
+  {
+    "category": "News",
+    "en": "External",
+    "ms": "Luaran"
+  },
+  {
+    "category": "News",
+    "en": "Published on",
+    "ms": "Diterbitkan pada"
+  },
+  {
+    "category": "News",
+    "en": "Back to News",
+    "ms": "Kembali ke Berita"
+  },
+  {
+    "category": "News",
+    "en": "Related News",
+    "ms": "Berita Berkaitan"
+  },
+  {
+    "category": "News",
+    "en": "Share",
+    "ms": "Kongsi"
+  },
+  {
+    "category": "News",
+    "en": "Copy link",
+    "ms": "Salin pautan"
+  },
+  {
+    "category": "News",
+    "en": "Print",
+    "ms": "Cetak"
+  },
+  {
+    "category": "Gallery",
+    "en": "Latest from the gallery",
+    "ms": "Terkini daripada galeri"
+  },
+  {
+    "category": "Gallery",
+    "en": "Search albums",
+    "ms": "Cari album"
+  },
+  {
+    "category": "Indicators",
+    "en": "Indicator overview",
+    "ms": "Ringkasan indikator"
+  },
+  {
+    "category": "Indicators",
+    "en": "Source and classification",
+    "ms": "Sumber dan pengelasan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Systems and services linked to this indicator.",
+    "ms": "Sistem dan perkhidmatan yang berkaitan dengan indikator ini."
+  },
+  {
+    "category": "Indicators",
+    "en": "Original Malay source text is retained wherever an English translation is unavailable. No automatic translation is used.",
+    "ms": "Teks sumber asal Bahasa Melayu dikekalkan sekiranya terjemahan Bahasa Inggeris belum tersedia."
+  },
+  {
+    "category": "Indicators",
+    "en": "Source descriptions are retained in Malay where an English translation is unavailable. No automatic translation is used.",
+    "ms": "Penerangan sumber dikekalkan dalam Bahasa Melayu sekiranya terjemahan Bahasa Inggeris belum tersedia."
+  },
+  {
+    "category": "Indicators",
+    "en": "City Services Requested Online",
+    "ms": "Perkhidmatan Bandar yang Boleh Dimohon Dalam Talian"
+  },
+  {
+    "category": "Indicators",
+    "en": "E-Submission",
+    "ms": "Penyerahan Elektronik"
+  },
+  {
+    "category": "Indicators",
+    "en": "City Services Requested Online | Smart Iskandar Puteri",
+    "ms": "Perkhidmatan Bandar yang Boleh Dimohon Dalam Talian | Iskandar Puteri Pintar"
+  },
+  {
+    "category": "Indicators",
+    "en": "E-Submission | Smart Iskandar Puteri",
+    "ms": "Penyerahan Elektronik | Iskandar Puteri Pintar"
+  },
+  {
+    "category": "Indicators",
+    "en": "MS ISO 37122:2019",
+    "ms": "MS ISO 37122:2019"
+  },
+  {
+    "category": "Indicators",
+    "en": "Systems and services",
+    "ms": "Sistem dan perkhidmatan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Primary domain",
+    "ms": "Domain utama"
+  },
+  {
+    "category": "Indicators",
+    "en": "Reported",
+    "ms": "Dilaporkan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Published measurements",
+    "ms": "Ukuran yang diterbitkan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Reference checked",
+    "ms": "Rujukan disemak"
+  },
+  {
+    "category": "Ratings",
+    "en": "Prepare a draft master or action plan covering ten core topics.",
+    "ms": "Sediakan draf pelan induk atau pelan tindakan yang merangkumi sepuluh topik utama."
+  },
+  {
+    "category": "Ratings",
+    "en": "Ten core plan topics",
+    "ms": "Sepuluh topik utama pelan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Vision, mission and strategic aims.",
+    "ms": "Visi, misi dan matlamat strategik."
+  },
+  {
+    "category": "Ratings",
+    "en": "Alignment with national and state policies.",
+    "ms": "Keselarasan dengan dasar negara dan negeri."
+  },
+  {
+    "category": "Ratings",
+    "en": "Projects delivered across agencies.",
+    "ms": "Projek yang dilaksanakan merentas agensi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Immediate, short-, medium- and long-term schedules.",
+    "ms": "Jadual jangka segera, pendek, sederhana dan panjang."
+  },
+  {
+    "category": "Ratings",
+    "en": "Draft plan and approval minutes (1%).",
+    "ms": "Draf pelan dan minit kelulusan (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Verified page references for the ten topics (19%).",
+    "ms": "Rujukan halaman bagi sepuluh topik yang telah disahkan (19%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Establish a smart-city unit or committee.",
+    "ms": "Menubuhkan unit atau jawatankuasa bandar pintar."
+  },
+  {
+    "category": "Ratings",
+    "en": "Document its organisational responsibilities and meeting activity.",
+    "ms": "Mendokumenkan tanggungjawab organisasi dan aktiviti mesyuaratnya."
+  },
+  {
+    "category": "Ratings",
+    "en": "Organisation and function charts.",
+    "ms": "Carta organisasi dan fungsi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Show the working display and its connected systems.",
+    "ms": "Tunjukkan paparan yang berfungsi serta sistem yang disambungkan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Inventory of integrated systems.",
+    "ms": "Inventori sistem bersepadu."
+  },
+  {
+    "category": "Ratings",
+    "en": "Activity photographs, user guides and application links.",
+    "ms": "Foto aktiviti, panduan pengguna dan pautan aplikasi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Under development",
+    "ms": "Dalam pembangunan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Proof of concept",
+    "ms": "Bukti konsep"
+  },
+  {
+    "category": "Ratings",
+    "en": "Provide the approved final master or action plan.",
+    "ms": "Kemukakan pelan induk atau pelan tindakan akhir yang telah diluluskan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Verify the ten core plan topics using document page references.",
+    "ms": "Sahkan sepuluh topik utama pelan dengan merujuk halaman dokumen."
+  },
+  {
+    "category": "Ratings",
+    "en": "Approved plan and approval minutes (1%).",
+    "ms": "Pelan yang diluluskan dan minit kelulusan (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Demonstrate organisation, responsibilities and recurring meetings.",
+    "ms": "Buktikan struktur organisasi, tanggungjawab dan mesyuarat berkala."
+  },
+  {
+    "category": "Ratings",
+    "en": "Integrated command centre",
+    "ms": "Pusat arahan bersepadu"
+  },
+  {
+    "category": "Ratings",
+    "en": "Operate an integrated command centre (ICC).",
+    "ms": "Mengendalikan pusat arahan bersepadu (ICC)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Connect at least five systems to the functioning centre.",
+    "ms": "Sambungkan sekurang-kurangnya lima sistem kepada pusat yang beroperasi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Screenshots of the operational ICC.",
+    "ms": "Tangkapan skrin ICC yang beroperasi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Inventory identifying at least five integrated systems.",
+    "ms": "Inventori yang menyenaraikan sekurang-kurangnya lima sistem bersepadu."
+  },
+  {
+    "category": "Ratings",
+    "en": "Page references verifying the ten core topics (4%).",
+    "ms": "Rujukan halaman yang mengesahkan sepuluh topik utama (4%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Readable organisation/function charts and establishment minutes (1%).",
+    "ms": "Carta organisasi/fungsi yang boleh dibaca dan minit penubuhan (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Two or more committee meeting records (1%).",
+    "ms": "Dua atau lebih rekod mesyuarat jawatankuasa (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Domestic/international award records with photographs and details (1.5%).",
+    "ms": "Rekod anugerah dalam atau luar negara berserta foto dan butiran (1.5%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Advanced command centre / integrated operations centre",
+    "ms": "Pusat arahan lanjutan / pusat operasi bersepadu"
+  },
+  {
+    "category": "Ratings",
+    "en": "Operate an advanced command centre or integrated operations centre.",
+    "ms": "Mengendalikan pusat arahan lanjutan atau pusat operasi bersepadu."
+  },
+  {
+    "category": "Ratings",
+    "en": "Maintain awareness of current city conditions (4%).",
+    "ms": "Mengekalkan pemantauan keadaan semasa bandar (4%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Coordinate operational commands and responses (1%).",
+    "ms": "Menyelaraskan arahan operasi dan tindak balas (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Support communication between participating teams (3%).",
+    "ms": "Menyokong komunikasi antara pasukan yang terlibat (3%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Explain, diagnose and forecast through analysis and reports (4%).",
+    "ms": "Menerangkan, mendiagnosis dan meramal melalui analisis serta laporan (4%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Protect information and manage access (1%).",
+    "ms": "Melindungi maklumat dan mengurus akses (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Provide continuity and recovery capabilities (1%).",
+    "ms": "Menyediakan keupayaan kesinambungan dan pemulihan (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "The reference describes Putrajaya systems. Their system counts and certifications are not asserted for MBIP.",
+    "ms": "Rujukan ini menerangkan sistem Putrajaya. Bilangan sistem dan pensijilan tersebut tidak dianggap sebagai pencapaian MBIP."
+  },
+  {
+    "category": "Ratings",
+    "en": "Use the supplied 63-indicator scope, subject to confirmation of the reference discrepancy.",
+    "ms": "Gunakan skop 63 indikator yang dibekalkan, tertakluk pada pengesahan percanggahan dalam rujukan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Keep the master plan current with digital transformation priorities.",
+    "ms": "Pastikan pelan induk dikemas kini selaras dengan keutamaan transformasi digital."
+  },
+  {
+    "category": "Ratings",
+    "en": "Updated master plan (1%).",
+    "ms": "Pelan induk yang dikemas kini (1%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Committee organisation chart and membership list.",
+    "ms": "Carta organisasi jawatankuasa dan senarai keahlian."
+  },
+  {
+    "category": "Ratings",
+    "en": "Use AI and predictive analytics in an advanced ICC.",
+    "ms": "Gunakan AI dan analitik ramalan dalam ICC lanjutan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Demonstration of AI and forecasting capabilities.",
+    "ms": "Demonstrasi keupayaan AI dan ramalan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP services that can be accessed online end-to-end (E2E).",
+    "ms": "Peratusan perkhidmatan MBIP yang boleh diakses secara dalam talian dari mula hingga akhir (E2E)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of development permit applications submitted through the electronic submission system (OSC 3.0 Plus).",
+    "ms": "Peratusan permohonan permit pemajuan yang dikemukakan melalui sistem penyerahan elektronik (OSC 3.0 Plus)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Average response time (hours) for complaints submitted through the non-emergency system (SISPAA).",
+    "ms": "Purata masa tindak balas (jam) bagi aduan melalui sistem bukan kecemasan (SISPAA)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Number of community engagements in planning processes per 100,000 residents.",
+    "ms": "Bilangan penglibatan komuniti dalam proses perancangan bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicators",
+    "en": "Average time (days) for construction permit approval.",
+    "ms": "Purata masa (hari) untuk kelulusan permit pembinaan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of energy-efficient street lights refurbished and newly installed (cumulative 2018–2025).",
+    "ms": "Peratusan lampu jalan cekap tenaga yang dibaik pulih dan baharu dipasang (kumulatif 2018–2025)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of new or renovated buildings (within five years) that meet green building principles.",
+    "ms": "Peratusan bangunan baharu atau diubah suai dalam tempoh lima tahun yang memenuhi prinsip bangunan hijau."
+  },
+  {
+    "category": "Indicators",
+    "en": "Number of real-time air quality monitoring stations per km².",
+    "ms": "Bilangan stesen pemantauan kualiti udara masa nyata bagi setiap km²."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of plastic waste recycled in the MBIP area.",
+    "ms": "Peratusan sisa plastik yang dikitar semula di kawasan MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of waste management vehicles equipped with smart waste management systems or devices.",
+    "ms": "Peratusan kenderaan pengurusan sisa yang dilengkapi sistem atau peranti pengurusan sisa pintar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of street lights controlled by a smart lighting management system.",
+    "ms": "Peratusan lampu jalan yang dikawal oleh sistem pengurusan lampu pintar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of urban residents with access to high-speed broadband (minimum 256 kbit/s).",
+    "ms": "Peratusan penduduk bandar yang mempunyai akses kepada jalur lebar berkelajuan tinggi (minimum 256 kbit/s)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of public building floor area requiring refurbishment or renovation.",
+    "ms": "Peratusan keluasan bangunan awam yang memerlukan pengubahsuaian atau pembaharuan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Average time that MBIP ICT infrastructure is unavailable or unusable.",
+    "ms": "Purata masa infrastruktur ICT MBIP tidak berfungsi atau tidak dapat digunakan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP areas in white zones or dead spots without broadband coverage.",
+    "ms": "Peratusan kawasan MBIP yang berada dalam zon putih atau titik mati tanpa liputan jalur lebar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP area covered by internet connectivity (fibre / 4G / 5G / Wi-Fi).",
+    "ms": "Peratusan kawasan MBIP yang diliputi kesalinghubungan internet (gentian optik / 4G / 5G / Wi-Fi)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of public sports and recreation services that can be booked online.",
+    "ms": "Peratusan perkhidmatan sukan dan rekreasi awam yang boleh ditempah dalam talian."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP area covered by digital surveillance cameras (CCTV + AI).",
+    "ms": "Peratusan keluasan kawasan MBIP yang diliputi kamera pengawasan digital (CCTV + AI)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of homes or domestic accounts with smart energy meters.",
+    "ms": "Peratusan rumah atau akaun domestik yang mempunyai meter tenaga pintar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of public buildings accessible to persons with disabilities (OKU).",
+    "ms": "Peratusan bangunan awam yang boleh diakses oleh orang kurang upaya (OKU)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of high-risk buildings with a fire certificate.",
+    "ms": "Peratusan bangunan berisiko tinggi yang mempunyai sijil perakuan bomba."
+  },
+  {
+    "category": "Indicators",
+    "en": "Index crime rate per 100,000 residents.",
+    "ms": "Kadar jenayah indeks bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP public parking bays equipped with an electronic payment system (ParkMax@Johor).",
+    "ms": "Peratusan petak parkir awam MBIP yang dilengkapi sistem pembayaran elektronik (ParkMax@Johor)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of traffic lights equipped with a smart system.",
+    "ms": "Peratusan lampu isyarat yang dilengkapi sistem pintar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Number of EV charging stations per registered electric vehicle.",
+    "ms": "Bilangan stesen pengecas EV bagi setiap kenderaan elektrik berdaftar."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of marked pedestrian crossings equipped with non-visual signals (CCTV, sensors, LED lights or sound).",
+    "ms": "Peratusan lintasan pejalan kaki bertanda yang dilengkapi isyarat bukan visual (CCTV, sensor, lampu LED atau bunyi)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Number of shared micromobility vehicles per 100,000 residents.",
+    "ms": "Bilangan kenderaan mikromobiliti perkongsian bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP area mapped with an interactive real-time street map.",
+    "ms": "Peratusan kawasan MBIP yang dipetakan dengan peta jalan interaktif masa nyata."
+  },
+  {
+    "category": "Indicators",
+    "en": "Number of internet-enabled digital learning devices per 1,000 primary and secondary school students.",
+    "ms": "Bilangan peranti pembelajaran digital dengan akses internet bagi setiap 1,000 pelajar sekolah rendah dan menengah."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP budget for mobility aids, devices and assistive technology for persons with special needs.",
+    "ms": "Peratusan belanjawan MBIP untuk bantuan mobiliti, peranti dan teknologi bantuan bagi orang berkeperluan khas."
+  },
+  {
+    "category": "Indicators",
+    "en": "Percentage of MBIP budget for programmes to bridge the digital divide.",
+    "ms": "Peratusan belanjawan MBIP untuk program merapatkan jurang digital."
+  },
+  {
+    "category": "Indicators",
+    "en": "Penyerahan Elektronik",
+    "ms": "E-Submission"
+  },
+  {
+    "category": "Indicators",
+    "en": "Information Technology Department",
+    "ms": "Jabatan Teknologi Maklumat"
+  },
+  {
+    "category": "Indicators",
+    "en": "Jabatan Dalaman MBIP (pelbagai jabatan)",
+    "ms": "MBIP Internal Departments (various departments)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Unit Pusat Sehenti (OSC)",
+    "ms": "One Stop Centre Unit (OSC)"
+  },
+  {
+    "category": "Indicators",
+    "en": "MyCukai@MBIP System",
+    "ms": "Sistem MyCukai@MBIP"
+  },
+  {
+    "category": "Indicators",
+    "en": "Property tax checking and payment.",
+    "ms": "Semakan dan bayaran cukai harta."
+  },
+  {
+    "category": "Indicators",
+    "en": "Jadual Kutipan Sisa (SWM Environment)",
+    "ms": "Waste Collection Schedule (SWM Environment)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Check the domestic waste collection schedule by location.",
+    "ms": "Semakan jadual kutipan sisa domestik mengikut lokasi."
+  },
+  {
+    "category": "Indicators",
+    "en": "Public Complaints Management System (SISPAA)",
+    "ms": "Sistem Pengurusan Aduan Awam (SISPAA)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Public complaints, enquiries and feedback.",
+    "ms": "Aduan, pertanyaan dan maklum balas orang awam."
+  },
+  {
+    "category": "Indicators",
+    "en": "Sistem Awam@MBIP",
+    "ms": "Awam@MBIP System"
+  },
+  {
+    "category": "Indicators",
+    "en": "Applications for and renewals of business licences.",
+    "ms": "Permohonan dan pembaharuan lesen peniaga."
+  },
+  {
+    "category": "Indicators",
+    "en": "SmartPenjaja@MBIP",
+    "ms": "SmartPenjaja@MBIP"
+  },
+  {
+    "category": "Indicators",
+    "en": "Applications for and renewals of hawker licences.",
+    "ms": "Permohonan dan pembaharuan lesen penjaja."
+  },
+  {
+    "category": "Indicators",
+    "en": "Public Facility Booking System",
+    "ms": "Sistem Tempahan Fasiliti Awam"
+  },
+  {
+    "category": "Indicators",
+    "en": "Bookings for MBIP halls and sports courts.",
+    "ms": "Tempahan dewan dan gelanggang sukan MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "Aplikasi ParkMax@Johor",
+    "ms": "ParkMax@Johor Application"
+  },
+  {
+    "category": "Indicators",
+    "en": "Pembayaran tempat letak kereta.",
+    "ms": "Parking payments."
+  },
+  {
+    "category": "Indicators",
+    "en": "MBIP eProcurement System",
+    "ms": "Sistem ePerolehan MBIP"
+  },
+  {
+    "category": "Indicators",
+    "en": "Tender and quotation notices, and procurement results.",
+    "ms": "Iklan tender, sebut harga dan keputusan perolehan."
+  },
+  {
+    "category": "Indicators",
+    "en": "ePerpustakaan MBIP",
+    "ms": "MBIP eLibrary"
+  },
+  {
+    "category": "Indicators",
+    "en": "Catalogue of reading and reference materials, and digital library services.",
+    "ms": "Katalog bahan bacaan, rujukan dan perkhidmatan perpustakaan digital."
+  },
+  {
+    "category": "Indicators",
+    "en": "eJawatan@MBIP System",
+    "ms": "Sistem eJawatan@MBIP"
+  },
+  {
+    "category": "Indicators",
+    "en": "Registration and applications for MBIP vacancies.",
+    "ms": "Pendaftaran dan permohonan jawatan kosong MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "Compound checking and payment.",
+    "ms": "Semakan dan bayaran kompaun."
+  },
+  {
+    "category": "Indicators",
+    "en": "Online payments to MBIP.",
+    "ms": "Pembayaran atas talian kepada MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "iJanji@OSC Appointment System",
+    "ms": "Sistem Temujanji iJanji@OSC"
+  },
+  {
+    "category": "Indicators",
+    "en": "Appointments for consultations with the OSC Unit.",
+    "ms": "Tempahan temujanji perundingan dengan Unit OSC."
+  },
+  {
+    "category": "Indicators",
+    "en": "Strata Management Services",
+    "ms": "Perkhidmatan Pengurusan Strata"
+  },
+  {
+    "category": "Indicators",
+    "en": "Information, guidelines and strata management forms (download and submit at the counter).",
+    "ms": "Maklumat, garis panduan dan borang pengurusan strata (muat turun, hantar di kaunter)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Business Premises Rental Services",
+    "ms": "Perkhidmatan Sewaan Premis Perniagaan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Information and business premises rental forms (submit at the counter).",
+    "ms": "Maklumat dan borang sewaan premis perniagaan (hantar di kaunter)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Electronic Submission of Planning Permission Applications",
+    "ms": "Penyerahan e-Permohonan Pelan KM"
+  },
+  {
+    "category": "Indicators",
+    "en": "Planning permission applications submitted through OSC 3.0 Plus (Jan–Dec 2025).",
+    "ms": "Pelan Kebenaran Merancang diserah melalui OSC 3.0 Plus (Jan-Dis 2025)."
+  },
+  {
+    "category": "Indicators",
+    "en": "Electronic Submission of Planning Permission Amendments",
+    "ms": "Penyerahan e-Permohonan Pindaan KM"
+  },
+  {
+    "category": "Indicators",
+    "en": "Pindaan Kebenaran Merancang secara elektronik.",
+    "ms": "Electronic amendments to planning permission applications."
+  },
+  {
+    "category": "Indicators",
+    "en": "Electronic Submission of Engineering Plan Applications",
+    "ms": "Penyerahan e-Permohonan Pelan Kejuruteraan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Electronic submission of engineering plans (infrastructure, buildings and landscaping).",
+    "ms": "Pelan kejuruteraan (infra, bangunan, landskap) secara elektronik."
+  },
+  {
+    "category": "Indicators",
+    "en": "Geographic information sharing: current land use, zoning, boundaries and MBIP inventory.",
+    "ms": "Perkongsian maklumat geografi: guna tanah semasa, zoning, sempadan, inventori MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "eProcurement System",
+    "ms": "Sistem ePerolehan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Sale and appointment through MBIP quotations/tenders.",
+    "ms": "Penjualan dan lantikan sebut harga / tender MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "Portal Rasmi MBIP",
+    "ms": "Official MBIP Portal"
+  },
+  {
+    "category": "Indicators",
+    "en": "List of services, tax information, complaints, payments, tenders, news and announcements.",
+    "ms": "Senarai perkhidmatan, info cukai, aduan, bayaran, tender, berita dan pengumuman."
+  },
+  {
+    "category": "Indicators",
+    "en": "A platform for renting halls and public facilities, with area and capacity information.",
+    "ms": "Platform sewaan dewan dan fasiliti awam beserta keluasan dan kepadatan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Access to resources and reference materials.",
+    "ms": "Akses kepada sumber dan bahan rujukan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Online payment system.",
+    "ms": "Sistem pembayaran atas talian."
+  },
+  {
+    "category": "Indicators",
+    "en": "Waste Management Schedule (SWM Environment)",
+    "ms": "Jadual Pengurusan Sisa (SWM Environment)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Check the waste collection schedule within the MBIP area.",
+    "ms": "Semakan jadual kutipan sisa dalam kawasan MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "List of payments residents can make to MBIP.",
+    "ms": "Senarai pembayaran yang boleh dibuat penduduk kepada MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "Tax checking and payment.",
+    "ms": "Semakan dan bayaran cukai."
+  },
+  {
+    "category": "Indicators",
+    "en": "Resident complaints and feedback system.",
+    "ms": "Sistem aduan dan maklum balas penduduk."
+  },
+  {
+    "category": "Indicators",
+    "en": "Pembaharuan Lesen Peniaga (Awam@MBIP)",
+    "ms": "Business Licence Renewal (Awam@MBIP)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Check and pay for business licence renewals.",
+    "ms": "Semakan dan bayaran pembaharuan lesen peniaga."
+  },
+  {
+    "category": "Indicators",
+    "en": "Registration and checking of job applications.",
+    "ms": "Pendaftaran dan semakan permohonan jawatan kosong."
+  },
+  {
+    "category": "Indicators",
+    "en": "Hawker Licence Services (SmartPenjaja@MBIP)",
+    "ms": "Perkhidmatan Lesen Penjaja (SmartPenjaja@MBIP)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Check and pay for hawker licences.",
+    "ms": "Semakan dan bayaran lesen penjaja."
+  },
+  {
+    "category": "General",
+    "en": "(opens in a new tab)",
+    "ms": "(dibuka dalam tab baharu)"
+  },
+  {
+    "category": "General",
+    "en": "Sample",
+    "ms": "Contoh"
+  },
+  {
+    "category": "General",
+    "en": "No data available",
+    "ms": "Tiada data tersedia"
+  },
+  {
+    "category": "General",
+    "en": "Reset",
+    "ms": "Tetapkan Semula"
+  },
+  {
+    "category": "General",
+    "en": "View all",
+    "ms": "Lihat semua"
+  },
+  {
+    "category": "General",
+    "en": "Back",
+    "ms": "Kembali"
+  },
+  {
+    "category": "General",
+    "en": "Next",
+    "ms": "Seterusnya"
+  },
+  {
+    "category": "General",
+    "en": "Previous",
+    "ms": "Sebelumnya"
+  },
+  {
+    "category": "General",
+    "en": "Active initiative",
+    "ms": "Inisiatif aktif"
+  },
+  {
+    "category": "General",
+    "en": "View domain",
+    "ms": "Lihat domain"
+  },
+  {
+    "category": "General",
+    "en": "Loading",
+    "ms": "Sedang dimuatkan"
+  },
+  {
+    "category": "General",
+    "en": "Close",
+    "ms": "Tutup"
+  },
+  {
+    "category": "General",
+    "en": "Open menu",
+    "ms": "Buka menu"
+  },
+  {
+    "category": "General",
+    "en": "Switch to light mode",
+    "ms": "Tukar kepada mod cerah"
+  },
+  {
+    "category": "General",
+    "en": "Switch to dark mode",
+    "ms": "Tukar kepada mod gelap"
+  },
+  {
+    "category": "General",
+    "en": "Showing",
+    "ms": "Memaparkan"
+  },
+  {
+    "category": "General",
+    "en": "Date",
+    "ms": "Tarikh"
+  },
+  {
+    "category": "General",
+    "en": "Category",
+    "ms": "Kategori"
+  },
+  {
+    "category": "General",
+    "en": "Domain",
+    "ms": "Domain"
+  },
+  {
+    "category": "General",
+    "en": "Source",
+    "ms": "Sumber"
+  },
+  {
+    "category": "General",
+    "en": "Latest",
+    "ms": "Terkini"
+  },
+  {
+    "category": "General",
+    "en": "Published",
+    "ms": "Diterbitkan"
+  },
+  {
+    "category": "General",
+    "en": "Draft",
+    "ms": "Draf"
+  },
+  {
+    "category": "General",
+    "en": "minutes",
+    "ms": "minit"
+  },
+  {
+    "category": "General",
+    "en": "min read",
+    "ms": "min bacaan"
+  },
+  {
+    "category": "Home",
+    "en": "People and places give them purpose.",
+    "ms": "Masyarakat dan tempat memberikan makna kepadanya."
+  },
+  {
+    "category": "Achievements",
+    "en": "Illustrative content awaiting an official award record.",
+    "ms": "Kandungan ilustrasi yang menunggu rekod anugerah rasmi."
+  },
+  {
+    "category": "Gallery",
+    "en": "This photo could not be loaded.",
+    "ms": "Foto ini tidak dapat dimuatkan."
+  },
+  {
+    "category": "Governance",
+    "en": "Simplified coordination view.",
+    "ms": "Paparan penyelarasan ringkas."
+  },
+  {
+    "category": "Journey",
+    "en": "Each milestone builds on the last, shaping a city that is more connected, efficient and liveable.",
+    "ms": "Setiap pencapaian dibina daripada usaha sebelumnya untuk membentuk bandar yang lebih terhubung, cekap dan selesa didiami."
+  },
+  {
+    "category": "Journey",
+    "en": "Dates, descriptions and phase statuses await confirmation against official records.",
+    "ms": "Tarikh, penerangan dan status fasa menunggu pengesahan berdasarkan rekod rasmi."
+  },
+  {
+    "category": "ParkMax",
+    "en": "It lets users pay parking charges online, buy e-coupons and check their parking balance conveniently from a mobile device, making everyday parking simpler and more accessible.",
+    "ms": "Pengguna boleh membayar parkir dalam talian, membeli e-kupon dan menyemak baki parkir dengan mudah melalui peranti mudah alih."
+  },
+  {
+    "category": "Indicators",
+    "en": "Availability does not establish achievement.",
+    "ms": "Ketersediaan tidak bermaksud pencapaian telah disahkan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Weights and indicator counts follow the supplied portal matrix.",
+    "ms": "Pemberat dan bilangan indikator mengikut matriks portal yang dibekalkan."
+  },
+  {
+    "category": "Ratings",
+    "en": "The reference describes Putrajaya systems.",
+    "ms": "Rujukan ini menerangkan sistem di Putrajaya."
+  },
+  {
+    "category": "Ratings",
+    "en": "Their system counts and certifications are not asserted for MBIP.",
+    "ms": "Bilangan sistem dan pensijilan tersebut tidak dinyatakan sebagai pencapaian MBIP."
+  },
+  {
+    "category": "Indicators",
+    "en": "These percentages are measurements, not achievement or completion scores.",
+    "ms": "Peratusan ini ialah ukuran, bukan skor pencapaian atau penyelesaian."
+  },
+  {
+    "category": "Indicators",
+    "en": "The percentage of city services that are accessible and can be requested online, reflecting the city's digital service delivery capabilities.",
+    "ms": "Peratusan perkhidmatan bandar yang boleh diakses dan dimohon dalam talian, yang mencerminkan keupayaan penyampaian perkhidmatan digital bandar."
+  },
+  {
+    "category": "Indicators",
+    "en": "These percentages are measurements, not achievement or completion scores. Targets, achievement status and assessment progress are not supplied by this workbook.",
+    "ms": "Peratusan ini ialah ukuran, bukan skor pencapaian atau penyelesaian. Sasaran, status pencapaian dan kemajuan penilaian tidak disediakan dalam buku kerja ini."
+  },
+  {
+    "category": "Indicators",
+    "en": "Map locations and information displayed are for demonstration purposes only and may not represent official MBIP data.",
+    "ms": "Lokasi dan maklumat pada peta dipaparkan untuk tujuan demonstrasi sahaja dan mungkin tidak mewakili data rasmi MBIP."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Waste Vehicles with System",
+    "ms": "Kenderaan Kutipan Sisa dengan Sistem"
+  },
+  {
+    "category": "Indicators",
+    "en": "Smart Streetlight (Performance System)",
+    "ms": "Lampu Jalan Pintar (Sistem Prestasi)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Smart Energy Meter (Commercial & Industrial)",
+    "ms": "Meter Tenaga Pintar (Komersial dan Industri)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Smart Energy Meter (Home / Domestic)",
+    "ms": "Meter Tenaga Pintar (Kediaman)"
+  },
+  {
+    "category": "Indicators",
+    "en": "Pedestrian Crossing with Signals",
+    "ms": "Lintasan Pejalan Kaki dengan Isyarat"
+  },
+  {
+    "category": "Indicators",
+    "en": "Micro Mobility - Sharing Services",
+    "ms": "Perkhidmatan Perkongsian Mobiliti Mikro"
+  },
+  {
+    "category": "Indicators",
+    "en": "Budget for Bridging Digital Divide",
+    "ms": "Peruntukan untuk Merapatkan Jurang Digital"
+  },
+  {
+    "category": "About",
+    "en": "These figures provide a simple overview of the city and its development priorities.",
+    "ms": "Angka ini memberikan gambaran ringkas tentang bandar dan keutamaan pembangunannya."
+  },
+  {
+    "category": "Smart Living",
+    "en": "Opening the door to smarter living.",
+    "ms": "Membuka ruang kepada kehidupan yang lebih pintar."
+  },
+  {
+    "category": "Smart People",
+    "en": "Connecting people and possibilities.",
+    "ms": "Menghubungkan masyarakat dengan pelbagai peluang."
+  },
+  {
+    "category": "News",
+    "en": "2,000 more CCTVs for Iskandar Puteri",
+    "ms": "2,000 Kamera Litar Tertutup Tambahan untuk Iskandar Puteri"
+  },
+  {
+    "category": "News",
+    "en": "ITMax expands Johor footprint with RM79.9mil 'smart' order from Iskandar Puteri authority",
+    "ms": "ITMax memperluas kehadirannya di Johor melalui pesanan pintar bernilai RM79.9 juta daripada pihak berkuasa Iskandar Puteri"
+  },
+  {
+    "category": "News",
+    "en": "MBIP rolls out safe city initiative",
+    "ms": "MBIP Memulakan Inisiatif Bandar Selamat"
+  },
+  {
+    "category": "Indicators",
+    "en": "Smart Energy Meter",
+    "ms": "Meter Tenaga Pintar"
+  },
+  {
+    "category": "Indicators",
+    "en": "kategori Energy",
+    "ms": "kategori Tenaga"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Choose your app store.",
+    "ms": "Pilih kedai aplikasi untuk memuat turun ParkMax."
+  },
+  {
+    "category": "Indicators",
+    "en": "E-Payment to the City",
+    "ms": "E-Pembayaran kepada Pihak Berkuasa Tempatan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Budget for Special Need",
+    "ms": "Peruntukan untuk Keperluan Khas"
+  },
+  {
+    "category": "Home",
+    "en": "Towards a smarter, sustainable and liveable city",
+    "ms": "Ke arah bandar yang lebih pintar, mampan dan selesa didiami"
+  },
+  {
+    "category": "Home",
+    "en": "Harnessing technology, innovation and sustainability to build a smarter future for our community.",
+    "ms": "Memanfaatkan teknologi, inovasi dan kelestarian untuk membina masa depan yang lebih pintar bagi komuniti kita."
+  },
+  {
+    "category": "Home",
+    "en": "Explore our smart city",
+    "ms": "Terokai bandar pintar kami"
+  },
+  {
+    "category": "Home",
+    "en": "A smart city uses technology, data and innovation to improve quality of life, public services and urban sustainability. In Iskandar Puteri, this concept is implemented through smart city domains, initiatives and strategic collaborations that support a more connected, efficient and sustainable city.",
+    "ms": "Bandar pintar menggunakan teknologi, data dan inovasi untuk meningkatkan kualiti hidup, perkhidmatan awam dan kemampanan bandar. Di Iskandar Puteri, konsep ini diterapkan melalui domain bandar pintar, inisiatif dan kerjasama strategik yang menyokong bandar yang lebih terhubung, cekap dan mampan."
+  },
+  {
+    "category": "Home",
+    "en": "Johor Smart City Blueprint Roadmap 2022–2030",
+    "ms": "Pelan Hala Tuju Bandar Pintar Johor 2022–2030"
+  },
+  {
+    "category": "Home",
+    "en": "The roadmap guides smart city development across four phases, from blueprint preparation and planning to implementation, monitoring and continuous improvement.",
+    "ms": "Pelan hala tuju ini memandu pembangunan bandar pintar melalui empat fasa, daripada penyediaan pelan tindakan dan perancangan hingga pelaksanaan, pemantauan dan penambahbaikan berterusan."
+  },
+  {
+    "category": "About",
+    "en": "Building a smarter, more sustainable and liveable city through innovation, technology and community collaboration.",
+    "ms": "Membangunkan bandar yang lebih pintar, mampan dan selesa didiami melalui inovasi, teknologi dan kerjasama komuniti."
+  },
+  {
+    "category": "About",
+    "en": "A smart city brings technology, data and people together to solve everyday urban challenges. Connected services help a city use resources wisely, protect its environment and improve quality of life.",
+    "ms": "Bandar pintar menghimpunkan teknologi, data dan masyarakat untuk menangani cabaran bandar seharian. Perkhidmatan yang saling berhubung membantu bandar menggunakan sumber dengan bijak, melindungi alam sekitar dan meningkatkan kualiti hidup."
+  },
+  {
+    "category": "About",
+    "en": "From easier access to public services to more efficient transport, the purpose is simple: a better place to live, work and grow.",
+    "ms": "Daripada akses perkhidmatan awam yang lebih mudah hingga pengangkutan yang lebih cekap, matlamatnya mudah: menjadikan bandar tempat yang lebih baik untuk didiami, bekerja dan berkembang."
+  },
+  {
+    "category": "About",
+    "en": "Majlis Bandaraya Iskandar Puteri (MBIP) connects urban development with digital services, environmental responsibility and community participation.",
+    "ms": "Majlis Bandaraya Iskandar Puteri (MBIP) menghubungkan pembangunan bandar dengan perkhidmatan digital, tanggungjawab terhadap alam sekitar dan penyertaan komuniti."
+  },
+  {
+    "category": "About",
+    "en": "Seven smart city domains bring these priorities together—from governance and economic opportunity to everyday living, people, mobility, the environment and infrastructure.",
+    "ms": "Tujuh domain bandar pintar menyatukan keutamaan ini—daripada tadbir urus dan peluang ekonomi kepada kehidupan harian, masyarakat, mobiliti, alam sekitar dan infrastruktur."
+  },
+  {
+    "category": "About",
+    "en": "Explore the seven domains",
+    "ms": "Terokai tujuh domain"
+  },
+  {
+    "category": "About",
+    "en": "Discover key facts about Iskandar Puteri, from its population and urban landscape to its smart city development. These figures provide a simple overview of the city and its development priorities.",
+    "ms": "Ketahui fakta utama tentang Iskandar Puteri, daripada jumlah penduduk dan landskap bandar hingga pembangunan bandar pintarnya. Angka ini memberikan gambaran ringkas tentang bandar dan keutamaan pembangunannya."
+  },
+  {
+    "category": "About",
+    "en": "Note: Figures shown are illustrative dummy data for demonstration purposes only.",
+    "ms": "Nota: Angka yang dipaparkan ialah data contoh untuk tujuan demonstrasi sahaja."
+  },
+  {
+    "category": "Domains",
+    "en": "Explore smart city domains",
+    "ms": "Terokai domain bandar pintar"
+  },
+  {
+    "category": "Domains",
+    "en": "Smart City Domains organise the development of Smart Iskandar Puteri into key focus areas. Together, they help us measure progress, identify opportunities and guide initiatives towards a smarter, more sustainable and liveable city.",
+    "ms": "Domain Bandar Pintar menyusun pembangunan Iskandar Puteri Pintar kepada bidang tumpuan utama. Domain ini membantu mengukur kemajuan, mengenal pasti peluang dan memandu inisiatif ke arah bandar yang lebih pintar, mampan dan selesa didiami."
+  },
+  {
+    "category": "Domains",
+    "en": "Discover domain indicators",
+    "ms": "Terokai indikator domain"
+  },
+  {
+    "category": "Achievements",
+    "en": "Smart City Excellence Recognition",
+    "ms": "Pengiktirafan Kecemerlangan Bandar Pintar"
+  },
+  {
+    "category": "Achievements",
+    "en": "Recognising connected, sustainable and people-centred smart city development.",
+    "ms": "Mengiktiraf pembangunan bandar pintar yang terhubung, mampan dan mengutamakan masyarakat."
+  },
+  {
+    "category": "Achievements",
+    "en": "20 sample achievements",
+    "ms": "20 pencapaian contoh"
+  },
+  {
+    "category": "Gallery",
+    "en": "Explore images of city development, smart initiatives and a more connected Iskandar Puteri.",
+    "ms": "Terokai foto pembangunan bandar, inisiatif pintar dan Iskandar Puteri yang semakin terhubung."
+  },
+  {
+    "category": "Gallery",
+    "en": "Explore photo albums",
+    "ms": "Terokai album foto"
+  },
+  {
+    "category": "Gallery",
+    "en": "Try another keyword or year.",
+    "ms": "Cuba kata kunci atau tahun yang lain."
+  },
+  {
+    "category": "Governance",
+    "en": "MBIP's Smart City Unit connects planning, technology and collaboration to address urban challenges and improve residents' quality of life.",
+    "ms": "Unit Bandar Pintar MBIP menghubungkan perancangan, teknologi dan kerjasama untuk menangani cabaran bandar serta meningkatkan kualiti hidup penduduk."
+  },
+  {
+    "category": "Governance",
+    "en": "Explore our governance",
+    "ms": "Terokai tadbir urus kami"
+  },
+  {
+    "category": "Governance",
+    "en": "Governance overview",
+    "ms": "Gambaran keseluruhan tadbir urus"
+  },
+  {
+    "category": "Governance",
+    "en": "The Smart City Unit (Unit Bandar Pintar) of Majlis Bandaraya Iskandar Puteri guides smart city planning and development under the supervision of the Mayor.",
+    "ms": "Unit Bandar Pintar Majlis Bandaraya Iskandar Puteri memandu perancangan dan pembangunan bandar pintar di bawah penyeliaan Datuk Bandar."
+  },
+  {
+    "category": "Governance",
+    "en": "Working with council departments and partners, it connects technology with urban needs to improve public services and quality of life.",
+    "ms": "Dengan bekerjasama bersama jabatan majlis dan rakan kongsi, unit ini menghubungkan teknologi dengan keperluan bandar untuk menambah baik perkhidmatan awam dan kualiti hidup."
+  },
+  {
+    "category": "Governance",
+    "en": "Read MBIP’s Smart City Unit profile ↗",
+    "ms": "Baca profil Unit Bandar Pintar MBIP ↗"
+  },
+  {
+    "category": "Governance",
+    "en": "Select a node to explore its role.",
+    "ms": "Pilih nod untuk melihat peranannya."
+  },
+  {
+    "category": "Governance",
+    "en": "Provides oversight of the Smart City Unit and the city’s smart development direction.",
+    "ms": "Memberi hala tuju dan penyeliaan terhadap Unit Bandar Pintar serta arah pembangunan pintar bandar."
+  },
+  {
+    "category": "Governance",
+    "en": "Connects planning, implementation and monitoring across departments and partners, while supporting smart city policies and governance committees.",
+    "ms": "Menghubungkan perancangan, pelaksanaan dan pemantauan merentas jabatan serta rakan kongsi, di samping menyokong dasar bandar pintar dan jawatankuasa tadbir urus."
+  },
+  {
+    "category": "Governance",
+    "en": "The unit coordinates with council departments on smart city projects, operations and service digitalisation.",
+    "ms": "Unit ini menyelaras projek bandar pintar, operasi dan pendigitalan perkhidmatan bersama jabatan majlis."
+  },
+  {
+    "category": "Governance",
+    "en": "Coordination with public agencies connects local initiatives with wider smart city plans.",
+    "ms": "Penyelarasan dengan agensi awam menghubungkan inisiatif tempatan dengan pelan bandar pintar yang lebih luas."
+  },
+  {
+    "category": "Governance",
+    "en": "The unit works with external stakeholders to coordinate smart city initiatives and assess suitable solutions.",
+    "ms": "Unit ini bekerjasama dengan pihak berkepentingan luar untuk menyelaras inisiatif bandar pintar dan menilai penyelesaian yang sesuai."
+  },
+  {
+    "category": "Governance",
+    "en": "Simplified coordination view. The lower nodes show collaboration groups, not formal reporting lines.",
+    "ms": "Paparan penyelarasan ringkas. Nod di bahagian bawah menunjukkan kumpulan kerjasama, bukan hubungan pelaporan rasmi."
+  },
+  {
+    "category": "Governance",
+    "en": "Guide development in line with state and local plans, support smart city policies and assist relevant governance committees.",
+    "ms": "Memandu pembangunan selaras dengan pelan negeri dan tempatan, menyokong dasar bandar pintar serta membantu jawatankuasa tadbir urus yang berkaitan."
+  },
+  {
+    "category": "Governance",
+    "en": "Facilitate digital infrastructure and support the digitalisation of council operations and public services.",
+    "ms": "Memudah cara pembangunan infrastruktur digital serta menyokong pendigitalan operasi majlis dan perkhidmatan awam."
+  },
+  {
+    "category": "Governance",
+    "en": "Develop data resources and analytics to support informed planning and decisions.",
+    "ms": "Membangunkan sumber data dan analitik untuk menyokong perancangan serta keputusan berasaskan maklumat."
+  },
+  {
+    "category": "Governance",
+    "en": "Coordinate projects with departments, agencies and external stakeholders, and monitor implementation progress.",
+    "ms": "Menyelaras projek bersama jabatan, agensi dan pihak berkepentingan luar serta memantau kemajuan pelaksanaan."
+  },
+  {
+    "category": "Governance",
+    "en": "Plan and manage IPCCC operations to support city monitoring and operational coordination.",
+    "ms": "Merancang dan mengurus operasi IPCCC untuk menyokong pemantauan bandar dan penyelarasan operasi."
+  },
+  {
+    "category": "Governance",
+    "en": "See all smart city initiatives",
+    "ms": "Lihat semua inisiatif bandar pintar"
+  },
+  {
+    "category": "Governance",
+    "en": "Progress through partnership",
+    "ms": "Kemajuan melalui kerjasama"
+  },
+  {
+    "category": "Governance",
+    "en": "State direction and regional collaboration connect Iskandar Puteri to a wider smart city network.",
+    "ms": "Hala tuju negeri dan kerjasama serantau menghubungkan Iskandar Puteri dengan rangkaian bandar pintar yang lebih luas."
+  },
+  {
+    "category": "Governance",
+    "en": "The Johor Smart City Blueprint provides the state-level direction for local smart city development.",
+    "ms": "Pelan Induk Bandar Pintar Johor menetapkan hala tuju negeri bagi pembangunan bandar pintar di peringkat tempatan."
+  },
+  {
+    "category": "Governance",
+    "en": "Read MBIP’s collaboration overview ↗",
+    "ms": "Baca ringkasan kerjasama MBIP ↗"
+  },
+  {
+    "category": "Governance",
+    "en": "Regional collaboration connects local smart city efforts across Iskandar Malaysia.",
+    "ms": "Kerjasama serantau menghubungkan usaha bandar pintar tempatan di seluruh Iskandar Malaysia."
+  },
+  {
+    "category": "Governance",
+    "en": "A fellow local authority in the Iskandar Malaysia Smart City network.",
+    "ms": "Pihak berkuasa tempatan lain dalam rangkaian Bandar Pintar Iskandar Malaysia."
+  },
+  {
+    "category": "Governance",
+    "en": "A fellow local authority contributing to the regional smart city network.",
+    "ms": "Pihak berkuasa tempatan lain yang menyumbang kepada rangkaian bandar pintar serantau."
+  },
+  {
+    "category": "Journey",
+    "en": "Explore the key milestones, programmes and developments that have shaped Iskandar Puteri’s transformation towards a smarter, more sustainable and connected city.",
+    "ms": "Terokai pencapaian penting, program dan pembangunan yang membentuk perubahan Iskandar Puteri ke arah bandar yang lebih pintar, mampan dan terhubung."
+  },
+  {
+    "category": "Journey",
+    "en": "Follow our journey",
+    "ms": "Ikuti perjalanan kami"
+  },
+  {
+    "category": "Journey",
+    "en": "From vision to a connected city",
+    "ms": "Daripada visi kepada bandar terhubung"
+  },
+  {
+    "category": "Journey",
+    "en": "Smart City Iskandar Puteri has evolved step by step through careful planning, collaboration between stakeholders, the adoption of technology and a continued commitment to sustainable development. Each milestone builds on the last, shaping a city that is more connected, efficient and liveable.",
+    "ms": "Bandar Pintar Iskandar Puteri berkembang secara berperingkat melalui perancangan teliti, kerjasama pihak berkepentingan, penggunaan teknologi dan komitmen berterusan terhadap pembangunan mampan. Setiap pencapaian membina asas bagi bandar yang lebih terhubung, cekap dan selesa didiami."
+  },
+  {
+    "category": "Journey",
+    "en": "Milestones along the way",
+    "ms": "Pencapaian penting sepanjang perjalanan"
+  },
+  {
+    "category": "Journey",
+    "en": "Major milestones in the development of Smart City Iskandar Puteri.",
+    "ms": "Pencapaian utama dalam pembangunan Bandar Pintar Iskandar Puteri."
+  },
+  {
+    "category": "Journey",
+    "en": "Early Smart City Development Direction",
+    "ms": "Hala Tuju Awal Pembangunan Bandar Pintar"
+  },
+  {
+    "category": "Journey",
+    "en": "The first direction set for developing Iskandar Puteri with smart city thinking.",
+    "ms": "Hala tuju awal bagi membangunkan Iskandar Puteri berteraskan pendekatan bandar pintar."
+  },
+  {
+    "category": "Journey",
+    "en": "Strengthening Urban Innovation and Planning",
+    "ms": "Memperkukuh Inovasi dan Perancangan Bandar"
+  },
+  {
+    "category": "Journey",
+    "en": "Stronger planning and innovation practices to guide the city’s growth.",
+    "ms": "Amalan perancangan dan inovasi yang lebih kukuh untuk memandu pertumbuhan bandar."
+  },
+  {
+    "category": "Journey",
+    "en": "Expansion of Smart City Initiatives",
+    "ms": "Perluasan Inisiatif Bandar Pintar"
+  },
+  {
+    "category": "Journey",
+    "en": "Smart city initiatives broadened across more areas of city life.",
+    "ms": "Inisiatif bandar pintar diperluas kepada lebih banyak bidang kehidupan bandar."
+  },
+  {
+    "category": "Journey",
+    "en": "Greater Focus on Smart and Sustainable Development",
+    "ms": "Tumpuan Lebih Besar pada Pembangunan Pintar dan Mampan"
+  },
+  {
+    "category": "Journey",
+    "en": "Sustainability became a clearer priority alongside smart city growth.",
+    "ms": "Kelestarian menjadi keutamaan yang semakin jelas seiring perkembangan bandar pintar."
+  },
+  {
+    "category": "Journey",
+    "en": "Smart City Framework Alignment",
+    "ms": "Penyelarasan Kerangka Bandar Pintar"
+  },
+  {
+    "category": "Journey",
+    "en": "Local efforts aligned with a wider smart city framework.",
+    "ms": "Usaha tempatan diselaraskan dengan kerangka bandar pintar yang lebih luas."
+  },
+  {
+    "category": "Journey",
+    "en": "Digital Services and Smart Infrastructure Development",
+    "ms": "Pembangunan Perkhidmatan Digital dan Infrastruktur Pintar"
+  },
+  {
+    "category": "Journey",
+    "en": "Smart City Programme Expansion",
+    "ms": "Perluasan Program Bandar Pintar"
+  },
+  {
+    "category": "Journey",
+    "en": "The smart city programme widened its scope and reach.",
+    "ms": "Skop dan jangkauan program bandar pintar diperluas."
+  },
+  {
+    "category": "Journey",
+    "en": "Johor Smart City Blueprint Implementation",
+    "ms": "Pelaksanaan Pelan Induk Bandar Pintar Johor"
+  },
+  {
+    "category": "Journey",
+    "en": "Implementation of the Johor Smart City Blueprint began.",
+    "ms": "Pelaksanaan Pelan Induk Bandar Pintar Johor bermula."
+  },
+  {
+    "category": "Journey",
+    "en": "Initiatives are delivered, coordinated and monitored across the city.",
+    "ms": "Inisiatif dilaksanakan, diselaras dan dipantau di seluruh bandar."
+  },
+  {
+    "category": "Journey",
+    "en": "Smart City initiatives launched",
+    "ms": "Inisiatif Bandar Pintar Dilaksanakan"
+  },
+  {
+    "category": "Journey",
+    "en": "Initiatives introduced across the seven domains.",
+    "ms": "Inisiatif diperkenalkan merentasi tujuh domain."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Browse the initiatives driving Smart City Iskandar Puteri across governance, economy, living, people, mobility, environment, and infrastructure.",
+    "ms": "Lihat inisiatif yang memacu Bandar Pintar Iskandar Puteri merentasi tadbir urus, ekonomi, kehidupan, masyarakat, mobiliti, alam sekitar dan infrastruktur."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Explore our initiatives",
+    "ms": "Terokai inisiatif kami"
+  },
+  {
+    "category": "Initiatives",
+    "en": "A digital smart parking solution that makes parking payment, e-coupon purchase and balance checking easier, faster and more convenient for users in Iskandar Puteri.",
+    "ms": "Penyelesaian parkir pintar digital yang memudahkan pembayaran parkir, pembelian e-kupon dan semakan baki dengan lebih pantas serta mudah untuk pengguna di Iskandar Puteri."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Smart Waste Management",
+    "ms": "Pengurusan Sisa Pintar"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Try another keyword, domain or status.",
+    "ms": "Cuba kata kunci, domain atau status yang lain."
+  },
+  {
+    "category": "News",
+    "en": "Stay updated with the latest news, events and announcements on Smart Iskandar Puteri.",
+    "ms": "Ikuti berita terkini, acara dan pengumuman tentang Iskandar Puteri Pintar."
+  },
+  {
+    "category": "News",
+    "en": "Read the latest news",
+    "ms": "Baca berita terkini"
+  },
+  {
+    "category": "News",
+    "en": "Latest updates on Smart Iskandar Puteri’s initiatives, collaborations and achievements.",
+    "ms": "Berita terkini tentang inisiatif, kerjasama dan pencapaian Smart Iskandar Puteri."
+  },
+  {
+    "category": "News",
+    "en": "Browse news, events and announcements related to Smart Iskandar Puteri.",
+    "ms": "Lihat berita, acara dan pengumuman berkaitan Iskandar Puteri Pintar."
+  },
+  {
+    "category": "ParkMax",
+    "en": "Smart Mobility Initiative",
+    "ms": "Inisiatif Mobiliti Pintar"
+  },
+  {
+    "category": "ParkMax",
+    "en": "ParkMax@MBIP is a digital parking application that supports smart mobility in Iskandar Puteri. It lets users pay parking charges online, buy e-coupons and check their parking balance conveniently from a mobile device, making everyday parking simpler and more accessible.",
+    "ms": "ParkMax@MBIP ialah aplikasi parkir digital yang menyokong mobiliti pintar di Iskandar Puteri. Pengguna boleh membayar parkir dalam talian, membeli e-kupon dan menyemak baki melalui peranti mudah alih, sekali gus memudahkan urusan parkir harian."
+  },
+  {
+    "category": "ParkMax",
+    "en": "ParkMax app screens showing the available services and parking journey.",
+    "ms": "Paparan aplikasi ParkMax yang menunjukkan perkhidmatan dan proses parkir yang tersedia."
+  },
+  {
+    "category": "ParkMax",
+    "en": "More in Smart Mobility",
+    "ms": "Lagi tentang Mobiliti Pintar"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Explore Smart Mobility →",
+    "ms": "Terokai Mobiliti Pintar →"
+  },
+  {
+    "category": "Indicators",
+    "en": "Overall measurement",
+    "ms": "Ukuran keseluruhan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Verification status",
+    "ms": "Status pengesahan"
+  },
+  {
+    "category": "Indicators",
+    "en": "Calculation: (Numerator divided by denominator) multiplied by 100, rounded to two decimal places.",
+    "ms": "Pengiraan: (Pengangka dibahagikan dengan penyebut) didarab 100 dan dibundarkan kepada dua tempat perpuluhan."
+  },
+  {
+    "category": "Indicators",
+    "en": "Operating status is shown only when confirmed; inclusion does not by itself establish indicator achievement.",
+    "ms": "Status operasi dipaparkan hanya selepas disahkan; penyertaan sistem sahaja tidak membuktikan pencapaian indikator."
+  },
+  {
+    "category": "Smart Economy",
+    "en": "Supporting a vibrant, innovative and inclusive economy through digital services, entrepreneurship and a skilled workforce in Iskandar Puteri.",
+    "ms": "Menyokong ekonomi yang rancak, inovatif dan inklusif melalui perkhidmatan digital, keusahawanan dan tenaga kerja berkemahiran di Iskandar Puteri."
+  },
+  {
+    "category": "Domain pages",
+    "en": "Creating a more sustainable Iskandar Puteri through smart environmental management, recycling initiatives, green spaces and community-driven sustainability programmes.",
+    "ms": "Mewujudkan Iskandar Puteri yang lebih mampan melalui pengurusan alam sekitar pintar, inisiatif kitar semula, ruang hijau dan program kemampanan yang dipacu komuniti."
+  },
+  {
+    "category": "Smart Governance",
+    "en": "Transparent, efficient and responsive governance through digital public services, connected city information and community participation for a better Iskandar Puteri.",
+    "ms": "Tadbir urus yang telus, cekap dan responsif melalui perkhidmatan awam digital, maklumat bandar bersepadu dan penyertaan komuniti demi Iskandar Puteri yang lebih baik."
+  },
+  {
+    "category": "Smart Infrastructure",
+    "en": "Strengthening Iskandar Puteri’s urban infrastructure through intelligent systems, digital connectivity, integrated monitoring and technology-driven municipal services.",
+    "ms": "Memperkukuh infrastruktur bandar Iskandar Puteri melalui sistem pintar, ketersambungan digital, pemantauan bersepadu dan perkhidmatan perbandaran berasaskan teknologi."
+  },
+  {
+    "category": "Smart Living",
+    "en": "Supporting healthier, safer and more convenient everyday living through connected health, housing, recreation and community services in Iskandar Puteri.",
+    "ms": "Menyokong kehidupan harian yang lebih sihat, selamat dan mudah melalui perkhidmatan kesihatan, perumahan, rekreasi dan komuniti yang saling berhubung di Iskandar Puteri."
+  },
+  {
+    "category": "Smart Mobility",
+    "en": "Enhancing connectivity and accessibility through intelligent transportation, sustainable mobility solutions and digital services for a more efficient and connected Iskandar Puteri.",
+    "ms": "Meningkatkan kesalinghubungan dan kebolehcapaian melalui pengangkutan pintar, penyelesaian mobiliti mampan dan perkhidmatan digital demi Iskandar Puteri yang lebih cekap dan terhubung."
+  },
+  {
+    "category": "Smart People",
+    "en": "Empowering digitally literate, skilled and environmentally conscious communities through education, innovation and inclusive participation in Iskandar Puteri.",
+    "ms": "Memperkasa komuniti yang celik digital, berkemahiran dan peka terhadap alam sekitar melalui pendidikan, inovasi dan penyertaan inklusif di Iskandar Puteri."
+  },
+  {
+    "category": "Ratings",
+    "en": "Select a level to explore its criteria, evidence requirements and indicators.",
+    "ms": "Pilih tahap untuk melihat kriteria, keperluan bukti dan indikatornya."
+  },
+  {
+    "category": "Ratings",
+    "en": "The first level recognises the foundations of a smart city: a master plan, a dedicated unit, an initial dashboard and baseline indicator compliance.",
+    "ms": "Tahap pertama mengiktiraf asas bandar pintar: pelan induk, unit khusus, papan pemuka awal dan pematuhan asas indikator."
+  },
+  {
+    "category": "Ratings",
+    "en": "Expand each criterion for requirements and supporting evidence. English summaries of the Putrajaya reference are guidance, not confirmed MBIP assessment rules or results. Weights and indicator counts follow the supplied portal matrix.",
+    "ms": "Kembangkan setiap kriteria untuk melihat keperluan dan bukti sokongan. Ringkasan rujukan Putrajaya dalam bahasa Inggeris ialah panduan, bukan peraturan atau keputusan penilaian MBIP yang disahkan. Pemberat dan bilangan indikator mengikut matriks portal yang dibekalkan."
+  },
+  {
+    "category": "Ratings",
+    "en": "9 of 10 required indicators have published measurements. Availability does not establish achievement.",
+    "ms": "Ukuran bagi 9 daripada 10 indikator yang diperlukan telah diterbitkan. Ketersediaan data tidak membuktikan pencapaian."
+  },
+  {
+    "category": "Ratings",
+    "en": "10 required indicators · Evaluation year 2025. No achievement status is inferred from the measurements.",
+    "ms": "10 indikator diperlukan · Tahun penilaian 2025. Status pencapaian tidak disimpulkan daripada ukuran."
+  },
+  {
+    "category": "Ratings",
+    "en": "Level 1 achievement statuses confirmed by the portal owner. These are separate from measurement verification and publication.",
+    "ms": "Status pencapaian Tahap 1 disahkan oleh pemilik portal. Status ini berasingan daripada pengesahan dan penerbitan ukuran."
+  },
+  {
+    "category": "Ratings",
+    "en": "1 required indicator measurement(s) are awaiting publication. Published values under verification remain available for reference and are not achievement scores.",
+    "ms": "Ukuran bagi 1 indikator yang diperlukan masih menunggu penerbitan. Nilai yang telah diterbitkan tetapi masih dalam pengesahan kekal tersedia sebagai rujukan dan bukan skor pencapaian."
+  },
+  {
+    "category": "Ratings",
+    "en": "Level 2 has been achieved. Explore its reference requirements and indicator information.",
+    "ms": "Tahap 2 telah dicapai. Lihat keperluan rujukan dan maklumat indikatornya."
+  },
+  {
+    "category": "Ratings",
+    "en": "34 of 35 required indicators have published measurements. Availability does not establish achievement.",
+    "ms": "Ukuran bagi 34 daripada 35 indikator yang diperlukan telah diterbitkan. Ketersediaan data tidak membuktikan pencapaian."
+  },
+  {
+    "category": "Ratings",
+    "en": "Showing 25 new indicators (11–35); indicators 1–10 remain under Level 1. 35 indicators are required in total. No achievement status is inferred from the measurements.",
+    "ms": "Memaparkan 25 indikator baharu (11–35); indikator 1–10 kekal di bawah Tahap 1. Jumlah keseluruhan ialah 35 indikator. Status pencapaian tidak disimpulkan daripada ukuran."
+  },
+  {
+    "category": "Ratings",
+    "en": "Explore the reference requirements for this rating level. MBIP assessment results remain pending confirmation.",
+    "ms": "Lihat keperluan rujukan bagi tahap penarafan ini. Keputusan penilaian MBIP masih menunggu pengesahan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Indicator scope needs confirmation: the level overview lists 61, while its K3 evidence page refers to 63. This portal retains the supplied requirement of 63.",
+    "ms": "Skop indikator perlu disahkan: ringkasan tahap menyenaraikan 61, manakala halaman bukti K3 menyatakan 63. Portal ini mengekalkan keperluan 63 seperti yang dibekalkan."
+  },
+  {
+    "category": "Ratings",
+    "en": "The reference requirements above do not establish an MBIP score. Confirmed assessment results and supporting MBIP submissions are not yet available for this level.",
+    "ms": "Keperluan rujukan di atas tidak menetapkan skor MBIP. Keputusan penilaian dan dokumen sokongan MBIP yang disahkan belum tersedia bagi tahap ini."
+  },
+  {
+    "category": "Ratings",
+    "en": "Smart City Iskandar Puteri. All rights reserved.",
+    "ms": "Bandar Pintar Iskandar Puteri. Hak cipta terpelihara."
+  },
+  {
+    "category": "General",
+    "en": "What is a",
+    "ms": "Apakah itu"
+  },
+  {
+    "category": "Home",
+    "en": "Ideas in action",
+    "ms": "Idea yang dilaksanakan"
+  },
+  {
+    "category": "About",
+    "en": "Discover our city",
+    "ms": "Kenali bandar kami"
+  },
+  {
+    "category": "About",
+    "en": "A smarter city.",
+    "ms": "Bandar yang lebih pintar."
+  },
+  {
+    "category": "Achievements",
+    "en": "Awarded by",
+    "ms": "Dianugerahkan oleh"
+  },
+  {
+    "category": "Achievements",
+    "en": "All Levels",
+    "ms": "Semua peringkat"
+  },
+  {
+    "category": "Achievements",
+    "en": "View Gallery",
+    "ms": "Lihat galeri"
+  },
+  {
+    "category": "Gallery",
+    "en": "Load more",
+    "ms": "Muatkan lagi"
+  },
+  {
+    "category": "News",
+    "en": "Stay updated with the latest news, events and announcements",
+    "ms": "Ikuti berita, acara dan pengumuman terkini"
+  },
+  {
+    "category": "News",
+    "en": "on Smart Iskandar Puteri.",
+    "ms": "tentang Bandar Pintar Iskandar Puteri."
+  },
+  {
+    "category": "News",
+    "en": "All News",
+    "ms": "Semua berita"
+  },
+  {
+    "category": "News",
+    "en": "Samsung Takes Centre Stage at Iskandar Puteri Command Centre",
+    "ms": "Samsung Menjadi Tumpuan di Pusat Kawalan Iskandar Puteri"
+  },
+  {
+    "category": "News",
+    "en": "Johor integrates smart technology for safer, smarter cities",
+    "ms": "Johor Mengintegrasikan Teknologi Pintar demi Bandar yang Lebih Selamat dan Pintar"
+  },
+  {
+    "category": "News",
+    "en": "Iskandar Puteri's low-carbon push cuts 20 million kg in carbon emissions",
+    "ms": "Usaha rendah karbon Iskandar Puteri mengurangkan pelepasan karbon sebanyak 20 juta kg"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Other Services",
+    "ms": "Perkhidmatan Lain"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Get the app",
+    "ms": "Muat turun aplikasi"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Download ParkMax",
+    "ms": "Muat turun ParkMax"
+  },
+  {
+    "category": "ParkMax",
+    "en": "GET IT ON",
+    "ms": "Muat turun di"
+  },
+  {
+    "category": "ParkMax",
+    "en": "For Android",
+    "ms": "Untuk Android"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Download on the",
+    "ms": "Muat turun di"
+  },
+  {
+    "category": "Domain pages",
+    "en": "Featured domain",
+    "ms": "Domain pilihan"
+  },
+  {
+    "category": "Domain pages",
+    "en": "View indicator details",
+    "ms": "Lihat butiran indikator"
+  },
+  {
+    "category": "Domain pages",
+    "en": "Building a connected city.",
+    "ms": "Membina bandar yang terhubung."
+  },
+  {
+    "category": "Domain pages",
+    "en": "Strengthening Iskandar Puteri's urban infrastructure through intelligent systems, digital connectivity, integrated monitoring and technology-driven municipal services.",
+    "ms": "Memperkukuh infrastruktur bandar Iskandar Puteri melalui sistem pintar, ketersambungan digital, pemantauan bersepadu dan perkhidmatan perbandaran berasaskan teknologi."
+  },
+  {
+    "category": "Domain pages",
+    "en": "Refurbished / Renovated Public Building",
+    "ms": "Bangunan Awam yang Dibaik Pulih / Dinaik Taraf"
+  },
+  {
+    "category": "Domain pages",
+    "en": "White / Dead Zone on Telecommunication Connectivity",
+    "ms": "Zon Putih / Zon Mati Liputan Telekomunikasi"
+  },
+  {
+    "category": "Domain pages",
+    "en": "Online Booking (Public Recreation & Sports Facilities)",
+    "ms": "Tempahan Dalam Talian (Kemudahan Rekreasi dan Sukan Awam)"
+  },
+  {
+    "category": "Domain pages",
+    "en": "Preparing your journey…",
+    "ms": "Persediaan perjalanan anda…"
+  },
+  {
+    "category": "Indicators",
+    "en": "Delivered by",
+    "ms": "Disokong oleh"
+  },
+  {
+    "category": "Indicators",
+    "en": "Arithmetic matches the reported value; this does not confirm achievement.",
+    "ms": "Pengiraan sepadan dengan nilai yang dilaporkan; ini tidak mengesahkan pencapaian."
+  },
+  {
+    "category": "Indicators",
+    "en": "Reported: 366.29 Purata jam per aduan · 2025",
+    "ms": "Dilaporkan: 366.29 jam purata bagi setiap aduan · 2025"
+  },
+  {
+    "category": "Ratings",
+    "en": "At a glance",
+    "ms": "Sekilas pandang"
+  },
+  {
+    "category": "Ratings",
+    "en": "Level 1 at a glance",
+    "ms": "Tahap 1 sekilas pandang"
+  },
+  {
+    "category": "Ratings",
+    "en": "Level 2 at a glance",
+    "ms": "Tahap 2 sekilas pandang"
+  },
+  {
+    "category": "Ratings",
+    "en": "View indicators",
+    "ms": "Lihat indikator"
+  },
+  {
+    "category": "Ratings",
+    "en": "What Level 1 requires",
+    "ms": "Keperluan Tahap 1"
+  },
+  {
+    "category": "Ratings",
+    "en": "What Level 2 requires",
+    "ms": "Keperluan Tahap 2"
+  },
+  {
+    "category": "Ratings",
+    "en": "What Level 3 requires",
+    "ms": "Keperluan Tahap 3"
+  },
+  {
+    "category": "Ratings",
+    "en": "What Level 4 requires",
+    "ms": "Keperluan Tahap 4"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 1, K1",
+    "ms": "untuk Tahap 1, K1"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 1, K2",
+    "ms": "untuk Tahap 1, K2"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 1, K3",
+    "ms": "untuk Tahap 1, K3"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 1, K4",
+    "ms": "untuk Tahap 1, K4"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 2, K1",
+    "ms": "untuk Tahap 2, K1"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 2, K2",
+    "ms": "untuk Tahap 2, K2"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 2, K3",
+    "ms": "untuk Tahap 2, K3"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 2, K4",
+    "ms": "untuk Tahap 2, K4"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 3, K1",
+    "ms": "untuk Tahap 3, K1"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 3, K2",
+    "ms": "untuk Tahap 3, K2"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 3, K3",
+    "ms": "untuk Tahap 3, K3"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 3, K4",
+    "ms": "untuk Tahap 3, K4"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 4, K1",
+    "ms": "untuk Tahap 4, K1"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 4, K2",
+    "ms": "untuk Tahap 4, K2"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 4, K3",
+    "ms": "untuk Tahap 4, K3"
+  },
+  {
+    "category": "Ratings",
+    "en": "for Level 4, K4",
+    "ms": "untuk Tahap 4, K4"
+  },
+  {
+    "category": "Ratings",
+    "en": "Council, agency, community and industry participation.",
+    "ms": "Penyertaan majlis, agensi, komuniti dan industri."
+  },
+  {
+    "category": "Ratings",
+    "en": "ISO indicators mapped to rating levels.",
+    "ms": "Indikator ISO dipadankan dengan tahap penarafan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Implementation management and governance.",
+    "ms": "Pengurusan pelaksanaan dan tadbir urus."
+  },
+  {
+    "category": "Ratings",
+    "en": "MBIP submission, validation and criterion score: not confirmed by this reference.",
+    "ms": "Penyerahan MBIP, pengesahan dan skor kriteria: tidak disahkan oleh rujukan ini."
+  },
+  {
+    "category": "Ratings",
+    "en": "At least one committee meeting record for the assessment year.",
+    "ms": "Sekurang-kurangnya satu rekod mesyuarat jawatankuasa bagi tahun penilaian."
+  },
+  {
+    "category": "Ratings",
+    "en": "Demonstrate an operational initial dashboard or mini command centre.",
+    "ms": "Tunjukkan papan pemuka awal atau pusat arahan mini yang beroperasi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Substantiate the first ten ISO indicators.",
+    "ms": "Kemukakan bukti bagi sepuluh indikator ISO pertama."
+  },
+  {
+    "category": "Ratings",
+    "en": "Each indicator needs formal validation by its data provider.",
+    "ms": "Setiap indikator memerlukan pengesahan rasmi daripada pembekal datanya."
+  },
+  {
+    "category": "Ratings",
+    "en": "Assessment-year evidence and official data-provider confirmation.",
+    "ms": "Bukti bagi tahun penilaian dan pengesahan rasmi pembekal data."
+  },
+  {
+    "category": "Ratings",
+    "en": "Implementation maps with coordinates; links accessible to assessors.",
+    "ms": "Peta pelaksanaan berserta koordinat; pautan boleh diakses oleh penilai."
+  },
+  {
+    "category": "Ratings",
+    "en": "At least 75% of master-plan initiatives implemented",
+    "ms": "Sekurang-kurangnya 75% inisiatif pelan induk telah dilaksanakan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Implement at least 75% of master-plan initiatives across seven components.",
+    "ms": "Laksanakan sekurang-kurangnya 75% inisiatif pelan induk merentas tujuh komponen."
+  },
+  {
+    "category": "Ratings",
+    "en": "Active Smart City unit and committee",
+    "ms": "Unit dan jawatankuasa Bandar Pintar yang aktif"
+  },
+  {
+    "category": "Ratings",
+    "en": "Maintain an active smart-city unit or committee.",
+    "ms": "Kekalkan unit atau jawatankuasa bandar pintar yang aktif."
+  },
+  {
+    "category": "Ratings",
+    "en": "Maintain both an active smart-city unit and committee.",
+    "ms": "Kekalkan unit bandar pintar dan jawatankuasa yang aktif."
+  },
+  {
+    "category": "Ratings",
+    "en": "At least two committee meeting records for the assessment year.",
+    "ms": "Sekurang-kurangnya dua rekod mesyuarat jawatankuasa bagi tahun penilaian."
+  },
+  {
+    "category": "Ratings",
+    "en": "Demonstrate governance, engagement and recognition.",
+    "ms": "Tunjukkan tadbir urus, penglibatan dan pengiktirafan."
+  },
+  {
+    "category": "Ratings",
+    "en": "Briefing, collaboration and presentation records with photographs and details (1.5%).",
+    "ms": "Rekod taklimat, kerjasama dan pembentangan berserta gambar dan butiran (1.5%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Read K2 evidence reference",
+    "ms": "Baca rujukan bukti K2"
+  },
+  {
+    "category": "Ratings",
+    "en": "Combine data from connected systems (4%).",
+    "ms": "Gabungkan data daripada sistem yang saling berhubung (4%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Operations-room and dashboard photographs (2%).",
+    "ms": "Gambar bilik operasi dan papan pemuka (2%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Document the seven data-management components above (18%).",
+    "ms": "Dokumentasikan tujuh komponen pengurusan data di atas (18%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Read K3 evidence reference",
+    "ms": "Baca rujukan bukti K3"
+  },
+  {
+    "category": "Ratings",
+    "en": "63 MS ISO 37122:2019 indicators — scope to be confirmed",
+    "ms": "63 indikator MS ISO 37122:2019 — skop perlu disahkan"
+  },
+  {
+    "category": "Ratings",
+    "en": "Cover seven components with formally validated indicator evidence.",
+    "ms": "Liputi tujuh komponen dengan bukti indikator yang disahkan secara rasmi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Final master-plan review and digital transformation",
+    "ms": "Semakan akhir pelan induk dan transformasi digital"
+  },
+  {
+    "category": "Ratings",
+    "en": "Set out upcoming technology and innovation directions.",
+    "ms": "Huraikan hala tuju teknologi dan inovasi yang akan datang."
+  },
+  {
+    "category": "Ratings",
+    "en": "Technology and innovation roadmap (19%).",
+    "ms": "Pelan hala tuju teknologi dan inovasi (19%)."
+  },
+  {
+    "category": "Ratings",
+    "en": "Include business and academic representatives in an innovation committee.",
+    "ms": "Sertakan wakil perniagaan dan akademia dalam jawatankuasa inovasi."
+  },
+  {
+    "category": "Ratings",
+    "en": "Advanced ICC with AI and data analytics",
+    "ms": "Pusat Kawalan Bersepadu (ICC) lanjutan dengan AI dan analitik data"
+  },
+  {
+    "category": "Ratings",
+    "en": "Monitor all 85 indicators across the smart-city components.",
+    "ms": "Pantau kesemua 85 indikator merentas komponen bandar pintar."
+  },
+  {
+    "category": "Ratings",
+    "en": "Real-time monitoring reports across the components.",
+    "ms": "Laporan pemantauan masa nyata merentas komponen."
+  },
+  {
+    "category": "Ratings",
+    "en": "All 85 MS ISO 37122:2019 indicators",
+    "ms": "Kesemua 85 indikator MS ISO 37122:2019"
+  },
+  {
+    "category": "Ratings",
+    "en": "Provide formally validated evidence for all 85 ISO indicators.",
+    "ms": "Sediakan bukti yang disahkan secara rasmi bagi kesemua 85 indikator ISO."
+  },
+  {
+    "category": "Ratings",
+    "en": "Substantiate the complete indicator set for the assessment year.",
+    "ms": "Kemukakan bukti bagi set indikator lengkap untuk tahun penilaian."
+  },
+  {
+    "category": "General",
+    "en": "Toggle navigation",
+    "ms": "Buka atau tutup navigasi"
+  },
+  {
+    "category": "General",
+    "en": "Switch theme",
+    "ms": "Tukar tema"
+  },
+  {
+    "category": "General",
+    "en": "Portal Admin Login",
+    "ms": "Log Masuk Pentadbir Portal"
+  },
+  {
+    "category": "General",
+    "en": "What are you looking for?",
+    "ms": "Apakah yang anda cari?"
+  },
+  {
+    "category": "General",
+    "en": "Read the full story",
+    "ms": "Baca berita penuh"
+  },
+  {
+    "category": "Home",
+    "en": "A smart city uses technology, data and innovation to improve services, sustainability and quality of life.",
+    "ms": "Bandar pintar menggunakan teknologi, data dan inovasi untuk menambah baik perkhidmatan, kelestarian dan kualiti hidup."
+  },
+  {
+    "category": "Home",
+    "en": "Smart Government",
+    "ms": "Kerajaan Pintar"
+  },
+  {
+    "category": "About",
+    "en": "Thrive.",
+    "ms": "Maju."
+  },
+  {
+    "category": "About",
+    "en": "Seven domains.",
+    "ms": "Tujuh domain."
+  },
+  {
+    "category": "About",
+    "en": "Environment",
+    "ms": "Alam Sekitar"
+  },
+  {
+    "category": "About",
+    "en": "Infrastructure",
+    "ms": "Infrastruktur"
+  },
+  {
+    "category": "Achievements",
+    "en": "National",
+    "ms": "Kebangsaan"
+  },
+  {
+    "category": "Achievements",
+    "en": "State",
+    "ms": "Negeri"
+  },
+  {
+    "category": "Achievements",
+    "en": "Local",
+    "ms": "Tempatan"
+  },
+  {
+    "category": "Achievements",
+    "en": "International",
+    "ms": "Antarabangsa"
+  },
+  {
+    "category": "Achievements",
+    "en": "[Awarding body]",
+    "ms": "[Badan pemberi anugerah]"
+  },
+  {
+    "category": "Gallery",
+    "en": "Undated albums",
+    "ms": "Album tanpa tarikh"
+  },
+  {
+    "category": "Gallery",
+    "en": "photos",
+    "ms": "foto"
+  },
+  {
+    "category": "Gallery",
+    "en": "Photo album",
+    "ms": "Album foto"
+  },
+  {
+    "category": "Gallery",
+    "en": "Download current photo",
+    "ms": "Muat turun foto semasa"
+  },
+  {
+    "category": "Gallery",
+    "en": "Enter fullscreen",
+    "ms": "Buka paparan skrin penuh"
+  },
+  {
+    "category": "Gallery",
+    "en": "Show image",
+    "ms": "Paparkan imej"
+  },
+  {
+    "category": "Domains",
+    "en": "Our focus areas",
+    "ms": "Bidang tumpuan kami"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Mobile App",
+    "ms": "Aplikasi Mudah Alih"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Operating",
+    "ms": "Beroperasi"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Balance Check",
+    "ms": "Semakan Baki"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Google Play",
+    "ms": "Google Play"
+  },
+  {
+    "category": "ParkMax",
+    "en": "App Store",
+    "ms": "App Store"
+  },
+  {
+    "category": "ParkMax",
+    "en": "For iPhone and iPad",
+    "ms": "Untuk iPhone dan iPad"
+  },
+  {
+    "category": "News",
+    "en": "Show:",
+    "ms": "Papar:"
+  },
+  {
+    "category": "Ratings",
+    "en": "Status legend:",
+    "ms": "Petunjuk status:"
+  },
+  {
+    "category": "Ratings",
+    "en": "Planned",
+    "ms": "Dirancang"
+  },
+  {
+    "category": "Ratings",
+    "en": "Early Adopter",
+    "ms": "Pelopor Bandar Pintar"
+  },
+  {
+    "category": "Ratings",
+    "en": "Weightage",
+    "ms": "Pemberat"
+  },
+  {
+    "category": "Ratings",
+    "en": "Smart City Unit or Committee",
+    "ms": "Unit atau Jawatankuasa Bandar Pintar"
+  },
+  {
+    "category": "Indicators",
+    "en": "Indicator",
+    "ms": "Indikator"
+  },
+  {
+    "category": "Indicators",
+    "en": "Measured value",
+    "ms": "Nilai yang diukur"
+  },
+  {
+    "category": "Dashboard",
+    "en": "Smart City Pulse",
+    "ms": "Nadi Bandar Pintar"
+  },
+  {
+    "category": "Dashboard",
+    "en": "One connected ecosystem",
+    "ms": "Satu ekosistem yang saling berhubung"
+  },
+  {
+    "category": "Dashboard",
+    "en": "Seven domains working around one city. Each node shows the selected year’s progress.",
+    "ms": "Tujuh domain bergerak untuk sebuah bandar. Setiap nod menunjukkan kemajuan bagi tahun yang dipilih."
+  },
+  {
+    "category": "Dashboard",
+    "en": "Domain nodes show progress for the selected year. Choose a domain to focus the dashboard; select it again to return to all domains.",
+    "ms": "Nod domain menunjukkan kemajuan bagi tahun yang dipilih. Pilih domain untuk menumpukan papan pemuka; pilih semula untuk kembali kepada semua domain."
+  },
+  {
+    "category": "Gallery",
+    "en": "Open album",
+    "ms": "Buka album"
+  },
+  {
+    "category": "Gallery",
+    "en": "Exit fullscreen",
+    "ms": "Keluar daripada paparan skrin penuh"
+  },
+  {
+    "category": "Journey",
+    "en": "Main timeline",
+    "ms": "Garis masa utama"
+  },
+  {
+    "category": "Journey",
+    "en": "Digital transformation",
+    "ms": "Transformasi digital"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Key features",
+    "ms": "Ciri utama"
+  },
+  {
+    "category": "Initiatives",
+    "en": "Reduce. Reuse. Recycle.",
+    "ms": "Kurangkan. Guna semula. Kitar semula."
+  },
+  {
+    "category": "Initiatives",
+    "en": "Johor approved private investment",
+    "ms": "Pelaburan swasta yang diluluskan di Johor"
+  },
+  {
+    "category": "Initiatives",
+    "en": "ISO Categories",
+    "ms": "Kategori ISO"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Parking balance",
+    "ms": "Baki parkir"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Pay Parking",
+    "ms": "Bayar parkir"
+  },
+  {
+    "category": "ParkMax",
+    "en": "E-Coupon",
+    "ms": "E-Kupon"
+  },
+  {
+    "category": "ParkMax",
+    "en": "Balance",
+    "ms": "Baki"
+  },
+  {
+    "category": "ParkMax",
+    "en": "History",
+    "ms": "Sejarah"
+  },
+  {
+    "category": "Indicator 1",
+    "en": "Percentage of MBIP services that can be accessed online end to end (E2E).",
+    "ms": "Peratusan perkhidmatan MBIP yang boleh diakses secara dalam talian (E2E)."
+  },
+  {
+    "category": "Indicator 3",
+    "en": "Percentage of payments to MBIP made electronically (e-invoicing).",
+    "ms": "Peratusan transaksi bayaran kepada MBIP yang dibuat secara elektronik (e-invois)."
+  },
+  {
+    "category": "Indicator 5",
+    "en": "Percentage of MBIP's area covered by digital surveillance cameras (CCTV + AI).",
+    "ms": "Peratusan keluasan kawasan MBIP yang diliputi kamera pengawasan digital (CCTV + AI)."
+  },
+  {
+    "category": "Indicator 6",
+    "en": "Percentage of streetlights controlled by a smart streetlight management system.",
+    "ms": "Peratusan lampu jalan yang dikawal oleh sistem pengurusan lampu pintar."
+  },
+  {
+    "category": "Indicator 7",
+    "en": "Percentage of energy-efficient streetlights refurbished or newly installed (cumulative, 2018?2025).",
+    "ms": "Peratusan lampu jalan cekap tenaga yang dibaik pulih dan baharu dipasang (kumulatif 2018-2025)."
+  },
+  {
+    "category": "Indicator 8",
+    "en": "Percentage of MBIP's public parking bays equipped with an electronic payment system (ParkMax@Johor).",
+    "ms": "Peratusan petak parkir awam MBIP yang dilengkapi sistem pembayaran elektronik (ParkMax@Johor)."
+  },
+  {
+    "category": "Indicator 10",
+    "en": "Percentage of the urban population with access to high-speed broadband (minimum 256 kbit/s).",
+    "ms": "Peratusan penduduk bandar yang mempunyai akses kepada jalur lebar berkelajuan tinggi (min. 256 kbit/s)."
+  },
+  {
+    "category": "Indicator 11",
+    "en": "Percentage of MBIP service contracts that have an open data policy.",
+    "ms": "Peratusan kontrak perkhidmatan MBIP yang mempunyai dasar data terbuka."
+  },
+  {
+    "category": "Indicator 12",
+    "en": "Number of internet-connected digital learning devices per 1,000 primary and secondary school students.",
+    "ms": "Bilangan peranti pembelajaran digital dengan akses internet bagi setiap 1,000 pelajar sekolah rendah & menengah."
+  },
+  {
+    "category": "Indicator 13",
+    "en": "Percentage of public building floor area requiring renovation or refurbishment.",
+    "ms": "Peratusan keluasan bangunan awam yang memerlukan pengubahsuaian / pembaharuan."
+  },
+  {
+    "category": "Indicator 14",
+    "en": "Percentage of accounts with a smart energy meter (slides: Smart Energy Meter, Energy category).",
+    "ms": "Peratusan akaun yang mempunyai meter tenaga pintar (slaid: Smart Energy Meter, kategori Energy)."
+  },
+  {
+    "category": "Indicator 15",
+    "en": "Percentage of new or renovated buildings (within the last 5 years) that meet green building principles.",
+    "ms": "Peratusan bangunan baharu / diubah suai (5 tahun) yang memenuhi prinsip bangunan hijau."
+  },
+  {
+    "category": "Indicator 16",
+    "en": "Number of real-time air quality monitoring stations per km?.",
+    "ms": "Bilangan stesen pemantauan kualiti udara masa nyata bagi setiap km2."
+  },
+  {
+    "category": "Indicator 17",
+    "en": "Number of annual visits to the open data portal per 100,000 residents.",
+    "ms": "Bilangan lawatan tahunan ke portal data terbuka bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicator 18",
+    "en": "Average response time (hours) to complaints made through a non-emergency system (SISPAA).",
+    "ms": "Purata masa tindak balas (jam) kepada aduan melalui sistem bukan kecemasan (SISPAA)."
+  },
+  {
+    "category": "Indicator 19",
+    "en": "Average downtime of MBIP ICT infrastructure.",
+    "ms": "Purata masa infrastruktur ICT MBIP tidak berfungsi / tidak dapat digunakan."
+  },
+  {
+    "category": "Indicator 21",
+    "en": "Percentage of homes / domestic accounts with a smart energy meter.",
+    "ms": "Peratusan rumah / akaun domestik yang mempunyai meter tenaga pintar."
+  },
+  {
+    "category": "Indicator 23",
+    "en": "Percentage of MBIP's budget allocated to mobility aids, devices and assistive technology for people with special needs.",
+    "ms": "Peratusan belanjawan MBIP untuk bantuan mobiliti, peranti dan teknologi bantuan kepada rakyat berkeperluan khas."
+  },
+  {
+    "category": "Indicator 24",
+    "en": "Percentage of marked pedestrian crossings equipped with non-visual signals (CCTV, sensors, LED lights and audible signals).",
+    "ms": "Peratusan lintasan pejalan kaki bertanda yang dilengkapi isyarat bukan visual (CCTV, sensor, lampu LED, bunyi)."
+  },
+  {
+    "category": "Indicator 25",
+    "en": "Percentage of MBIP's budget allocated to programmes that bridge the digital divide.",
+    "ms": "Peratusan belanjawan MBIP untuk program merapatkan jurang digital."
+  },
+  {
+    "category": "Indicator 27",
+    "en": "Rate of index crimes per 100,000 residents.",
+    "ms": "Kadar kes jenayah indeks bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicator 29",
+    "en": "Percentage of waste management vehicles equipped with a smart waste management system or device.",
+    "ms": "Peratusan kenderaan pengurusan sisa yang dilengkapi sistem / peranti pengurusan sisa pintar."
+  },
+  {
+    "category": "Indicator 30",
+    "en": "Percentage of the MBIP area in white zones or dead spots without broadband coverage.",
+    "ms": "Peratusan kawasan MBIP yang berada dalam zon putih / titik mati (tiada liputan jalur lebar)."
+  },
+  {
+    "category": "Indicator 31",
+    "en": "Percentage of the MBIP area covered by internet connectivity (fibre / 4G / 5G / Wi-Fi).",
+    "ms": "Peratusan kawasan MBIP yang diliputi ketersambungan internet (fiber / 4G / 5G / WiFi)."
+  },
+  {
+    "category": "Indicator 33",
+    "en": "Percentage of the MBIP area mapped with an interactive real-time street map.",
+    "ms": "Peratusan kawasan MBIP yang dipetakan dengan peta jalan interaktif masa nyata."
+  },
+  {
+    "category": "Indicator 34",
+    "en": "Number of community engagements in the planning process per 100,000 residents.",
+    "ms": "Bilangan penglibatan komuniti dalam proses perancangan bagi setiap 100,000 penduduk."
+  },
+  {
+    "category": "Indicator 35",
+    "en": "Average number of days to approve a building permit.",
+    "ms": "Purata masa (hari) bagi kelulusan permit pembinaan."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Online submission of development plan applications.",
+    "ms": "Permohonan pelan pemajuan secara dalam talian."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Property tax enquiries and payments.",
+    "ms": "Semakan dan bayaran cukai harta."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Infrastructure complaints and action-status tracking.",
+    "ms": "Aduan infrastruktur dan pemantauan status tindakan."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Applications and renewals for business licences.",
+    "ms": "Permohonan dan pembaharuan lesen peniaga."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Applications and renewals for hawker licences.",
+    "ms": "Permohonan dan pembaharuan lesen penjaja."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Parking payments.",
+    "ms": "Pembayaran tempat letak kereta."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Geospatial platform: current land use, zoning, public facilities, UAV imagery and lot/PTD number search.",
+    "ms": "Platform geospatial: guna tanah semasa, zoning, kemudahan awam, imej UAV, carian no. lot/PTD."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Tender and quotation notices and procurement results.",
+    "ms": "Iklan tender, sebut harga dan keputusan perolehan."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Catalogue of reading materials, references and digital library services.",
+    "ms": "Katalog bahan bacaan, rujukan dan perkhidmatan perpustakaan digital."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Check and pay compounds.",
+    "ms": "Semakan dan bayaran kompaun."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Book consultation appointments with the OSC Unit.",
+    "ms": "Tempahan temujanji perundingan dengan Unit OSC."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Information, guidelines and strata-management forms (download and submit at the counter).",
+    "ms": "Maklumat, garis panduan dan borang pengurusan strata (muat turun, hantar di kaunter)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Information and business-premises rental forms (submit at the counter).",
+    "ms": "Maklumat dan borang sewaan premis perniagaan (hantar di kaunter)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Planning permission plans submitted through OSC 3.0 Plus (Jan?Dec 2025).",
+    "ms": "Pelan Kebenaran Merancang diserah melalui OSC 3.0 Plus (Jan-Dis 2025)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Electronic amendments to planning permission.",
+    "ms": "Pindaan Kebenaran Merancang secara elektronik."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Engineering plans (infrastructure, buildings and landscaping) submitted electronically.",
+    "ms": "Pelan kejuruteraan (infra, bangunan, landskap) secara elektronik."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Application status and statistics: 1,006 approved (98.5%), 13 rejected (1.3%).",
+    "ms": "Laporan status & statistik permohonan: 1,006 lulus (98.5%), 13 tolak (1.3%)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Johor state government payment channel.",
+    "ms": "Saluran bayaran kerajaan negeri Johor."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Local-authority payment portal (KPKT).",
+    "ms": "Portal pembayaran PBT (KPKT)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through an e-wallet application.",
+    "ms": "Bayaran melalui aplikasi e-wallet."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through a bank website (Biller Code).",
+    "ms": "Bayaran melalui laman web bank (Biller Code)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through Maybank2u.",
+    "ms": "Bayaran melalui Maybank2u."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through Bank Simpanan Nasional.",
+    "ms": "Bayaran melalui Bank Simpanan Nasional."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through PosOnline.",
+    "ms": "Bayaran melalui PosOnline."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments through AmBank (including the developer channel; the separate AmBank channel is for overseas accounts).",
+    "ms": "Bayaran melalui AmBank (termasuk saluran pemaju; AmBank khas akaun luar negara)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Online payments through the eKhidmat portal/application.",
+    "ms": "Portal/aplikasi bayaran atas talian eKhidmat."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Headquarters, Skudai/UTC/Perling branches, mobile counters, kiosks, swimming pool and gym.",
+    "ms": "Ibu Pejabat, Cawangan Skudai/UTC/Perling, Kaunter Bergerak, Kiosk, Kolam Renang, Gym."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Bookings for halls and courts: 8 sports/recreation services, online payment and digital receipts.",
+    "ms": "Tempahan dewan & gelanggang: 8 perkhidmatan sukan/rekreasi, bayaran online & resit digital."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Arena Badminton Johor, Velodrom Johor and Arena BMX Johor; FPX payment (Billplz).",
+    "ms": "Arena Badminton Johor, Velodrom Johor, Arena BMX Johor; bayaran FPX (Billplz)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "PTZ cameras with AI for city security monitoring.",
+    "ms": "Kamera PTZ dengan AI untuk pemantauan keselamatan bandar."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Fixed AI cameras (including ANPR).",
+    "ms": "Kamera statik dengan AI (termasuk ANPR)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Public emergency buttons.",
+    "ms": "Butang kecemasan awam."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "15 AI functions: vehicle volume and classification, congestion, accidents, ANPR, vehicle tracking, flash floods, potholes and more.",
+    "ms": "15 jenis AI: isipadu & klasifikasi kenderaan, kesesakan, kemalangan, ANPR, penjejakan kenderaan, banjir kilat, jalan berlubang, dsb."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "240 W smart streetlights with an energy-monitoring dashboard and map.",
+    "ms": "Lampu jalan pintar 240W dengan dashboard pemantauan tenaga & peta."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "440 units at 120 W + 136 units at 180 W; gridComm dashboard (MLC, DPS, energy).",
+    "ms": "440 unit 120W + 136 unit 180W; dashboard gridComm (MLC, DPS, tenaga)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Statistics on energy use, energy savings and carbon emissions.",
+    "ms": "Statistik penggunaan tenaga, penjimatan tenaga dan pelepasan karbon."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Refurbished or newly installed, cumulative by year.",
+    "ms": "Baik pulih / baharu dipasang, kumulatif mengikut tahun."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "98 + 285 + 275 lights; before-and-after evidence (Seri Orkid: 34, 38, 5).",
+    "ms": "98 + 285 + 275 lampu; bukti sebelum/selepas (Seri Orkid 34, 38, 5)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Payments for public parking bays, temporary/monthly bays, monthly passes, compounds and credit transfers. Started 1 July 2024.",
+    "ms": "Bayaran TLK, petak sementara/bulanan, pas bulanan, kompaun, pemindahan kredit. Mula 1 Julai 2024."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Additional payment channels besides the application.",
+    "ms": "Saluran bayaran tambahan selain aplikasi."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "ParkMax-branded enforcement vehicles; rates RM0.40/30 min and RM0.60/hour (Sat?Thu, 8 a.m.?6 p.m.).",
+    "ms": "Kenderaan penguat kuasa berlogo ParkMax; kadar RM0.40/30 min, RM0.60/jam (Sab-Khamis, 8 pagi-6 petang)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Centralised control and monitoring of intersections by zone.",
+    "ms": "Kawalan & pemantauan persimpangan berpusat mengikut zon."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Traffic-light phase status, vehicle-movement analysis and flow optimisation.",
+    "ms": "Status fasa lampu, analisis pergerakan kenderaan, pengoptimuman aliran."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "Live CCTV views from multiple locations to detect congestion.",
+    "ms": "Paparan langsung CCTV pelbagai lokasi untuk mengesan kesesakan."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "100% coverage of populated areas through Q4 2025 (verified by MCMC Johor).",
+    "ms": "100% liputan kawasan berpenduduk sehingga suku ke-4 2025 (pengesahan SKMM Johor)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "en": "4G/5G coverage map for the MBIP area.",
+    "ms": "Peta liputan 4G/5G kawasan MBIP."
+  },
+  {
+    "category": "Initiative names",
+    "en": "Physical and mobile payment counters",
+    "ms": "Kaunter bayaran fizikal & kaunter bergerak"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Energy and carbon emissions monitoring (smart streetlight dashboard)",
+    "ms": "Pemantauan Tenaga & Pelepasan Karbon (dashboard lampu pintar)"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Energy-Efficient Streetlight Replacement Programme (LED), 2018?2025",
+    "ms": "Program Penukaran Lampu Jalan Cekap Tenaga (LED) 2018-2025"
+  },
+  {
+    "category": "Initiative names",
+    "en": "2025 works: Jalan Aman (Damai Jaya), Taman Seri Orkid and Impian Emas Phase 1",
+    "ms": "Kerja 2025: Jalan Aman (Damai Jaya), Taman Seri Orkid, Impian Emas Fasa 1"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Parking enforcement (enforcement motorcycles and towing zone)",
+    "ms": "Penguatkuasaan parkir (motosikal penguat kuasa & Zon Tunda)"
+  },
+  {
+    "category": "Initiative names",
+    "en": "High-Speed Broadband Coverage (minimum 256 kbit/s)",
+    "ms": "Liputan Jalur Lebar Berkelajuan Tinggi (min. 256 kbit/s)"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Check coverage through the Jendela Portal",
+    "ms": "Semakan Liputan melalui Portal Jendela"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Local One-Stop Centre Unit (OSC)",
+    "ms": "Unit Pusat Setempat (OSC)"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "One-Stop Centre Unit (OSC)",
+    "ms": "Unit Pusat Sehenti (OSC)"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Valuation & Property Management Department",
+    "ms": "Jabatan Penilaian & Pengurusan Harta"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Public Health Department",
+    "ms": "Jabatan Kesihatan Awam"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Corporate & Public Relations Department",
+    "ms": "Jabatan Korporat & Perhubungan Awam"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Engineering Department",
+    "ms": "Jabatan Kejuruteraan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Landscape Department",
+    "ms": "Jabatan Landskap"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Licensing Department",
+    "ms": "Jabatan Perlesenan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Community Development Department",
+    "ms": "Jabatan Pembangunan Masyarakat"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Management Services Department",
+    "ms": "Jabatan Khidmat Pengurusan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Finance Department",
+    "ms": "Jabatan Kewangan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Johor Stadium Corporation",
+    "ms": "Perbadanan Stadium Johor"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Malaysian Communications and Multimedia Commission (MCMC), Johor State Office",
+    "ms": "SKMM Negeri Johor"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Development Planning Department",
+    "ms": "Jabatan Perancangan Pembangunan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Digital system",
+    "ms": "Sistem digital"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Information portal",
+    "ms": "Portal maklumat"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Mobile application",
+    "ms": "Aplikasi mudah alih"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Geospatial platform",
+    "ms": "Platform geospatial"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Monitoring dashboard",
+    "ms": "Dashboard pemantauan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Payment platform",
+    "ms": "Platform bayaran"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Manual payment counter",
+    "ms": "Kaunter manual"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Energy-efficient infrastructure",
+    "ms": "Infrastruktur cekap tenaga"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Telecommunications infrastructure",
+    "ms": "Infrastruktur telekomunikasi"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Payment channel",
+    "ms": "Saluran bayaran"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Field operations",
+    "ms": "Operasi lapangan"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "AI platform/dashboard",
+    "ms": "Platform AI/dashboard"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "End-to-end service",
+    "ms": "Perkhidmatan E2E"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Partial ? not end-to-end",
+    "ms": "Separa - bukan E2E"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Domestic Waste Collection Schedule (SWM Environment)",
+    "ms": "Jadual Kutipan Sisa (SWM Environment)"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Public Facilities Booking System",
+    "ms": "Sistem Tempahan Fasiliti Awam"
+  },
+  {
+    "category": "Initiative names",
+    "en": "MBIP e-Procurement System",
+    "ms": "Sistem ePerolehan MBIP"
+  },
+  {
+    "category": "Initiative names",
+    "en": "MBIP e-Library",
+    "ms": "ePerpustakaan MBIP"
+  },
+  {
+    "category": "Initiative names",
+    "en": "MBIP e-Job Application System",
+    "ms": "Sistem eJawatan@MBIP"
+  },
+  {
+    "category": "Initiative names",
+    "en": "eKhidmat System",
+    "ms": "Sistem eKhidmat"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Strata Management Service",
+    "ms": "Perkhidmatan Pengurusan Strata"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Business Premises Rental Service",
+    "ms": "Perkhidmatan Sewaan Premis Perniagaan"
+  },
+  {
+    "category": "Initiative names",
+    "en": "e-Application Submission for Planning Permission",
+    "ms": "Penyerahan e-Permohonan Pelan KM"
+  },
+  {
+    "category": "Initiative names",
+    "en": "e-Application Submission for Planning Permission Amendments",
+    "ms": "Penyerahan e-Permohonan Pindaan KM"
+  },
+  {
+    "category": "Initiative names",
+    "en": "e-Application Submission for Engineering Plans",
+    "ms": "Penyerahan e-Permohonan Pelan Kejuruteraan"
+  },
+  {
+    "category": "Initiative names",
+    "en": "OSC Client Charter Reporting Dashboard",
+    "ms": "Dashboard Laporan Piagam Pelanggan OSC"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Appointed e-Coupon Agents",
+    "ms": "Ejen e-Kupon dilantik"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Smart Traffic Signal Control System (TrafficSens)",
+    "ms": "Sistem Kawalan Lampu Isyarat Pintar (TrafficSens)"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Signal Phase Control & Traffic Analysis Dashboard",
+    "ms": "Dashboard Kawalan Fasa & Analisis Trafik"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Intersection CCTV Live View",
+    "ms": "Live View CCTV Persimpangan"
+  },
+  {
+    "category": "Initiative names",
+    "en": "Coverage check through the Jendela Portal",
+    "ms": "Semakan Liputan melalui Portal Jendela"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Smart City Unit",
+    "ms": "Unit Bandar Pintar"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "Enforcement Department",
+    "ms": "Jabatan Penguatkuasa"
+  },
+  {
+    "category": "Workbook metadata",
+    "en": "COB Unit",
+    "ms": "Unit COB"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Kembali ke atas",
+    "en": "Back to top"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Baca lanjut",
+    "en": "Read more"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Lihat butiran",
+    "en": "View details"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Lihat inisiatif",
+    "en": "View initiative"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Papar semua",
+    "en": "Show all"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Pautan telah disalin",
+    "en": "Link copied"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Carian",
+    "en": "Search"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tapis",
+    "en": "Filter"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Semua domain",
+    "en": "All domains"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Semua tahun",
+    "en": "All years"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Semua kategori",
+    "en": "All categories"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Semua status",
+    "en": "All statuses"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Terbaru dahulu",
+    "en": "Newest first"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Terlama dahulu",
+    "en": "Oldest first"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tiada rekod tersedia",
+    "en": "No records available"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Maklumat untuk tujuan demonstrasi sahaja.",
+    "en": "Information is for demonstration purposes only."
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Kandungan ini belum disahkan.",
+    "en": "This content has not been verified."
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Data belum tersedia",
+    "en": "Data not available"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Data sedang menunggu pengesahan",
+    "en": "Data pending verification"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Sedang dalam pengesahan",
+    "en": "Under verification"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tahap penarafan",
+    "en": "Rating level"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tahun penilaian",
+    "en": "Evaluation year"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Domain sekunder",
+    "en": "Secondary domain"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Jabatan / agensi sumber",
+    "en": "Source department / agency"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Jabatan pelaksana",
+    "en": "Implementing department"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Jenis aktiviti",
+    "en": "Activity type"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Fasa pelaksanaan",
+    "en": "Implementation phase"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tahun siap",
+    "en": "Completion year"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Status pelaksanaan",
+    "en": "Implementation status"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Pautan / platform",
+    "en": "Link / platform"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Kaitan indikator",
+    "en": "Related indicators"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Inisiatif berkaitan",
+    "en": "Related initiatives"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Manfaat utama",
+    "en": "Key benefits"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Objektif",
+    "en": "Objectives"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Fungsi",
+    "en": "Functions"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Sedang dilaksanakan",
+    "en": "In progress"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Aktif",
+    "en": "Active"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Tidak aktif",
+    "en": "Inactive"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Paparan umum",
+    "en": "Public view"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Semua hak cipta terpelihara",
+    "en": "All rights reserved"
+  },
+  {
+    "category": "Portal copy",
+    "ms": "Bandar Raya Pintar, Mampan dan Sejahtera",
+    "en": "A Smart, Sustainable and Prosperous City"
+  },
+  {
+    "category": "Domains",
+    "ms": "Tadbir urus yang telus dan cekap untuk menyokong perkhidmatan awam.",
+    "en": "Transparent and efficient governance to support public services."
+  },
+  {
+    "category": "Domains",
+    "ms": "Memacu inovasi dan peluang untuk perniagaan serta ekonomi tempatan.",
+    "en": "Advancing innovation and opportunities for local businesses and the economy."
+  },
+  {
+    "category": "Domains",
+    "ms": "Mewujudkan kehidupan harian yang selesa, selamat dan inklusif.",
+    "en": "Creating comfortable, safe and inclusive everyday living."
+  },
+  {
+    "category": "Domains",
+    "ms": "Memperkasa kemahiran, penyertaan dan kesejahteraan komuniti.",
+    "en": "Strengthening community skills, participation and wellbeing."
+  },
+  {
+    "category": "Domains",
+    "ms": "Menyediakan pergerakan yang lebih mudah, cekap dan mampan.",
+    "en": "Enabling easier, more efficient and sustainable mobility."
+  },
+  {
+    "category": "Domains",
+    "ms": "Melindungi alam sekitar dan mengurus sumber secara bertanggungjawab.",
+    "en": "Protecting the environment and managing resources responsibly."
+  },
+  {
+    "category": "Domains",
+    "ms": "Membangunkan infrastruktur yang boleh dipercayai dan saling berhubung.",
+    "en": "Developing reliable and connected infrastructure."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Bandar Pintar Membangun",
+    "en": "Developing Smart City"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Bandar Pintar Unggul",
+    "en": "Leading Smart City"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Bandar Pintar Berwawasan",
+    "en": "Visionary Smart City"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Pembangunan Pelan Induk Bandar Pintar",
+    "en": "Smart City Master Plan Development"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Pusat Arahan Awal atau Pusat Kawalan Mini",
+    "en": "Initial Command Centre or Mini Control Centre"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Pematuhan Penunjuk MS ISO 37122:2019",
+    "en": "Compliance with MS ISO 37122:2019 Indicators"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Pelan induk bandar pintar dibangunkan dan tersedia.",
+    "en": "A smart city master plan has been developed and is in place."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Unit atau jawatankuasa bandar pintar ditubuhkan dan beroperasi.",
+    "en": "A smart city unit or committee has been established and is operating."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Papan pemuka awal atau pusat arahan mini beroperasi.",
+    "en": "An initial dashboard or mini command centre is in operation."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Semua indikator yang diperlukan disahkan dengan bukti sokongan.",
+    "en": "All required indicators are validated with supporting evidence."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Dokumen pelan induk yang diluluskan",
+    "en": "Approved master plan document"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Rekod kelulusan atau pengesahan",
+    "en": "Approval or endorsement record"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Rekod perundingan pihak berkepentingan",
+    "en": "Stakeholder consultation record"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Surat penubuhan atau terma rujukan",
+    "en": "Establishment letter or terms of reference"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Senarai ahli dan peranan",
+    "en": "List of members and roles"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Tangkapan skrin atau bukti tapak",
+    "en": "Screenshots or site evidence"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Senarai sumber data",
+    "en": "List of data sources"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Penerangan tentang cara ia digunakan",
+    "en": "Description of how it is used"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Lembaran data indikator",
+    "en": "Indicator data sheets"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Nota metodologi",
+    "en": "Methodology notes"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Rekod pengesahan",
+    "en": "Validation record"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Peratusan yang dipaparkan ialah ukuran, bukan skor pencapaian atau penyelesaian.",
+    "en": "The displayed percentage is a measurement, not an achievement or completion score."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Sasaran dan status pencapaian tidak dibekalkan untuk indikator ini.",
+    "en": "Targets and achievement status are not provided for this indicator."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Kriteria selesai",
+    "en": "Criteria completed"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Indikator dicapai",
+    "en": "Indicators achieved"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Indikator diperlukan",
+    "en": "Required indicators"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Lihat penilaian Tahap 1",
+    "en": "View Level 1 ratings"
+  },
+  {
+    "category": "Ratings",
+    "ms": "Butiran keperluan akan disahkan.",
+    "en": "Requirement details are pending confirmation."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Tahap 2 telah dicapai.",
+    "en": "Level 2 has been achieved."
+  },
+  {
+    "category": "Ratings",
+    "ms": "Penilaian MBIP bagi tahap ini masih menunggu pengesahan.",
+    "en": "The MBIP assessment for this level is pending confirmation."
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Kamera Pengawasan Digital",
+    "en": "Digital Surveillance Camera"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Lampu Jalan yang Dibaik Pulih / Baharu Dipasang",
+    "en": "Refurbished / Newly Installed Street Lighting"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Lampu Isyarat Pintar",
+    "en": "Smart Traffic Light"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Jalur Lebar Berkelajuan Tinggi",
+    "en": "Fast Broadband"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Perkhidmatan Bandar Data Terbuka",
+    "en": "Open Data City Services"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Peranti Pembelajaran Digital",
+    "en": "Digital Learning Devices"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Bangunan Hijau",
+    "en": "Green Building"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Stesen Pemantauan Kualiti Udara Masa Nyata",
+    "en": "Real Time Air Quality Monitoring Station"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Lawatan Dalam Talian ke Data Terbuka Pihak Berkuasa Tempatan",
+    "en": "Online Visit to Municipal Open Data"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Masa Tindak Balas terhadap Aduan",
+    "en": "Response Time to Complaints"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Tempoh Infrastruktur ICT Tidak Berfungsi",
+    "en": "IT Infra Downtime"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Stesen Pengecasan Kenderaan Elektrik",
+    "en": "EV Charging Station"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Meter Tenaga Pintar (Kediaman / Domestik)",
+    "en": "Smart Energy Meter (Rumah / Domestik)"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Kebolehcapaian Bangunan untuk Orang Berkeperluan Khas",
+    "en": "Building Accessible Special Needs"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Bangunan Berisiko Tinggi - Sijil Perakuan Bomba",
+    "en": "High Risk Building - Fire Certificate"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Nilai Ambang Indeks Jenayah",
+    "en": "Crime Index Threshold Value"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Sisa Plastik Dikitar Semula",
+    "en": "Plastic Waste Recycled"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Liputan Ketersambungan Internet",
+    "en": "Internet Connectivity Coverage"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Peta Jalan Masa Nyata",
+    "en": "Real-Time Street Map"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Penglibatan Penduduk dalam Proses Perancangan",
+    "en": "Citizens Engaged in Planning Process"
+  },
+  {
+    "category": "Indicator names",
+    "ms": "Kelulusan Permit (Purata Tempoh)",
+    "en": "Permit Approval (Average Time)"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Perkhidmatan",
+    "en": "Services"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "permohonan",
+    "en": "applications"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "transaksi",
+    "en": "transactions"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "petak parkir",
+    "en": "parking bays"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "lampu jalan",
+    "en": "streetlights"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "penduduk",
+    "en": "residents"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "pengguna",
+    "en": "users"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "peranti",
+    "en": "devices"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "pelajar",
+    "en": "students"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "bangunan awam",
+    "en": "public buildings"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "akaun",
+    "en": "accounts"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "rumah",
+    "en": "homes"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "stesen",
+    "en": "stations"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "lawatan",
+    "en": "visits"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "jam",
+    "en": "hours"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "hari",
+    "en": "days"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "aduan",
+    "en": "complaints"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "kenderaan",
+    "en": "vehicles"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "kawasan",
+    "en": "area"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "lintasan",
+    "en": "crossings"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "kes",
+    "en": "cases"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "stesen per km²",
+    "en": "stations per km²"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "lawatan per 100,000 penduduk",
+    "en": "visits per 100,000 residents"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "purata jam per aduan",
+    "en": "average hours per complaint"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "penglibatan per 100,000 penduduk",
+    "en": "engagements per 100,000 residents"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "purata hari per permit",
+    "en": "average days per permit"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "peranti per 1,000 pelajar",
+    "en": "devices per 1,000 students"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "stesen per kenderaan EV",
+    "en": "stations per EV"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "kenderaan per 100,000 penduduk",
+    "en": "vehicles per 100,000 residents"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "liputan (%)",
+    "en": "coverage (%)"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "numerator",
+    "en": "numerator"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "denominator",
+    "en": "denominator"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Nilai dilaporkan",
+    "en": "Reported value"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Nilai dikira",
+    "en": "Calculated value"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Peratusan dikira",
+    "en": "Calculated percentage"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Peratusan dilaporkan",
+    "en": "Reported percentage"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Jabatan Bangunan",
+    "en": "Building Department"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Jabatan Dalaman MBIP (pelbagai jabatan)",
+    "en": "MBIP internal departments (various departments)"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Jabatan Bomba dan Penyelamat Malaysia Negeri Johor",
+    "en": "Johor State Fire and Rescue Department"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Tenaga Nasional Berhad (TNB) Negeri Johor",
+    "en": "Tenaga Nasional Berhad (TNB), Johor"
+  },
+  {
+    "category": "Indicator terminology",
+    "ms": "Jabatan Pendidikan Negeri Johor",
+    "en": "Johor State Education Department"
+  },
+  {
+    "category": "Indicator descriptions",
+    "ms": "Peratusan bangunan awam yang boleh diakses oleh orang berkeperluan khas (OKU).",
+    "en": "Percentage of public buildings accessible to persons with disabilities."
+  },
+  {
+    "category": "Indicator descriptions",
+    "ms": "SKMM / MCMC Pejabat Negeri Johor",
+    "en": "MCMC Johor State Office"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Naik taraf IPCC sedia ada melalui integrasi platform data raya, sistem dan peranti pintar untuk pemantauan serta pengurusan bandar.",
+    "en": "Upgrade the existing IPCC by integrating big-data platforms, systems and smart devices for city monitoring and management."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Inisiatif ini menaik taraf IPCC sedia ada dengan mengintegrasikan pelbagai platform data raya, sistem dan peranti pintar bagi tujuan pemantauan dan pengurusan bandar yang berkesan. Skopnya merangkumi perkhidmatan perbandaran, penguatkuasaan, trafik, bencana alam, keselamatan dan kesihatan awam, serta tindak balas kecemasan awal dan pencegahan jenayah.",
+    "en": "This initiative upgrades the existing IPCC by integrating big-data platforms, systems and smart devices for effective city monitoring and management. Its scope includes municipal services, enforcement, traffic, natural disasters, public safety and health, as well as early emergency response and crime prevention."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Perkhidmatan Perbandaran",
+    "en": "Municipal services"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Penguatkuasaan",
+    "en": "Enforcement"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pengurusan Trafik",
+    "en": "Traffic management"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pengurusan Bencana Alam",
+    "en": "Natural disaster management"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Keselamatan dan Kesihatan Awam",
+    "en": "Public safety and health"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Tindak Balas Kecemasan Awal dan Pencegahan Jenayah",
+    "en": "Early emergency response and crime prevention"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Menyediakan platform komunikasi dan penyelarasan antara jabatan dan agensi.",
+    "en": "Provide a communication and coordination platform for departments and agencies."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Analitik Data untuk menganalisis trend dan pola dari data yang dikumpulkan.",
+    "en": "Use data analytics to analyse trends and patterns in collected data."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "AI dan Machine Learning membuat suatu keputusan berdasarkan data/analisis data.",
+    "en": "Use AI and machine learning to support decisions based on data and analysis."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "IBM Intelligent Operations Center integrasi dan pengurusan operasi bandar pintar.",
+    "en": "Integrate and manage smart city operations through IBM Intelligent Operations Center."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Mengambil kira spesifikasi teknologi AI dan piawaian keselamatan siber dalam perolehan ICT akan datang.",
+    "en": "Consider AI technology specifications and cybersecurity standards in future ICT procurement."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Platform peta dan data geospatial MBIP yang menyatukan data raya pelbagai agensi dan terbuka kepada orang awam.",
+    "en": "MBIP mapping and geospatial data platform that brings together big data from multiple agencies and is open to the public."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Naik taraf OneMAP MBIP dengan mengintegrasikan data raya daripada pelbagai agensi, mengambil kira platform data terbuka dan perkongsian data kepada agensi dan orang awam.",
+    "en": "Upgrade OneMAP MBIP by integrating big data from multiple agencies and supporting open data and data sharing with agencies and the public."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Medium integrasi & perkongsian data melalui API",
+    "en": "A medium for data integration and sharing through APIs"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Medium pengumpulan & penyatuan data (Big Data Integration) daripada pelbagai sumber",
+    "en": "A medium for collecting and consolidating data (big data integration) from various sources"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Platform Data Terbuka (Open Data)",
+    "en": "Open Data platform"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "MBIP diterima menyertai UNESCO Global Network of Learning Cities (GNLC) pada 4 Disember 2025.",
+    "en": "MBIP was accepted into the UNESCO Global Network of Learning Cities (GNLC) on 4 December 2025."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "MBIP secara rasmi telah berjaya diterima menyertai UNESCO Global Network of Learning Cities (GNLC) bersama 72 bandar daripada 46 negara pada 4 Disember 2025.",
+    "en": "On 4 December 2025, MBIP was officially accepted into the UNESCO Global Network of Learning Cities (GNLC), alongside 72 cities from 46 countries."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Akses kepakaran & panduan UNESCO dalam merangka dasar, strategi & program pembelajaran sepanjang hayat",
+    "en": "Access UNESCO expertise and guidance in developing lifelong learning policies, strategies and programmes"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Membangunkan program yang memperkukuh kapasiti masyarakat menghadapi perubahan teknologi & ekonomi",
+    "en": "Develop programmes that strengthen the community’s capacity to respond to technological and economic change"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bandar anggota GNLC bersama MBIP",
+    "en": "GNLC member cities with MBIP"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Negara terlibat",
+    "en": "Participating countries"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Transformasi pengurusan rekod dan fail konvensional kepada digital bersama Arkib Negara.",
+    "en": "Transform conventional records and file management into digital processes in collaboration with the National Archives."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Mengadakan kerjasama bersama Arkib Negara dan agensi bagi transformasi pengurusan rekod dan fail secara konvensional kepada digital.",
+    "en": "Collaborate with the National Archives and agencies to transform conventional records and file management into digital processes."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Penyelesaian pintar melalui sistem pengurusan rekod dan fail atas talian",
+    "en": "A smart solution through an online records and file management system"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Naik taraf sistem e-Perolehan MBIP dengan platform data terbuka bagi tender dan sebut harga.",
+    "en": "Upgrade MBIP’s e-Procurement system with an open data platform for tenders and quotations."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Menaik taraf sistem e-Perolehan MBIP dengan mengambil kira platform data terbuka yang memaparkan maklumat tender dan sebut harga.",
+    "en": "Upgrade MBIP’s e-Procurement system to include an open data platform displaying tender and quotation information."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Senarai tender / sebut harga yang dijual",
+    "en": "List of tenders / quotations issued"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Senarai petender / penyebut harga yang memperoleh tender / sebut harga",
+    "en": "List of tenderers / quotation submitters awarded tenders / quotations"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Sistem permohonan pembaharuan lesen secara atas talian.",
+    "en": "Online licence renewal application system."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Sistem permohonan pembaharuan lesen secara atas talian kepada pengguna dengan paparan maklumat caj, pemberitahuan pembayaran dan pembatalan lesen.",
+    "en": "An online licence renewal application system that displays fees, payment notifications and licence cancellation information."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Caj pembaharuan lesen premis perniagaan dan iklan",
+    "en": "Business premises and advertising licence renewal fees"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pemberitahuan pembayaran secara atas talian",
+    "en": "Online payment notification"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Maklumat pembatalan lesen",
+    "en": "Licence cancellation information"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Karnival E-Sport sempena Majestic Johor Festival x Karnival Iskandar Puteri 2025.",
+    "en": "E-Sport Carnival held as part of Majestic Johor Festival x Iskandar Puteri Carnival 2025."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Menganjurkan Karnival E-Sport sempena Majestic Johor Festival x Karnival Iskandar Puteri 2025 pada 22 November 2025 di Dewan Utama MBIP.",
+    "en": "Organised an E-Sport Carnival as part of Majestic Johor Festival x Iskandar Puteri Carnival 2025 on 22 November 2025 at the MBIP Main Hall."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kategori Terbuka",
+    "en": "Open category"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kategori Agensi Kerajaan",
+    "en": "Government agency category"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Terbuka",
+    "en": "Open"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Program literasi untuk belia bersama Yayasan Penyayang Iskandar Puteri (YPIP) pada 23 Ogos 2025.",
+    "en": "A youth literacy programme with Yayasan Penyayang Iskandar Puteri (YPIP) on 23 August 2025."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Program dianjurkan bersama Yayasan Penyayang Iskandar Puteri (YPIP) bagi meningkatkan literasi dalam kalangan belia. Dilaksanakan di Auditorium MBIP pada 23 Ogos 2025 dengan penyertaan 3 buah sekolah.",
+    "en": "Organised with Yayasan Penyayang Iskandar Puteri (YPIP) to improve literacy among young people. It was held at the MBIP Auditorium on 23 August 2025, with participation from three schools."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Sekolah terlibat",
+    "en": "Participating schools"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Lintasan pejalan kaki berelemen pintar di Taman Bukit Indah.",
+    "en": "A pedestrian crossing with smart features at Taman Bukit Indah."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Penyediaan lintasan pejalan kaki yang dilengkapi dengan elemen pintar bagi meningkatkan keselamatan dan efisiensi pejalan kaki dan pengguna jalan raya lain di Taman Bukit Indah.",
+    "en": "A pedestrian crossing equipped with smart features to improve safety and efficiency for pedestrians and other road users at Taman Bukit Indah."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pengasingan laluan pejalan kaki dan bermotor",
+    "en": "Separation of pedestrian and motor vehicle paths"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Penggunaan warna yang terang dan jelas",
+    "en": "Use of bright, clear colours"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Penggunaan elemen buzzer dan push button",
+    "en": "Use of buzzer and push-button features"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Warna terang dan jelas",
+    "en": "Bright and clear colours"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Buzzer dan push button",
+    "en": "Buzzer and push button"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Akses kepada sumber dan perkhidmatan maklumat berkualiti tinggi melalui perpustakaan digital.",
+    "en": "Access to high-quality information resources and services through a digital library."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Menyokong penyelidikan dan keperluan maklumat organisasi dengan menyediakan akses kepada sumber dan perkhidmatan maklumat berkualiti tinggi seiring dengan pembangunan teknologi masa kini.",
+    "en": "Supports research and organisational information needs by providing access to high-quality information resources and services in line with current technological development."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kerjasama dengan U-Pustaka",
+    "en": "Collaboration with U-Pustaka"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kerjasama dengan Bursa Malaysia",
+    "en": "Collaboration with Bursa Malaysia"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kerjasama dengan Bank Negara Malaysia",
+    "en": "Collaboration with Bank Negara Malaysia"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Papan maklumat digital interaktif untuk komuniti dan institusi pendidikan.",
+    "en": "An interactive digital information board for communities and educational institutions."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Digital Information Board dilaksanakan sebagai platform penyampaian maklumat digital yang lebih interaktif dan mudah diakses oleh komuniti. Menyokong agenda Bandar Pintar MBIP melalui peningkatan literasi digital serta penggunaan teknologi dalam penyebaran maklumat awam, khususnya di kawasan komuniti dan institusi pendidikan.",
+    "en": "The Digital Information Board provides a more interactive and accessible platform for sharing information digitally with the community. It supports MBIP’s Smart City agenda by advancing digital literacy and the use of technology to share public information, particularly in communities and educational institutions."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Hentian bas pintar (smart bus stop) di Taman Jaya, Skudai.",
+    "en": "A smart bus stop at Taman Jaya, Skudai."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Menaik taraf hentian bas kepada smart bus stop di Taman Jaya, Skudai dengan dilengkapi komponen pintar.",
+    "en": "Upgrade the bus stop at Taman Jaya, Skudai to a smart bus stop with smart components."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Maklumat masa nyata bas",
+    "en": "Real-time bus information"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Sistem solar",
+    "en": "Solar system"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pengecas tanpa wayar",
+    "en": "Wireless charger"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Dashboard maklumat bas masa nyata hasil kerjasama University of Glasgow dan UTM.",
+    "en": "A real-time bus information dashboard developed in collaboration with the University of Glasgow and UTM."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Inisiatif kerjasama pintar bersama University of Glasgow dan Universiti Teknologi Malaysia (UTM) bagi membolehkan pengguna mendapatkan maklumat perjalanan bas.",
+    "en": "A smart collaboration initiative with the University of Glasgow and Universiti Teknologi Malaysia (UTM), enabling users to access bus travel information."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bas seterusnya akan tiba",
+    "en": "Next bus arrival"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Anggaran masa ketibaan bas",
+    "en": "Estimated bus arrival time"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Tempoh menunggu untuk bas berikutnya",
+    "en": "Waiting time for the next bus"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bengkel pemantapan mobiliti bersama Pengangkutan Awam Johor (PAJ) dan 2 SOP bas.",
+    "en": "A mobility strengthening workshop with Pengangkutan Awam Johor (PAJ) and two bus SOPs."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Satu bengkel pemantapan mobiliti bersama Pengangkutan Awam Johor (PAJ) telah dilaksanakan bagi membincangkan perancangan, pengurusan dan penyelenggaraan pengangkutan awam di kawasan MBIP. MBIP dan PAJ komited memastikan kemudahan awam yang berkesan dan efisien.",
+    "en": "A mobility strengthening workshop was held with Pengangkutan Awam Johor (PAJ) to discuss the planning, management and maintenance of public transport in the MBIP area. MBIP and PAJ are committed to ensuring effective and efficient public transport services."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "SOP Pengubahan Laluan Bas Muafakat Johor",
+    "en": "Muafakat Johor Bus Route Change SOP"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "SOP Tuntutan Bayaran Perkhidmatan Bas Muafakat Johor",
+    "en": "Muafakat Johor Bus Service Payment Claim SOP"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "SOP yang dirangka",
+    "en": "SOPs developed"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Dashboard inventori pokok dalam OneMAP MBIP (paparan peta interaktif).",
+    "en": "A tree inventory dashboard in OneMAP MBIP (interactive map view)."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Dashboard dibangunkan dalam OneMAP MBIP bagi memudahkan pengurusan data pokok secara digital melalui paparan peta interaktif. Membantu MBIP merekod, menyemak dan memantau lokasi, jenis serta status pokok bagi menyokong penyelenggaraan landskap.",
+    "en": "The dashboard is developed in OneMAP MBIP to support digital tree-data management through an interactive map. It helps MBIP record, review and monitor tree locations, types and status to support landscape maintenance."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Rekod lokasi pokok",
+    "en": "Tree location records"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Rekod jenis pokok",
+    "en": "Tree type records"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pemantauan status pokok",
+    "en": "Tree status monitoring"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Smart Deep Collection System (SDCS) untuk memantau kepenuhan tong secara masa nyata.",
+    "en": "Smart Deep Collection System (SDCS) for real-time monitoring of bin fill levels."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Smart Deep Collection System (SDCS) dilaksanakan untuk membantu memantau tahap kepenuhan tong secara masa nyata, mengurangkan limpahan sisa serta menyokong kebersihan kawasan awam secara lebih sistematik.",
+    "en": "Smart Deep Collection System (SDCS) helps monitor bin fill levels in real time, reduce waste overflow and support more systematic public-area cleanliness."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Sensor IoT Pintar",
+    "en": "Smart IoT sensor"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Dashboard Pintar",
+    "en": "Smart dashboard"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bengkel antara jabatan dalaman MBIP untuk memahami keperluan warga MBIP.",
+    "en": "An interdepartmental MBIP workshop to understand the needs of MBIP staff."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Mengadakan bengkel antara jabatan dalaman MBIP untuk memahami keperluan warga MBIP.",
+    "en": "Conduct an interdepartmental workshop to understand the needs of MBIP staff."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bengkel Pemantapan Dokumentasi Iskandar Puteri Learning City",
+    "en": "Iskandar Puteri Learning City Documentation Strengthening Workshop"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Bengkel Prospek Penerima Geran Komuniti Iskandar Puteri Rendah Karbon 6.0",
+    "en": "Iskandar Puteri Low Carbon Community Grant Applicant Workshop 6.0"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Kumpulan kerja teknikal dengan SKMM dan industri komunikasi untuk sokongan Pelan Rangkaian 5G Negeri Johor.",
+    "en": "A technical working group with MCMC and the communications industry supporting the Johor State 5G Network Plan."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Berdasarkan laporan tahun 2023, 707 tapak struktur komunikasi sedia ada dan 192 tapak baharu dikenal pasti bagi menyokong Pelan Pelaksanaan Rangkaian 5G Negeri Johor. Ketersediaan 5G berpotensi memperkukuh perkhidmatan digital, pemantauan bandar pintar, penggunaan data masa nyata, sokongan kepada usahawan digital dan kualiti perkhidmatan kepada komuniti.",
+    "en": "According to a 2023 report, 707 existing communications structure sites and 192 new sites were identified to support the Johor State 5G Network Implementation Plan. 5G availability may strengthen digital services, smart city monitoring, real-time data use, support for digital entrepreneurs and service quality for the community."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "707 tapak sedia ada",
+    "en": "707 existing sites"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "192 tapak baharu dikenal pasti",
+    "en": "192 new sites identified"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Tapak struktur komunikasi sedia ada (laporan 2023)",
+    "en": "Existing communications structure sites (2023 report)"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Tapak baharu dikenal pasti",
+    "en": "New sites identified"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Lawatan kerja untuk menilai sistem teknologi yang boleh diadaptasi mengikut kerangka digitalisasi MBIP.",
+    "en": "A working visit to assess technology systems that may be adapted to MBIP’s digitalisation framework."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Lawatan kerja telah diadakan bagi menilai sistem teknologi yang dapat diadaptasi mengikut kerangka digitalisasi yang sesuai.",
+    "en": "A working visit was held to assess technology systems that can be adapted to an appropriate digitalisation framework."
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Lesen Perniagaan Digital myPATIL di Majlis Perbandaran Manjung",
+    "en": "myPATIL Digital Business Licence at Manjung Municipal Council"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Teknologi hijau dan integrasi alam semula jadi di Bandar Gamuda Cove",
+    "en": "Green technology and integration of nature in Gamuda Cove township"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Pengurusan taman awam di Dewan Bandaraya Kuala Lumpur (Taman Botani Perdana)",
+    "en": "Public park management at Kuala Lumpur City Hall (Perdana Botanical Gardens)"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Majlis Perbandaran Manjung (myPATIL)",
+    "en": "Manjung Municipal Council (myPATIL)"
+  },
+  {
+    "category": "Initiative descriptions",
+    "ms": "Dewan Bandaraya Kuala Lumpur (Taman Botani Perdana)",
+    "en": "Kuala Lumpur City Hall (Perdana Botanical Gardens)"
+  },
+  {
+    "category": "Governance",
+    "en": "The Unit Bandar Pintar (Smart City Unit) of Majlis Bandaraya Iskandar Puteri guides smart city planning and development under the supervision of the Mayor.",
+    "ms": "Unit Bandar Pintar Majlis Bandaraya Iskandar Puteri membimbing perancangan dan pembangunan bandar pintar di bawah seliaan Datuk Bandar."
+  },
+  {
+    "category": "Workbook indicators",
+    "en": "These values are measurements, not achievement or completion scores. Targets, achievement status and assessment progress are not supplied by this workbook.",
+    "ms": "Nilai ini ialah ukuran, bukan skor pencapaian atau penyelesaian. Sasaran, status pencapaian dan kemajuan penilaian tidak disediakan dalam buku kerja ini."
+  },
+  {
+    "category": "Workbook indicators",
+    "en": "The calculated result is shown as supplied by the workbook; the supplied denominator is zero.",
+    "ms": "Hasil pengiraan dipaparkan seperti yang diberikan dalam buku kerja; nilai penyebut yang dibekalkan ialah sifar."
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Main navigation",
+    "ms": "Navigasi utama"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Breadcrumb",
+    "ms": "Laluan navigasi"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "On this page",
+    "ms": "Pada halaman ini"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Status legend",
+    "ms": "Petunjuk status"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Show Parking screen",
+    "ms": "Paparkan skrin Parkir"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Choose an image",
+    "ms": "Pilih imej"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Choose image",
+    "ms": "Pilih imej"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Choose photo",
+    "ms": "Pilih foto"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "A roadmap from Plan to Collaborate, Build and Sustain",
+    "ms": "Peta jalan daripada Perancangan kepada Kerjasama, Pembangunan dan Kelestarian"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Strategic partner logos",
+    "ms": "Logo rakan strategik"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Illustration of a waterfront city development",
+    "ms": "Ilustrasi pembangunan bandar di kawasan pesisir"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Illustration of greenery and sustainable technology held in hands",
+    "ms": "Ilustrasi kehijauan dan teknologi mampan dalam genggaman"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Aerial view of civic buildings and landscaped grounds",
+    "ms": "Pemandangan udara bangunan sivik dan kawasan berlandskap"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "City architecture",
+    "ms": "Seni bina bandar"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Civic building with landscaped gardens",
+    "ms": "Bangunan sivik dengan taman berlandskap"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Coastal development and waterfront landscape",
+    "ms": "Pembangunan pesisir dan landskap tepi laut"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "City road and traffic",
+    "ms": "Jalan raya dan trafik bandar"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Camera drone in flight",
+    "ms": "Dron sedang terbang"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Map of Iskandar Puteri",
+    "ms": "Peta Iskandar Puteri"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "MBIP city council building",
+    "ms": "Bangunan Majlis Bandaraya Iskandar Puteri"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "MBIP building and surrounding landscape",
+    "ms": "Bangunan MBIP dan landskap sekitarnya"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Iskandar Puteri cityscape",
+    "ms": "Landskap bandar Iskandar Puteri"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Rainwater collection system",
+    "ms": "Sistem tadahan air hujan"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Rainwater collection tanks beside a building",
+    "ms": "Tangki tadahan air hujan di sisi bangunan"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Sustainability illustration",
+    "ms": "Ilustrasi kelestarian"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Government of Malaysia",
+    "ms": "Kerajaan Malaysia"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Iskandar Puteri, Johor, Malaysia ? interactive location map",
+    "ms": "Iskandar Puteri, Johor, Malaysia ? peta lokasi interaktif"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Majlis Bandaraya Iskandar Puteri logo",
+    "ms": "Logo Majlis Bandaraya Iskandar Puteri"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "ParkMax Parking app screen",
+    "ms": "Skrin aplikasi ParkMax Parking"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Preview award ceremony - context image",
+    "ms": "Pratonton majlis penyampaian anugerah ? imej konteks"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Preview trophy showcase - context image",
+    "ms": "Pratonton pameran trofi ? imej konteks"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Preview certificate presentation - context image",
+    "ms": "Pratonton penyampaian sijil ? imej konteks"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Preview programme launch - context image",
+    "ms": "Pratonton pelancaran program ? imej konteks"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Preview recognition event - context image",
+    "ms": "Pratonton acara pengiktirafan ? imej konteks"
+  },
+  {
+    "category": "Accessibility labels",
+    "en": "Waterfront buildings and green spaces",
+    "ms": "Bangunan tepi laut dan kawasan hijau"
+  },
+  {
+    "category": "News titles",
+    "en": "Johor Smart City Forum 2026: Smart Living, Smarter Communities",
+    "ms": "Forum Bandar Pintar Johor 2026: Kehidupan Pintar, Komuniti Lebih Pintar"
+  }
+]
